@@ -2,7 +2,8 @@
 # step counters, the worst case, and timing.
 # Run from the code/ folder:  python quick_sort.py
 #
-# Half-open ranges, as in binary search: a function that gets (a, lo, hi) works on a[lo:hi].
+# A function that gets (a, lo, hi) works only on a part of the list, a[lo:hi]: from a[lo] to a[hi - 1].
+# a[hi] is not included. For the whole list: lo = 0, hi = len(a).
 
 import random
 import sys

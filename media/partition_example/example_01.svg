@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" font-family="Consolas, monospace" font-size="26">
+<rect width="860" height="300" fill="#ffffff"/>
+<text x="104" y="80.0" text-anchor="end" font-size="22" fill="#1f3a68">before</text>
+<rect x="120" y="46" width="60" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="150.0" y="81.0" text-anchor="middle" font-size="24">83</text>
+<rect x="180" y="46" width="60" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="210.0" y="81.0" text-anchor="middle" font-size="24">21</text>
+<rect x="240" y="46" width="60" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="270.0" y="81.0" text-anchor="middle" font-size="24">64</text>
+<rect x="300" y="46" width="60" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="330.0" y="81.0" text-anchor="middle" font-size="24">9</text>
+<rect x="360" y="46" width="60" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="390.0" y="81.0" text-anchor="middle" font-size="24">47</text>
+<rect x="420" y="46" width="60" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="450.0" y="81.0" text-anchor="middle" font-size="24">92</text>
+<rect x="480" y="46" width="60" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="510.0" y="81.0" text-anchor="middle" font-size="24">35</text>
+<rect x="540" y="46" width="60" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="570.0" y="81.0" text-anchor="middle" font-size="24">71</text>
+<rect x="600" y="46" width="60" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="630.0" y="81.0" text-anchor="middle" font-size="24">14</text>
+<rect x="660" y="46" width="60" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="690.0" y="81.0" text-anchor="middle" font-size="24">58</text>
+<rect x="720" y="46" width="60" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="750.0" y="81.0" text-anchor="middle" font-size="24">26</text>
+<rect x="780" y="46" width="60" height="52" fill="#ffd27f" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="810.0" y="81.0" text-anchor="middle" font-size="24">41</text>
+<text x="810.0" y="34" text-anchor="middle" font-size="22" fill="#1f3a68">pivot</text>
+<text x="104" y="204.0" text-anchor="end" font-size="22" fill="#1f3a68">after</text>
+<rect x="120" y="170" width="60" height="52" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="150.0" y="205.0" text-anchor="middle" font-size="24">21</text>
+<rect x="180" y="170" width="60" height="52" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="210.0" y="205.0" text-anchor="middle" font-size="24">9</text>
+<rect x="240" y="170" width="60" height="52" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="270.0" y="205.0" text-anchor="middle" font-size="24">35</text>
+<rect x="300" y="170" width="60" height="52" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="330.0" y="205.0" text-anchor="middle" font-size="24">14</text>
+<rect x="360" y="170" width="60" height="52" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="390.0" y="205.0" text-anchor="middle" font-size="24">26</text>
+<rect x="420" y="170" width="60" height="52" fill="#ffd27f" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="450.0" y="205.0" text-anchor="middle" font-size="24">41</text>
+<rect x="480" y="170" width="60" height="52" fill="#fde3c8" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="510.0" y="205.0" text-anchor="middle" font-size="24">64</text>
+<rect x="540" y="170" width="60" height="52" fill="#fde3c8" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="570.0" y="205.0" text-anchor="middle" font-size="24">71</text>
+<rect x="600" y="170" width="60" height="52" fill="#fde3c8" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="630.0" y="205.0" text-anchor="middle" font-size="24">83</text>
+<rect x="660" y="170" width="60" height="52" fill="#fde3c8" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="690.0" y="205.0" text-anchor="middle" font-size="24">58</text>
+<rect x="720" y="170" width="60" height="52" fill="#fde3c8" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="750.0" y="205.0" text-anchor="middle" font-size="24">47</text>
+<rect x="780" y="170" width="60" height="52" fill="#fde3c8" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="810.0" y="205.0" text-anchor="middle" font-size="24">92</text>
+<path d="M 124 230 L 124 238 L 416 238 L 416 230" fill="none" stroke="#1f3a68" stroke-width="2"/>
+<text x="270.0" y="262" text-anchor="middle" font-size="22" fill="#1f3a68">&lt; 41</text>
+<path d="M 424 230 L 424 238 L 476 238 L 476 230" fill="none" stroke="#1f3a68" stroke-width="2"/>
+<text x="450.0" y="262" text-anchor="middle" font-size="22" fill="#1f3a68">pivot</text>
+<path d="M 484 230 L 484 238 L 836 238 L 836 230" fill="none" stroke="#1f3a68" stroke-width="2"/>
+<text x="660.0" y="262" text-anchor="middle" font-size="22" fill="#1f3a68">&gt; 41</text>
+</svg>

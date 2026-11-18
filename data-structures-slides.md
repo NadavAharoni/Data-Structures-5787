@@ -45,6 +45,21 @@ format:
               Reveal.sync();
             });
           })();
+          // A slide with the class .fast-forward (## Title {.fast-forward}) gets a button that shows all its steps at once
+          document.querySelectorAll(".reveal .slides section.fast-forward").forEach(function (slide) {
+            var button = document.createElement("button");
+            button.className = "fast-forward-button";
+            button.textContent = "⏭";
+            button.title = "Show the last step";
+            button.addEventListener("click", function () {
+              var last = -1;
+              slide.querySelectorAll(".fragment").forEach(function (f) {
+                last = Math.max(last, parseInt(f.getAttribute("data-fragment-index"), 10));
+              });
+              Reveal.navigateFragment(last);
+            });
+            slide.appendChild(button);
+          });
         });
         </script>
 ---
@@ -546,7 +561,7 @@ Like sorting cards in your hand:
 - Larger items shift one place to the right to make room.
 - Repeat until the sorted part is the whole list.
 
-## Insertion sort: step i = 1
+## Insertion sort: step i = 1 {.fast-forward}
 
 ::: {.r-stack}
 ![](media/insertion_steps/i1_00.svg){width=100%}
@@ -562,7 +577,7 @@ Like sorting cards in your hand:
 ![](media/insertion_steps/i1_05.svg){.fragment width=100%}
 :::
 
-## Insertion sort: step i = 2
+## Insertion sort: step i = 2 {.fast-forward}
 
 ::: {.r-stack}
 ![](media/insertion_steps/i2_00.svg){width=100%}
@@ -578,7 +593,7 @@ Like sorting cards in your hand:
 ![](media/insertion_steps/i2_05.svg){.fragment width=100%}
 :::
 
-## Insertion sort: step i = 3
+## Insertion sort: step i = 3 {.fast-forward}
 
 ::: {.r-stack}
 ![](media/insertion_steps/i3_00.svg){width=100%}
@@ -590,7 +605,7 @@ Like sorting cards in your hand:
 ![](media/insertion_steps/i3_03.svg){.fragment width=100%}
 :::
 
-## Insertion sort: step i = 5
+## Insertion sort: step i = 5 {.fast-forward}
 
 ::: {.r-stack}
 ![](media/insertion_steps/i5_00.svg){width=100%}
@@ -692,7 +707,7 @@ Two sorted piles of cards, face up:
 
 Each comparison moves **one** item to the result.
 
-## Merging: step by step
+## Merging: step by step {.fast-forward}
 
 ::: {.r-stack}
 ![](media/merge_steps/merge_00.svg){width=100%}
@@ -781,7 +796,7 @@ def merge_sort(a, key=lambda x: x):
 - Returns a **new** list, like `sorted`: `a` itself does not change.
 - **Stable**, because `merge` is stable.
 
-## Merge sort: an example
+## Merge sort: an example {.fast-forward}
 
 ::: {.r-stack}
 ![](media/merge_sort_calls/calls_00.svg){height=470px}
@@ -874,7 +889,7 @@ $$
 - First an intuition: count the copies.
 - Then a proof: a recurrence formula, and induction.
 
-## Merge sort: counting the copies
+## Merge sort: counting the copies {.fast-forward}
 
 ::: {.r-stack}
 ![](media/merge_sort_cost/cost_00.svg){height=480px}
@@ -1336,9 +1351,65 @@ Divide by $n^2$ (for $n > 0$): $\;n \le c$ for all $n \ge n_0$.
 
 But $n = \max(n_0, c + 1)$ is $\ge n_0$ and $> c$. A contradiction. ✓
 
+## $\Omega$: the idea
+
+Informally, $f = \Omega(g)$ means: $f$ is **"greater than or equal to"** $g$, that is, $f$ grows at least as fast as $g$.
+
+::: {.incremental}
+- $n^2 = \Omega(n)$
+- $n^2 = \Omega(n \log_2 n)$
+- $n \log_2 n = \Omega(n)$
+- $n = \Omega(\log_2 n)$
+- $n^3 = \Omega(n^2)$
+- $n^2 \ne \Omega(n^3)$: $n^2$ grows slower than $n^3$.
+- $n \log_2 n \ne \Omega(n^2)$
+:::
+
+::: {.fragment}
+The same pairs as for $O$, the other way around: $f = \Omega(g)$ exactly when $g = O(f)$.
+:::
+
+## $\Omega$: constants do not matter
+
+::: {.incremental}
+- $n^2 = \Omega(n^2)$: "greater than **or equal to**".
+- $\frac{1}{2}\,n^2 = \Omega(n^2)$ too!
+:::
+
+::: {.fragment}
+- $\frac{1}{2}\,n^2$ counts as "the same as" $n^2$: they differ only by a **constant** factor.
+- To show $\frac{1}{2}\,n^2 = \Omega(n^2)$, it is enough that $\frac{1}{2}\,n^2 \ge \frac{1}{4}\,n^2$: $\;n^2$ times some constant.
+:::
+
+## $\Omega$: lower-order terms do not matter
+
+::: {.incremental}
+- $2n^2 + 10n + 20 = \Omega(n^2)$: easy, $\;2n^2 + 10n + 20 \ge n^2$ for all $n$.
+- A surprise: $\;n^2 - 10n = \Omega(n^2)$ too.
+:::
+
+::: {.fragment}
+| $n$ | $n^2 - 10n$ | $\frac{1}{2}\,n^2$ |
+|---|---|---|
+| 4 | $-24$ | 8 |
+| 10 | 0 | 50 |
+| 18 | 144 | 162 |
+| 20 | 200 | 200 |
+| 30 | 600 | 450 |
+| 100 | 9,000 | 5,000 |
+
+From $n_0 = 20$ on, $\;n^2 - 10n \ge \frac{1}{2}\,n^2$. So $\;n^2 - 10n = \Omega(n^2)$.
+:::
+
 ## $\Omega$: a lower bound
 
-$f(n) = \Omega(g(n))$ ("$f$ is Omega of $g$") if there are constants $c > 0$ and $n_0$ such that
+Definition:
+
+$$
+f(n) = \Omega(g(n))
+$$
+
+("$f$ is Omega of $g$") if there are constants $c > 0$ and $n_0$ such that
 
 $$
 f(n) \ge c \cdot g(n) \quad \text{for all } n \ge n_0
@@ -1534,30 +1605,50 @@ $$
 
 # Quicksort
 
-## Quicksort: the idea
+## Quicksort: overview {.fast-forward}
 
 1. Choose one item: the **pivot**.
-2. **Partition**: move the items smaller than the pivot to its left, and the larger ones to its right.
-   Now the pivot is in its final place.
+2. **Partition**: move the items smaller than the pivot to the left, and the larger ones to the right.
 3. Sort the left part and the right part, recursively.
 
-- No merge step: after the two recursive calls, the list is sorted.
-- Merge sort does the work **after** the recursive calls (`merge`); quicksort does it **before** (`partition`).
-- Everything happens inside the list (**in place**): no new lists.
+::: {.r-stack}
+![](media/quicksort_idea/qs_idea_00.svg){width=100%}
 
-## Partition: what it does
+![](media/quicksort_idea/qs_idea_01.svg){.fragment width=100%}
 
-Pivot: the last item, 4.
+![](media/quicksort_idea/qs_idea_02.svg){.fragment width=100%}
+:::
 
-```text
-before:  [5, 6, 1, 8, 3, 7, 2, 4]
-after:   [1, 3, 2, 4, 6, 7, 5, 8]
-          ≤ 4      ^   > 4
-             pivot, index 3
-```
+## Partition: what it does {.fast-forward}
 
-- The items on each side of the pivot are **not** sorted yet.
-- The pivot is in the place it will have in the sorted list: `sorted(a)[3]` is 4.
+::: {.r-stack}
+![](media/partition_example/example_00.svg){height=360px}
+
+![](media/partition_example/example_01.svg){.fragment fragment-index=1 height=360px}
+:::
+
+::: {.fragment fragment-index=1}
+- The two parts are **not** sorted yet: that is the job of the recursive calls.
+:::
+
+## Lomuto partition: the idea {.fast-forward}
+
+::: {.r-stack}
+![](media/partition_lomuto_idea/idea_00.svg){width=100%}
+
+![](media/partition_lomuto_idea/idea_01.svg){.fragment width=100%}
+
+![](media/partition_lomuto_idea/idea_02.svg){.fragment width=100%}
+
+![](media/partition_lomuto_idea/idea_03.svg){.fragment width=100%}
+
+![](media/partition_lomuto_idea/idea_04.svg){.fragment width=100%}
+:::
+
+- `j` scans the list from left to right:
+  - If `a[j]` $>$ pivot: increment `j`.
+  - If `a[j]` $\le$ pivot: swap `a[i]` and `a[j]`, then increment `i` and `j`.
+- At the end, the pivot is swapped into `a[i]`, between the two sections.
 
 ## Lomuto partition: the code
 
@@ -1574,10 +1665,9 @@ def partition_lomuto(a, lo, hi, key=lambda x: x):
     return i
 ```
 
-- Half-open, as in binary search: the function works on `a[lo:hi]`.
-- `a[lo:i]`: $\le$ pivot. `a[i:j]`: $>$ pivot. `a[j:hi - 1]`: not seen yet.
+- `a[lo:hi]` does not include `a[hi]`: the pivot, the last item, is `a[hi - 1]`.
 
-## Lomuto partition: step by step
+## Lomuto partition: step by step {.fast-forward}
 
 ::: {.r-stack}
 ![](media/partition_lomuto/lomuto_00.svg){width=100%}
@@ -1628,7 +1718,7 @@ def partition_hoare(a, lo, hi, key=lambda x: x):
         a[i], a[j] = a[j], a[i]
 ```
 
-## Hoare partition: step by step
+## Hoare partition: step by step {.fast-forward}
 
 ::: {.r-stack}
 ![](media/partition_hoare/hoare_00.svg){width=100%}
@@ -1640,6 +1730,26 @@ def partition_hoare(a, lo, hi, key=lambda x: x):
 ![](media/partition_hoare/hoare_03.svg){.fragment width=100%}
 
 ![](media/partition_hoare/hoare_04.svg){.fragment width=100%}
+
+![](media/partition_hoare/hoare_05.svg){.fragment width=100%}
+
+![](media/partition_hoare/hoare_06.svg){.fragment width=100%}
+
+![](media/partition_hoare/hoare_07.svg){.fragment width=100%}
+
+![](media/partition_hoare/hoare_08.svg){.fragment width=100%}
+
+![](media/partition_hoare/hoare_09.svg){.fragment width=100%}
+
+![](media/partition_hoare/hoare_10.svg){.fragment width=100%}
+
+![](media/partition_hoare/hoare_11.svg){.fragment width=100%}
+
+![](media/partition_hoare/hoare_12.svg){.fragment width=100%}
+
+![](media/partition_hoare/hoare_13.svg){.fragment width=100%}
+
+![](media/partition_hoare/hoare_14.svg){.fragment width=100%}
 :::
 
 ## Hoare partition: the result
@@ -1786,3 +1896,133 @@ See `code/quick_sort.py` (exact times depend on the computer).
 | insertion sort | $\Theta(n)$ | $\Theta(n^2)$ | $\Theta(n^2)$ | $\Theta(1)$ | yes |
 | merge sort | $\Theta(n \log n)$ | $\Theta(n \log n)$ | $\Theta(n \log n)$ | $\Theta(n)$ | yes |
 | quicksort | $\Theta(n \log n)$ | $\Theta(n \log n)$ | $\Theta(n^2)$ | $\Theta(\log n)$ to $\Theta(n)$ | no |
+
+# Quickselect
+
+## The median
+
+- The **median**: the item in the middle of the sorted list. Half of the items are smaller, half are larger.
+- `a = [5, 6, 1, 8, 3, 7, 2, 4]`: sorted, `[1, 2, 3, 4, 5, 6, 7, 8]`. We take index `n // 2`: the median is 5.
+  (For an even $n$ there are two middle items; we take the upper one.)
+- Less sensitive to extreme values than the average.
+  Nine people earn 10,000 and one earns 1,000,000: the average is 109,000, the median is 10,000.
+
+The simple way: `sorted(a)[n // 2]`, $\Theta(n \log n)$. Can we find it **without sorting**?
+
+## Quickselect: the idea
+
+Find the item at index $k$ of the sorted list (the median: `k = n // 2`).
+
+1. **Partition**, as in quicksort. The pivot is now in its final place, `a[p]`.
+2. If `p == k`: the pivot is the answer.
+3. If `k < p`: the answer is among the items before the pivot. Continue **only** there.
+   If `k > p`: continue only among the items after it.
+
+- Quicksort continues into **both** parts. Quickselect into **one**: the other part is never sorted.
+
+## Quickselect: the code
+
+```python
+def quick_select(a, k, lo=0, hi=None, key=lambda x: x):
+    """Return the item that would be at index k if a were sorted."""
+    if hi is None:
+        hi = len(a)
+    if hi - lo == 1:                     # one item left: it is the answer
+        return a[lo]
+    p = partition_lomuto(a, lo, hi, key) # the pivot is now in a[p]
+    if k == p:
+        return a[p]
+    if k < p:
+        return quick_select(a, k, lo, p, key)    # only the items before it
+    return quick_select(a, k, p + 1, hi, key)    # only the items after it
+```
+
+- `k` is an index of the whole list, so it does not change in the calls.
+- It changes the order of `a`: to keep `a`, call `quick_select(a[:], k)`.
+
+## Quickselect: step by step {.fast-forward}
+
+::: {.r-stack}
+![](media/quickselect/select_00.svg){width=100%}
+
+![](media/quickselect/select_01.svg){.fragment width=100%}
+
+![](media/quickselect/select_02.svg){.fragment width=100%}
+
+![](media/quickselect/select_03.svg){.fragment width=100%}
+
+![](media/quickselect/select_04.svg){.fragment width=100%}
+
+![](media/quickselect/select_05.svg){.fragment width=100%}
+:::
+
+## Quickselect: the calls
+
+```text
+quick_select([5, 6, 1, 8, 3, 7, 2, 4], k=4), pivot 4
+-> [1, 3, 2] 4 [6, 7, 5, 8], pivot at index 3
+    quick_select([6, 7, 5, 8], k=4), pivot 8
+    -> [6, 7, 5] 8 [], pivot at index 7
+        quick_select([6, 7, 5], k=4), pivot 5
+        -> [] 5 [7, 6], pivot at index 4
+        k = 4: found 5
+```
+
+- Compare with "Quicksort: the calls": the same first partition, but `[1, 3, 2]` is never looked at again.
+
+See `quick_select_traced` in `code/quick_select.py`.
+
+## Any quantile, not only the median
+
+| $k$ | the item at index $k$ of the sorted list |
+|---|---|
+| `0` | the minimum |
+| `n // 4` | the first quartile: a quarter of the items come before it |
+| `n // 2` | the median |
+| `9 * n // 10` | the 90th percentile: 90% of the items come before it |
+| `n - 1` | the maximum |
+
+```python
+# The 90th percentile of the grades
+quick_select(grades[:], len(grades) * 9 // 10)
+# The scientist in the middle by year: Marie Curie, 1898
+quick_select(scientists[:], len(scientists) // 2, key=lambda s: s[2])
+```
+
+- Afterwards `a[:k]` holds the $k$ smallest items, and `a[k + 1:]` the larger ones (not sorted).
+
+## Quickselect: good and bad pivots
+
+- **The pivot in the middle** every time: $\;T(n) = n + T(n/2) \le 2n$, so $\Theta(n)$.
+- **The pivot at an end** every time, with the answer on the other side: $\;T(n) = n + T(n - 1)$, so $\Theta(n^2)$.
+  For example: an already sorted list, $k = 0$, the last item as the pivot.
+- A **random pivot**, as in quicksort, makes the bad case very unlikely.
+
+## Why linear on average?
+
+The idea of the proof, with a random pivot:
+
+- Call a pivot **good** if it lands in the middle half: between $\frac{n}{4}$ and $\frac{3n}{4}$ in the sorted order.
+  Half of the items are good pivots.
+- After a good pivot, at most $\frac{3}{4}\,n$ items are left.
+- Like tossing a coin until it shows heads: on average **2** partitions until a good pivot, each at most $n$ steps.
+
+$$
+T(n) \;\le\; 2n + T\!\left(\tfrac{3}{4}\,n\right) \;\le\; 2n \left(1 + \tfrac{3}{4} + \left(\tfrac{3}{4}\right)^2 + \dots\right) \;=\; 2n \cdot 4 \;=\; 8n
+$$
+
+So the average is $\Theta(n)$: the median in **linear time**, without sorting.
+Less is impossible: every item has to be looked at.
+
+## Quicksort vs quickselect
+
+| | quicksort | quickselect |
+|---|---|---|
+| result | the whole list, sorted | one item: index $k$ of the sorted list |
+| calls after a partition | two | one |
+| average case | $\Theta(n \log n)$ | $\Theta(n)$ |
+| worst case | $\Theta(n^2)$ | $\Theta(n^2)$ |
+
+- A linear worst case is possible too (the "median of medians" algorithm, 1973), but it is beyond this course.
+- In Python, `sorted(a)[k]` was faster than our `quick_select` in our measurements (up to 1.6 million items),
+  because `sorted` is written in C. Constants matter (see "Constants still matter in practice").

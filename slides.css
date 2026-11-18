@@ -36,3 +36,20 @@
 #title-slide .date {
   display: none;
 }
+
+/* The button on slides with the class .fast-forward: jump to the last step of the animation */
+.reveal .fast-forward-button {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  font-size: 0.8em;
+  padding: 0.1em 0.4em;
+  color: #1f3a68;
+  background: #ffffff;
+  border: 1px solid #c8d3e6;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.reveal .fast-forward-button:hover {
+  background: #f0f4fa;
+}
