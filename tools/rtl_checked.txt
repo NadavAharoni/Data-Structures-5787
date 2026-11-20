@@ -1,0 +1,13 @@
+# Lines that check_rtl.py flags, but that were checked on github.com and display correctly.
+# check_rtl.py does not report them. One entry per line: the file name, ": ", and the full line text
+# (leading and trailing spaces do not matter). An entry matches only the exact text, so when a line
+# is edited it is reported again and has to be checked again.
+
+# Checked Oct 2026 (exercise 15, hint for version (c)):
+exercises.md: רמז לגרסה (c): מה קורה בפייתון כשכותבים `a[-1]`? האם בשפה אחרת זה היה עובד?
+
+# Checked Oct 2026 (exercise 7 as published then, part 1):
+exercises.md: לכל צעד כתבו בטבלה את הערכים של `lo`, `hi`, `mid` ו-`a[mid]` באותו צעד.
+
+# Checked Nov 4, 2026 (exercise 7, part 1, after the rework):
+exercises.md: על הפונקציה להדפיס לכל צעד את מספר הצעד ואת הערכים של `lo`, `hi`, `mid` ו-`a[mid]`.

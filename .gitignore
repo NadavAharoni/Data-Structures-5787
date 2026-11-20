@@ -3,16 +3,13 @@
 # so students can view them without Quarto.
 *.html
 !index.html
-!data-structures-slides.html
-!exercises.html
+!slides/data-structures-slides.html
+!exercises/exercises.html
 *_files/
-!exercises_files/
+!exercises/exercises_files/
 .quarto/
 __pycache__/
 
 /.quarto/
 **/*.quarto_ipynb
-
-# Local scratch folders (not for students)
-/Exercises/
 
