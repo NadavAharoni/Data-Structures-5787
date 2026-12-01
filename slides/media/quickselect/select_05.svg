@@ -16,15 +16,17 @@
 <text x="275.0" y="117.0" text-anchor="middle" fill="#999999">2</text>
 <rect x="310" y="80" width="70" height="56" fill="#eeeeee" stroke="#999999" stroke-width="1.5"/>
 <text x="345.0" y="117.0" text-anchor="middle" fill="#999999">4</text>
-<rect x="380" y="80" width="70" height="56" fill="#c8ead5" stroke="#2e8b57" stroke-width="4"/>
-<text x="415.0" y="117.0" text-anchor="middle" fill="#000000">5</text>
+<rect x="380" y="80" width="70" height="56" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="415.0" y="117.0" text-anchor="middle" fill="#000000">6</text>
 <rect x="450" y="80" width="70" height="56" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
 <text x="485.0" y="117.0" text-anchor="middle" fill="#000000">7</text>
 <rect x="520" y="80" width="70" height="56" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
-<text x="555.0" y="117.0" text-anchor="middle" fill="#000000">6</text>
-<rect x="590" y="80" width="70" height="56" fill="#eeeeee" stroke="#999999" stroke-width="1.5"/>
-<text x="625.0" y="117.0" text-anchor="middle" fill="#999999">8</text>
+<text x="555.0" y="117.0" text-anchor="middle" fill="#000000">5</text>
+<rect x="590" y="80" width="70" height="56" fill="#ffd27f" stroke="#1f3a68" stroke-width="3"/>
+<text x="625.0" y="117.0" text-anchor="middle" fill="#000000">8</text>
+<path d="M 384 146 L 384 154 L 656 154 L 656 146" fill="none" stroke="#1f3a68" stroke-width="2"/>
+<text x="520.0" y="178" text-anchor="middle" font-size="18" fill="#1f3a68">a[4:8]</text>
 <text x="415.0" y="28" text-anchor="middle" font-size="18" fill="#2e8b57">k = 4</text>
 <path d="M 415.0 50 L 408.0 36 L 422.0 36 Z" fill="#2e8b57"/>
-<text x="380.0" y="224" text-anchor="middle" font-size="20" fill="#1f3a68">Pivot 5 lands at index 4 = k: found. The median is 5.</text>
+<text x="380.0" y="224" text-anchor="middle" font-size="20" fill="#1f3a68">partition: pivot 8 goes to a[7].</text>
 </svg>

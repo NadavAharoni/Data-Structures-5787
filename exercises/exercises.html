@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="he-IL" xml:lang="he-IL" dir="rtl"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>מבנה נתונים – תרגילים</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -67,17 +61,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="exercises_files/libs/clipboard/clipboard.min.js"></script>
 <script src="exercises_files/libs/quarto-html/quarto.js" type="module"></script>
 <script src="exercises_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="exercises_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="exercises_files/libs/quarto-html/popper.min.js"></script>
 <script src="exercises_files/libs/quarto-html/tippy.umd.min.js"></script>
 <script src="exercises_files/libs/quarto-html/anchor.min.js"></script>
 <link href="exercises_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="exercises_files/libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="exercises_files/libs/quarto-html/quarto-syntax-highlighting-8b4baf804e461d9b72633f0de59a0cac.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="exercises_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="exercises_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="exercises_files/libs/bootstrap/bootstrap-6a69643430251b619cc0525313f3a6e2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="exercises_files/libs/bootstrap/bootstrap-f1c5d849ae736482186d3c960a7ced31.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -120,14 +115,14 @@ window.Quarto = {
   <li><a href="#הנחיות-כלליות" id="toc-הנחיות-כלליות" class="nav-link active" data-scroll-target="#הנחיות-כלליות">הנחיות כלליות</a></li>
   <li><a href="#חזקות-ולוגריתמים" id="toc-חזקות-ולוגריתמים" class="nav-link" data-scroll-target="#חזקות-ולוגריתמים">חזקות ולוגריתמים</a>
   <ul class="collapse">
-  <li><a href="#תרגיל-1-חישוב-בראש-בלי-בינה-מלאכותית" id="toc-תרגיל-1-חישוב-בראש-בלי-בינה-מלאכותית" class="nav-link" data-scroll-target="#תרגיל-1-חישוב-בראש-בלי-בינה-מלאכותית">תרגיל 1 – חישוב בראש (בלי בינה מלאכותית)</a></li>
-  <li><a href="#תרגיל-2-כללי-לוגריתמים-בלי-בינה-מלאכותית" id="toc-תרגיל-2-כללי-לוגריתמים-בלי-בינה-מלאכותית" class="nav-link" data-scroll-target="#תרגיל-2-כללי-לוגריתמים-בלי-בינה-מלאכותית">תרגיל 2 – כללי לוגריתמים (בלי בינה מלאכותית)</a></li>
+  <li><a href="#תרגיל-1-חישוב-בראש" id="toc-תרגיל-1-חישוב-בראש" class="nav-link" data-scroll-target="#תרגיל-1-חישוב-בראש">תרגיל 1 – חישוב בראש</a></li>
+  <li><a href="#תרגיל-2-כללי-לוגריתמים" id="toc-תרגיל-2-כללי-לוגריתמים" class="nav-link" data-scroll-target="#תרגיל-2-כללי-לוגריתמים">תרגיל 2 – כללי לוגריתמים</a></li>
   <li><a href="#תרגיל-3-כמה-פעמים-אפשר-לחלק-ב-k" id="toc-תרגיל-3-כמה-פעמים-אפשר-לחלק-ב-k" class="nav-link" data-scroll-target="#תרגיל-3-כמה-פעמים-אפשר-לחלק-ב-k">תרגיל 3 – כמה פעמים אפשר לחלק ב-k?</a></li>
   </ul></li>
   <li><a href="#סכומים" id="toc-סכומים" class="nav-link" data-scroll-target="#סכומים">סכומים</a>
   <ul class="collapse">
-  <li><a href="#תרגיל-4-טור-חשבוני-וטור-הנדסי-בלי-בינה-מלאכותית" id="toc-תרגיל-4-טור-חשבוני-וטור-הנדסי-בלי-בינה-מלאכותית" class="nav-link" data-scroll-target="#תרגיל-4-טור-חשבוני-וטור-הנדסי-בלי-בינה-מלאכותית">תרגיל 4 – טור חשבוני וטור הנדסי (בלי בינה מלאכותית)</a></li>
-  <li><a href="#תרגיל-5-כמה-פעמים-רצה-הלולאה-בלי-בינה-מלאכותית" id="toc-תרגיל-5-כמה-פעמים-רצה-הלולאה-בלי-בינה-מלאכותית" class="nav-link" data-scroll-target="#תרגיל-5-כמה-פעמים-רצה-הלולאה-בלי-בינה-מלאכותית">תרגיל 5 – כמה פעמים רצה הלולאה? (בלי בינה מלאכותית)</a></li>
+  <li><a href="#תרגיל-4-טור-חשבוני-וטור-הנדסי" id="toc-תרגיל-4-טור-חשבוני-וטור-הנדסי" class="nav-link" data-scroll-target="#תרגיל-4-טור-חשבוני-וטור-הנדסי">תרגיל 4 – טור חשבוני וטור הנדסי</a></li>
+  <li><a href="#תרגיל-5-כמה-פעמים-רצה-הלולאה" id="toc-תרגיל-5-כמה-פעמים-רצה-הלולאה" class="nav-link" data-scroll-target="#תרגיל-5-כמה-פעמים-רצה-הלולאה">תרגיל 5 – כמה פעמים רצה הלולאה?</a></li>
   </ul></li>
   <li><a href="#חיפוש" id="toc-חיפוש" class="nav-link" data-scroll-target="#חיפוש">חיפוש</a>
   <ul class="collapse">
@@ -135,34 +130,43 @@ window.Quarto = {
   <li><a href="#תרגיל-7-מעקב-אחרי-חיפוש-בינארי" id="toc-תרגיל-7-מעקב-אחרי-חיפוש-בינארי" class="nav-link" data-scroll-target="#תרגיל-7-מעקב-אחרי-חיפוש-בינארי">תרגיל 7 – מעקב אחרי חיפוש בינארי</a></li>
   <li><a href="#תרגיל-8-חיפוש-בינארי-לפי-מפתח" id="toc-תרגיל-8-חיפוש-בינארי-לפי-מפתח" class="nav-link" data-scroll-target="#תרגיל-8-חיפוש-בינארי-לפי-מפתח">תרגיל 8 – חיפוש בינארי לפי מפתח</a></li>
   <li><a href="#תרגיל-9-מדידת-זמנים" id="toc-תרגיל-9-מדידת-זמנים" class="nav-link" data-scroll-target="#תרגיל-9-מדידת-זמנים">תרגיל 9 – מדידת זמנים</a></li>
-  <li><a href="#תרגיל-10-בונוס-המודול-bisect-ושורש-שלם" id="toc-תרגיל-10-בונוס-המודול-bisect-ושורש-שלם" class="nav-link" data-scroll-target="#תרגיל-10-בונוס-המודול-bisect-ושורש-שלם">תרגיל 10 – בונוס: המודול bisect ושורש שלם</a></li>
+  <li><a href="#תרגיל-10-האם-הרשימה-ממוינת" id="toc-תרגיל-10-האם-הרשימה-ממוינת" class="nav-link" data-scroll-target="#תרגיל-10-האם-הרשימה-ממוינת">תרגיל 10 – האם הרשימה ממוינת?</a></li>
+  <li><a href="#תרגיל-11-בונוס-המודול-bisect-ושורש-שלם" id="toc-תרגיל-11-בונוס-המודול-bisect-ושורש-שלם" class="nav-link" data-scroll-target="#תרגיל-11-בונוס-המודול-bisect-ושורש-שלם">תרגיל 11 – בונוס: המודול bisect ושורש שלם</a></li>
   </ul></li>
   <li><a href="#מיון" id="toc-מיון" class="nav-link" data-scroll-target="#מיון">מיון</a>
   <ul class="collapse">
-  <li><a href="#תרגיל-11-מיון-לפי-מפתח" id="toc-תרגיל-11-מיון-לפי-מפתח" class="nav-link" data-scroll-target="#תרגיל-11-מיון-לפי-מפתח">תרגיל 11 – מיון לפי מפתח</a></li>
-  <li><a href="#תרגיל-12-מעקב-אחרי-מיון-הכנסה" id="toc-תרגיל-12-מעקב-אחרי-מיון-הכנסה" class="nav-link" data-scroll-target="#תרגיל-12-מעקב-אחרי-מיון-הכנסה">תרגיל 12 – מעקב אחרי מיון הכנסה</a></li>
-  <li><a href="#תרגיל-13-מימוש-מיון-הכנסה-לפי-מפתח" id="toc-תרגיל-13-מימוש-מיון-הכנסה-לפי-מפתח" class="nav-link" data-scroll-target="#תרגיל-13-מימוש-מיון-הכנסה-לפי-מפתח">תרגיל 13 – מימוש מיון הכנסה לפי מפתח</a></li>
-  <li><a href="#תרגיל-14-כמה-צעדים" id="toc-תרגיל-14-כמה-צעדים" class="nav-link" data-scroll-target="#תרגיל-14-כמה-צעדים">תרגיל 14 – כמה צעדים?</a></li>
-  <li><a href="#תרגיל-15-מצאו-את-ההבדל-בלי-בינה-מלאכותית" id="toc-תרגיל-15-מצאו-את-ההבדל-בלי-בינה-מלאכותית" class="nav-link" data-scroll-target="#תרגיל-15-מצאו-את-ההבדל-בלי-בינה-מלאכותית">תרגיל 15 – מצאו את ההבדל (בלי בינה מלאכותית)</a></li>
-  <li><a href="#תרגיל-16-בונוס-זמנים-ומיון-הכנסה-עם-חיפוש-בינארי" id="toc-תרגיל-16-בונוס-זמנים-ומיון-הכנסה-עם-חיפוש-בינארי" class="nav-link" data-scroll-target="#תרגיל-16-בונוס-זמנים-ומיון-הכנסה-עם-חיפוש-בינארי">תרגיל 16 – בונוס: זמנים, ומיון הכנסה עם חיפוש בינארי</a></li>
+  <li><a href="#תרגיל-12-מיון-לפי-מפתח" id="toc-תרגיל-12-מיון-לפי-מפתח" class="nav-link" data-scroll-target="#תרגיל-12-מיון-לפי-מפתח">תרגיל 12 – מיון לפי מפתח</a></li>
+  <li><a href="#תרגיל-13-מעקב-אחרי-מיון-הכנסה" id="toc-תרגיל-13-מעקב-אחרי-מיון-הכנסה" class="nav-link" data-scroll-target="#תרגיל-13-מעקב-אחרי-מיון-הכנסה">תרגיל 13 – מעקב אחרי מיון הכנסה</a></li>
+  <li><a href="#תרגיל-14-מימוש-מיון-הכנסה-לפי-מפתח" id="toc-תרגיל-14-מימוש-מיון-הכנסה-לפי-מפתח" class="nav-link" data-scroll-target="#תרגיל-14-מימוש-מיון-הכנסה-לפי-מפתח">תרגיל 14 – מימוש מיון הכנסה לפי מפתח</a></li>
+  <li><a href="#תרגיל-15-כמה-צעדים" id="toc-תרגיל-15-כמה-צעדים" class="nav-link" data-scroll-target="#תרגיל-15-כמה-צעדים">תרגיל 15 – כמה צעדים?</a></li>
+  <li><a href="#תרגיל-16-מצאי-את-ההבדל" id="toc-תרגיל-16-מצאי-את-ההבדל" class="nav-link" data-scroll-target="#תרגיל-16-מצאי-את-ההבדל">תרגיל 16 – מצאי את ההבדל</a></li>
+  <li><a href="#תרגיל-17-בונוס-זמנים-ומיון-הכנסה-עם-חיפוש-בינארי" id="toc-תרגיל-17-בונוס-זמנים-ומיון-הכנסה-עם-חיפוש-בינארי" class="nav-link" data-scroll-target="#תרגיל-17-בונוס-זמנים-ומיון-הכנסה-עם-חיפוש-בינארי">תרגיל 17 – בונוס: זמנים, ומיון הכנסה עם חיפוש בינארי</a></li>
   </ul></li>
   <li><a href="#מיון-מיזוג" id="toc-מיון-מיזוג" class="nav-link" data-scroll-target="#מיון-מיזוג">מיון מיזוג</a>
   <ul class="collapse">
-  <li><a href="#תרגיל-17-מיזוג" id="toc-תרגיל-17-מיזוג" class="nav-link" data-scroll-target="#תרגיל-17-מיזוג">תרגיל 17 – מיזוג</a></li>
-  <li><a href="#תרגיל-18-הקריאות-של-מיון-מיזוג" id="toc-תרגיל-18-הקריאות-של-מיון-מיזוג" class="nav-link" data-scroll-target="#תרגיל-18-הקריאות-של-מיון-מיזוג">תרגיל 18 – הקריאות של מיון מיזוג</a></li>
-  <li><a href="#תרגיל-19-כמה-העתקות-וכמה-השוואות" id="toc-תרגיל-19-כמה-העתקות-וכמה-השוואות" class="nav-link" data-scroll-target="#תרגיל-19-כמה-העתקות-וכמה-השוואות">תרגיל 19 – כמה העתקות וכמה השוואות?</a></li>
-  <li><a href="#תרגיל-20-נוסחת-הנסיגה-של-מיון-מיזוג" id="toc-תרגיל-20-נוסחת-הנסיגה-של-מיון-מיזוג" class="nav-link" data-scroll-target="#תרגיל-20-נוסחת-הנסיגה-של-מיון-מיזוג">תרגיל 20 – נוסחת הנסיגה של מיון מיזוג</a></li>
-  <li><a href="#תרגיל-21-בונוס-מיון-הכנסה-בתוך-מיון-מיזוג" id="toc-תרגיל-21-בונוס-מיון-הכנסה-בתוך-מיון-מיזוג" class="nav-link" data-scroll-target="#תרגיל-21-בונוס-מיון-הכנסה-בתוך-מיון-מיזוג">תרגיל 21 – בונוס: מיון הכנסה בתוך מיון מיזוג</a></li>
+  <li><a href="#תרגיל-18-מיזוג" id="toc-תרגיל-18-מיזוג" class="nav-link" data-scroll-target="#תרגיל-18-מיזוג">תרגיל 18 – מיזוג</a></li>
+  <li><a href="#תרגיל-19-הקריאות-של-מיון-מיזוג" id="toc-תרגיל-19-הקריאות-של-מיון-מיזוג" class="nav-link" data-scroll-target="#תרגיל-19-הקריאות-של-מיון-מיזוג">תרגיל 19 – הקריאות של מיון מיזוג</a></li>
+  <li><a href="#תרגיל-20-כמה-העתקות-וכמה-השוואות" id="toc-תרגיל-20-כמה-העתקות-וכמה-השוואות" class="nav-link" data-scroll-target="#תרגיל-20-כמה-העתקות-וכמה-השוואות">תרגיל 20 – כמה העתקות וכמה השוואות?</a></li>
+  <li><a href="#תרגיל-21-נוסחת-הנסיגה-של-מיון-מיזוג" id="toc-תרגיל-21-נוסחת-הנסיגה-של-מיון-מיזוג" class="nav-link" data-scroll-target="#תרגיל-21-נוסחת-הנסיגה-של-מיון-מיזוג">תרגיל 21 – נוסחת הנסיגה של מיון מיזוג</a></li>
+  <li><a href="#תרגיל-22-בונוס-מיון-הכנסה-בתוך-מיון-מיזוג" id="toc-תרגיל-22-בונוס-מיון-הכנסה-בתוך-מיון-מיזוג" class="nav-link" data-scroll-target="#תרגיל-22-בונוס-מיון-הכנסה-בתוך-מיון-מיזוג">תרגיל 22 – בונוס: מיון הכנסה בתוך מיון מיזוג</a></li>
   </ul></li>
   <li><a href="#נוסחת-נסיגה-נוספת" id="toc-נוסחת-נסיגה-נוספת" class="nav-link" data-scroll-target="#נוסחת-נסיגה-נוספת">נוסחת נסיגה נוספת</a>
   <ul class="collapse">
-  <li><a href="#תרגיל-22-חלוקה-לחצאים-לעומת-פריט-אחד-פחות" id="toc-תרגיל-22-חלוקה-לחצאים-לעומת-פריט-אחד-פחות" class="nav-link" data-scroll-target="#תרגיל-22-חלוקה-לחצאים-לעומת-פריט-אחד-פחות">תרגיל 22 – חלוקה לחצאים לעומת פריט אחד פחות</a></li>
+  <li><a href="#תרגיל-23-חלוקה-לחצאים-לעומת-פריט-אחד-פחות" id="toc-תרגיל-23-חלוקה-לחצאים-לעומת-פריט-אחד-פחות" class="nav-link" data-scroll-target="#תרגיל-23-חלוקה-לחצאים-לעומת-פריט-אחד-פחות">תרגיל 23 – חלוקה לחצאים לעומת פריט אחד פחות</a></li>
   </ul></li>
   <li><a href="#סימון-אסימפטוטי" id="toc-סימון-אסימפטוטי" class="nav-link" data-scroll-target="#סימון-אסימפטוטי">סימון אסימפטוטי</a>
   <ul class="collapse">
-  <li><a href="#תרגיל-23-קצב-גידול" id="toc-תרגיל-23-קצב-גידול" class="nav-link" data-scroll-target="#תרגיל-23-קצב-גידול">תרגיל 23 – קצב גידול</a></li>
-  <li><a href="#תרגיל-24-מציאת-c-ו-n0" id="toc-תרגיל-24-מציאת-c-ו-n0" class="nav-link" data-scroll-target="#תרגיל-24-מציאת-c-ו-n0">תרגיל 24 – מציאת c ו-n0</a></li>
-  <li><a href="#תרגיל-25-נכון-או-לא-נכון" id="toc-תרגיל-25-נכון-או-לא-נכון" class="nav-link" data-scroll-target="#תרגיל-25-נכון-או-לא-נכון">תרגיל 25 – נכון או לא נכון?</a></li>
+  <li><a href="#תרגיל-24-קצב-גידול" id="toc-תרגיל-24-קצב-גידול" class="nav-link" data-scroll-target="#תרגיל-24-קצב-גידול">תרגיל 24 – קצב גידול</a></li>
+  <li><a href="#תרגיל-25-מציאת-c-ו-n0" id="toc-תרגיל-25-מציאת-c-ו-n0" class="nav-link" data-scroll-target="#תרגיל-25-מציאת-c-ו-n0">תרגיל 25 – מציאת c ו-n0</a></li>
+  <li><a href="#תרגיל-26-נכון-או-לא-נכון" id="toc-תרגיל-26-נכון-או-לא-נכון" class="nav-link" data-scroll-target="#תרגיל-26-נכון-או-לא-נכון">תרגיל 26 – נכון או לא נכון?</a></li>
+  </ul></li>
+  <li><a href="#מיון-מהיר" id="toc-מיון-מהיר" class="nav-link" data-scroll-target="#מיון-מהיר">מיון מהיר</a>
+  <ul class="collapse">
+  <li><a href="#תרגיל-27-חלוקה-partition" id="toc-תרגיל-27-חלוקה-partition" class="nav-link" data-scroll-target="#תרגיל-27-חלוקה-partition">תרגיל 27 – חלוקה (partition)</a></li>
+  <li><a href="#תרגיל-28-הקריאות-של-מיון-מהיר" id="toc-תרגיל-28-הקריאות-של-מיון-מהיר" class="nav-link" data-scroll-target="#תרגיל-28-הקריאות-של-מיון-מהיר">תרגיל 28 – הקריאות של מיון מהיר</a></li>
+  <li><a href="#תרגיל-29-המקרה-הממוצע-והמקרה-הגרוע" id="toc-תרגיל-29-המקרה-הממוצע-והמקרה-הגרוע" class="nav-link" data-scroll-target="#תרגיל-29-המקרה-הממוצע-והמקרה-הגרוע">תרגיל 29 – המקרה הממוצע והמקרה הגרוע</a></li>
+  <li><a href="#תרגיל-30-מיון-מהיר-אינו-יציב" id="toc-תרגיל-30-מיון-מהיר-אינו-יציב" class="nav-link" data-scroll-target="#תרגיל-30-מיון-מהיר-אינו-יציב">תרגיל 30 – מיון מהיר אינו יציב</a></li>
+  <li><a href="#תרגיל-31-בונוס-החלוקה-של-hoare" id="toc-תרגיל-31-בונוס-החלוקה-של-hoare" class="nav-link" data-scroll-target="#תרגיל-31-בונוס-החלוקה-של-hoare">תרגיל 31 – בונוס: החלוקה של Hoare</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -190,7 +194,7 @@ window.Quarto = {
 </header>
 
 
-<p><strong>עודכן לאחרונה: 04.11.2026</strong></p>
+<p><strong>עודכן לאחרונה: 18.11.2026</strong></p>
 <p>התרגילים של הקורס מרוכזים בקובץ הזה. המטלות ב-Moodle יהיו מתוך הקובץ הזה (למשל "תרגילים 1–6").</p>
 <p>הקובץ יעודכן במהלך הסמסטר.</p>
 <section id="הנחיות-כלליות" class="level1">
@@ -199,35 +203,35 @@ window.Quarto = {
 <li><p>תרגילי תכנות יש לכתוב בשפת Python. הערות (comments), שמות משתנים ופלט – באנגלית.</p></li>
 <li><p>פתרונות ניתן להגיש באחד משני אופנים:</p>
 <ul>
-<li>ב-GitHub, על ידי העלאה למאגר האישי שלכן. שימו לב לא לשנות את הקבצים אחרי מועד ההגשה.</li>
+<li>ב-GitHub, על ידי העלאה למאגר האישי שלך. שימי לב לא לשנות את הקבצים אחרי מועד ההגשה.</li>
 <li>על ידי העלאת הקבצים ישירות למטלה ב-Moodle. יש להעלות את הקבצים המקוריים (קבצי py, md, txt או docx) ולא צילומי מסך של קוד.</li>
 </ul></li>
-<li><p>בכל תרגיל מופיעים שמות הקבצים להגשה, בתחילת התרגיל או בסופו. יש להגיש את הקבצים בשמות האלו.</p></li>
+<li><p>בכל תרגיל מופיעים שמות הקבצים להגשה: בתרגילים 1–9 ליד כל סעיף, ומתרגיל 10 בתחילת התרגיל. יש להגיש את הקבצים בשמות האלו.</p></li>
 <li><p>קובץ התשובות של כל תרגיל הוא הקובץ שבו כותבים את התשובות במילים, הטבלאות וההוכחות: <code>exNN.md</code> או <code>exNN.docx</code>, למשל <code>ex07.md</code>.</p></li>
-<li><p>את קובץ התשובות אפשר לכתוב בפורמט md או ב-Word, לבחירתכן. השימוש ב-md הופך להיות נפוץ מפני שמנועי ה-AI "אוהבים" פורמט טקסטואלי. גם git מיועד בעיקר לקבצים טקסטואליים. יחד עם זאת, נכון להיום, אין תמיכה טובה בעברית בעורך של Visual Studio Code. ישנם תוספים שונים שניתן לנסות, וניתן גם לכתוב ב-Word ואז לבקש ממנוע AI להמיר את הקובץ ל-md עבורכן.</p></li>
-<li><p>קוד מגישים רק כשהוא מופיע בשורת ההגשה. כשרק מריצים קוד קיים, או מוסיפים לו הדפסות כדי לבדוק את התשובות, אין צורך להגיש את הקוד.</p></li>
-<li><p>כשהקוד של כמה סעיפים נמצא באותו קובץ, סמנו כל סעיף בהערה (למשל <code dir="ltr"># Part 3</code>) לפני הקוד שלו.</p></li>
-<li><p>בחלק מהתרגילים מגישים גם את הפלט של התוכנית, בקובץ טקסט (למשל <code>ex11_output.txt</code>). אפשר להעתיק את הפלט מהטרמינל לקובץ, או לשמור אותו בקובץ ישירות, בפקודה הבאה בטרמינל של VS Code (הפלט לא יוצג אז בטרמינל):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> ex11.py <span class="op">&gt;</span> ex11_output.txt</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>את קובץ התשובות אפשר לכתוב בפורמט md או ב-Word, לבחירתך. השימוש ב-md הופך להיות נפוץ מפני שמנועי ה-AI "אוהבים" פורמט טקסטואלי. גם git מיועד בעיקר לקבצים טקסטואליים. יחד עם זאת, נכון להיום, אין תמיכה טובה בעברית בעורך של Visual Studio Code. ישנם תוספים שונים שניתן לנסות, וניתן גם לכתוב ב-Word ואז לבקש ממנוע AI להמיר את הקובץ ל-md עבורך.</p></li>
+<li><p>קוד מגישים רק כשהתרגיל מבקש קובץ קוד (למשל <code>ex10.py</code>). כשרק מריצים קוד קיים, או מוסיפים לו הדפסות כדי לבדוק את התשובות, אין צורך להגיש את הקוד.</p></li>
+<li><p>כשהקוד של כמה סעיפים נמצא באותו קובץ, סמני כל סעיף בהערה (למשל <code dir="ltr"># Part 3</code>) לפני הקוד שלו.</p></li>
+<li><p>בחלק מהתרגילים מגישים גם את הפלט של התוכנית, בקובץ טקסט (למשל <code>ex12_output.txt</code>). אפשר להעתיק את הפלט מהטרמינל לקובץ, או לשמור אותו בקובץ ישירות, בפקודה הבאה בטרמינל של VS Code (הפלט לא יוצג אז בטרמינל):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> ex12.py <span class="op">&gt;</span> ex12_output.txt</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>נוסחאות: ב-Word אפשר להשתמש בעורך המשוואות. בקובץ md אפשר לכתוב נוסחה בין שני סימני דולר, ו-GitHub יציג אותה כנוסחה. למשל, השורה הבאה:</p></li>
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>$\log_2 1024 = 10$</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
 <p>מוצגת כך:</p>
 <p><span class="math inline">\(\log_2 1024 = 10\)</span></p>
-<p>שימו לב שנוסחאות שמופיעות בשורה שבה יש גם עברית עלולות "להתהפך" (תלוי במערכת שמציגה את ה-md). מומלץ לכתוב את הנוסחאות בשורה נפרדת, אלא אם כן השורה מכילה רק נוסחאות או אנגלית.</p>
+<p>שימי לב שנוסחאות שמופיעות בשורה שבה יש גם עברית עלולות "להתהפך" (תלוי במערכת שמציגה את ה-md). מומלץ לכתוב את הנוסחאות בשורה נפרדת, אלא אם כן השורה מכילה רק נוסחאות או אנגלית.</p>
 <ul>
-<li>חלק מהתרגילים נפתור בכיתה. גם תרגיל שפתרתן בכיתה יש להגיש ב-Moodle כרגיל.</li>
+<li>חלק מהתרגילים נפתור בכיתה. גם תרגיל שפתרת בכיתה יש להגיש ב-Moodle כרגיל.</li>
 <li>מותר להתייעץ ולעבוד בצוות, אבל כל אחת מגישה בנפרד.</li>
-<li>מותר להשתמש בבינה מלאכותית, אבל חובה להבין את התשובה ואת הקוד. יהיו בחנים ומבחן ללא בינה מלאכותית, ובהם תתבקשו להסביר קוד ותשובות שהופיעו בשיעור ובתרגילים.</li>
-<li>סעיפים שמסומנים <strong>בלי בינה מלאכותית</strong> הם תרגול לבחנים ולמבחן: מומלץ לעשות אותם בעצמכן.</li>
+<li>מותר להשתמש בבינה מלאכותית, אבל חובה להבין את התשובה ואת הקוד. יהיו בחנים ומבחן ללא בינה מלאכותית, ובהם תתבקשי להסביר קוד ותשובות שהופיעו בשיעור ובתרגילים.</li>
+<li>מומלץ להשתמש בבינה מלאכותית כמה שפחות, ולפתור את התרגילים בעצמך: זה התרגול הטוב ביותר לבחנים ולמבחן.</li>
 <li>הקבצים שבתיקייה <code>code</code> משמשים בתרגילים. מריצים אותם מתוך התיקייה הזו.</li>
 </ul>
 </section>
 <section id="חזקות-ולוגריתמים" class="level1">
 <h1>חזקות ולוגריתמים</h1>
-<section id="תרגיל-1-חישוב-בראש-בלי-בינה-מלאכותית" class="level2">
-<h2 class="anchored" data-anchor-id="תרגיל-1-חישוב-בראש-בלי-בינה-מלאכותית">תרגיל 1 – חישוב בראש (בלי בינה מלאכותית)</h2>
-<p>חשבו בלי מחשבון את הביטויים הבאים. אם התשובה אינה מספר שלם, מספיק ערך מקורב.</p>
+<section id="תרגיל-1-חישוב-בראש" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-1-חישוב-בראש">תרגיל 1 – חישוב בראש</h2>
+<p>חשבי בלי מחשבון את הביטויים הבאים. אם התשובה אינה מספר שלם, מספיק ערך מקורב.</p>
 <p><span class="math display">\[
 \begin{array}{ll}
 \text{(a)} &amp; \log_2 1024 \\
@@ -239,14 +243,14 @@ window.Quarto = {
 \text{(g)} &amp; 9^{1/2}, \quad 8^{1/3}
 \end{array}
 \]</span></p>
-<p>בסעיפים (c), (e) ו-(f) השתמשו בקירוב הבא:</p>
+<p>בסעיפים (c), (e) ו-(f) השתמשי בקירוב הבא:</p>
 <p><span class="math display">\[
 2^{10} = 1024 \approx 10^3
 \]</span></p>
-<p>אחר כך בדקו את התשובות בפייתון, בעזרת הפונקציות שבמודול הבא:</p>
+<p>אחר כך בדקי את התשובות בפייתון, בעזרת הפונקציות שבמודול הבא:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p>רכזו את התשובות בטבלה עם שלוש עמודות: הביטוי, התשובה שלכן, והתוצאה בפייתון.</p>
-<p>בנוסף, הסבירו את החישוב של סעיפים (c), (d), (f) ו-(g), בעזרת ההגדרות והכללים של חזקות ולוגריתמים. כתבו את ההסברים מתחת לטבלה, כל שלב בשורה נפרדת. הנה שני חישובים לדוגמא:</p>
+<p>רכזי את התשובות בטבלה עם שלוש עמודות: הביטוי, התשובה שלך, והתוצאה בפייתון.</p>
+<p>בנוסף, הסבירי את החישוב של סעיפים (c), (d), (f) ו-(g), בעזרת ההגדרות והכללים של חזקות ולוגריתמים. כתבי את ההסברים מתחת לטבלה, כל שלב בשורה נפרדת. הנה שני חישובים לדוגמא:</p>
 <p><span class="math display">\[
 2^{40} = (2^{10})^4 \approx (10^3)^4 = 10^{12}
 \]</span></p>
@@ -261,15 +265,15 @@ window.Quarto = {
 \end{aligned}
 \]</span></p>
 <p><strong>להגשה:</strong> בקובץ התשובות – הטבלה, ומתחתיה ההסברים לסעיפים (c), (d), (f) ו-(g).</p>
-<p>כדי ליצור טבלה בקובץ md, העתיקו את הדוגמה הבאה והוסיפו שורה לכל ביטוי:</p>
+<p>כדי ליצור טבלה בקובץ md, העתיקי את הדוגמה הבאה והוסיפי שורה לכל ביטוי:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> expression <span class="pp">|</span> my answer <span class="pp">|</span> Python result <span class="pp">|</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="pp">|------------|-----------|---------------|</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> log2(16)   <span class="pp">|</span> 4         <span class="pp">|</span> 4.0           <span class="pp">|</span></span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
 <p>השורה השנייה (עם המקפים) חייבת להופיע מתחת לשורת הכותרות. אין צורך ליישר את העמודות: מספיק שבכל שורה יהיה אותו מספר של קווים אנכיים.</p>
 </section>
-<section id="תרגיל-2-כללי-לוגריתמים-בלי-בינה-מלאכותית" class="level2">
-<h2 class="anchored" data-anchor-id="תרגיל-2-כללי-לוגריתמים-בלי-בינה-מלאכותית">תרגיל 2 – כללי לוגריתמים (בלי בינה מלאכותית)</h2>
-<p>הראו כי:</p>
+<section id="תרגיל-2-כללי-לוגריתמים" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-2-כללי-לוגריתמים">תרגיל 2 – כללי לוגריתמים</h2>
+<p>הראי כי:</p>
 <p><span class="math display">\[
 \begin{array}{ll}
 \text{(a)} &amp; \log_2 (2x) = \log_2 x + 1 \\
@@ -277,72 +281,72 @@ window.Quarto = {
 \text{(c)} &amp; \log_b x = \dfrac{\log_a x}{\log_a b}
 \end{array}
 \]</span></p>
-<p>בנוסף, הראו שהיחס הבא זהה לכל <span class="math inline">\(n &gt; 1\)</span>, ומצאו מהו:</p>
+<p>בנוסף, הראי שהיחס הבא זהה לכל <span class="math inline">\(n &gt; 1\)</span>, ומצאי מהו:</p>
 <p><span class="math display">\[
 \frac{\log_2 n}{\log_{10} n}
 \]</span></p>
-<p>הדרכה: סמנו <span class="math inline">\(x = b^m\)</span> וגם <span class="math inline">\(y = b^n\)</span>, והשתמשו בכללי החזקות.</p>
+<p>הדרכה: סמני <span class="math inline">\(x = b^m\)</span> וגם <span class="math inline">\(y = b^n\)</span>, והשתמשי בכללי החזקות.</p>
 <p><strong>להגשה:</strong> בקובץ התשובות – ההוכחות של סעיפים (a), (b) ו-(c), והתשובה לגבי היחס.</p>
 </section>
 <section id="תרגיל-3-כמה-פעמים-אפשר-לחלק-ב-k" class="level2">
 <h2 class="anchored" data-anchor-id="תרגיל-3-כמה-פעמים-אפשר-לחלק-ב-k">תרגיל 3 – כמה פעמים אפשר לחלק ב-k?</h2>
 <ol type="1">
-<li><p>כתבו פונקציה שמקבלת שני מספרים שלמים חיוביים, <code>n</code> ו-<code>k</code>, ומחזירה כמה פעמים צריך לחלק את <code>n</code> ב-<code>k</code> (חלוקה שלמה) עד שמגיעים ל-1. חתימת הפונקציה:</p>
+<li><p>כתבי פונקציה שמקבלת שני מספרים שלמים חיוביים, <code>n</code> ו-<code>k</code>, ומחזירה כמה פעמים צריך לחלק את <code>n</code> ב-<code>k</code> (חלוקה שלמה) עד שמגיעים ל-1. חתימת הפונקציה:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> num_divisions_to_1(n, k):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>להגשה:</strong> הפונקציה בקובץ <code>ex03.py</code>.</p></li>
-<li><p>לפני שאתן מריצות: מה תחזיר הפונקציה עבור כל אחד מהערכים הבאים? (בלי בינה מלאכותית)</p>
+<li><p>לפני שאת מריצה: מה תחזיר הפונקציה עבור כל אחד מהערכים הבאים?</p>
 <p>עבור <code>k = 2</code>, והערכים הבאים של <code>n</code>:</p>
 <pre class="text"><code>8, 10, 100, 1000, 1024, 1000000, 1000000000</code></pre>
 <p>עבור <code>k = 10</code>, והערכים הבאים של <code>n</code>:</p>
 <pre class="text"><code>1000, 1000000</code></pre>
 <p><strong>להגשה:</strong> בקובץ התשובות – התחזיות, בטבלה של סעיף 4.</p></li>
-<li><p>מה יקרה אם נקרא לפונקציה עם <code>k = 1</code>? (בלי בינה מלאכותית) הוסיפו לפונקציה בדיקה שמונעת את המצב הזה.</p>
+<li><p>מה יקרה אם נקרא לפונקציה עם <code>k = 1</code>? הוסיפי לפונקציה בדיקה שמונעת את המצב הזה.</p>
 <p><strong>להגשה:</strong> הבדיקה – בפונקציה שבקובץ <code>ex03.py</code>. בקובץ התשובות – מה יקרה.</p></li>
-<li><p>הריצו, והשוו לערך של הלוגריתם המתאים. במודול <code>math</code> יש פונקציה כללית שמקבלת גם את הבסיס, ויש גם פונקציות מיוחדות לבסיסים 2 ו-10:</p>
+<li><p>הריצי, והשווי לערך של הלוגריתם המתאים. במודול <code>math</code> יש פונקציה כללית שמקבלת גם את הבסיס, ויש גם פונקציות מיוחדות לבסיסים 2 ו-10:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>math.log(n, k)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>math.log2(n)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>math.log10(n)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p>עבור <code>k = 10</code>, השוו את התוצאות של שתי הדרכים לחשב את הלוגריתם:</p>
+<p>עבור <code>k = 10</code>, השווי את התוצאות של שתי הדרכים לחשב את הלוגריתם:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>math.log(n, <span class="dv">10</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>math.log10(n)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p>מה אתן רואות? מותר להיעזר בבינה מלאכותית כדי להבין את ההבדל.</p>
-<p>רכזו בטבלה, לכל זוג של <code>n</code> ו-<code>k</code>, את התחזית שלכן מסעיף 2, את התוצאה ואת הלוגריתם.</p>
-<p><strong>להגשה:</strong> הקוד שמשווה את התוצאות ללוגריתם בקובץ <code>ex03.py</code>. בקובץ התשובות – הטבלה, ומה ראיתן בהשוואה בין שתי הדרכים לחשב את הלוגריתם.</p></li>
+<p>מה את רואה? מותר להיעזר בבינה מלאכותית כדי להבין את ההבדל.</p>
+<p>רכזי בטבלה, לכל זוג של <code>n</code> ו-<code>k</code>, את התחזית שלך מסעיף 2, את התוצאה ואת הלוגריתם.</p>
+<p><strong>להגשה:</strong> הקוד שמשווה את התוצאות ללוגריתם בקובץ <code>ex03.py</code>. בקובץ התשובות – הטבלה, ומה ראית בהשוואה בין שתי הדרכים לחשב את הלוגריתם.</p></li>
 <li><p>מה הקשר בין התוצאה של הפונקציה לבין הערך של הלוגריתם? מתי הם שווים? ועבור <code>k = 10</code>, מה הקשר בין התוצאה לבין מספר הספרות של <code>n</code>?</p>
 <p><strong>להגשה:</strong> בקובץ התשובות – התשובות.</p></li>
-<li><p>בונוס: בעזרת הפונקציה <code>num_divisions_to_1</code>, כתבו פונקציה שסופרת כמה פעמים צריך להכפיל את <code>n</code> ב-<code>k</code> עד שמגיעים ל-1, כאשר <code>k</code> קטן מ-1 (למשל, עבור <code>k = 0.75</code> בכל צעד נשארים שלושה רבעים מהמספר). ודאו בעזרת <code>assert</code> ש-<code>k</code> קטן מ-1. חתימת הפונקציה:</p>
+<li><p>בונוס: בעזרת הפונקציה <code>num_divisions_to_1</code>, כתבי פונקציה שסופרת כמה פעמים צריך להכפיל את <code>n</code> ב-<code>k</code> עד שמגיעים ל-1, כאשר <code>k</code> קטן מ-1 (למשל, עבור <code>k = 0.75</code> בכל צעד נשארים שלושה רבעים מהמספר). ודאי בעזרת <code>assert</code> ש-<code>k</code> קטן מ-1. חתימת הפונקציה:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> num_multiplications_to_1(n, k):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p>שימו לב ש-<code>num_divisions_to_1</code> עובדת גם כאשר <code>k</code> אינו מספר שלם. כמה צעדים יש עבור מיליון, עם <code>k = 0.75</code>? לאיזה לוגריתם זה קרוב?</p>
+<p>שימי לב ש-<code>num_divisions_to_1</code> עובדת גם כאשר <code>k</code> אינו מספר שלם. כמה צעדים יש עבור מיליון, עם <code>k = 0.75</code>? לאיזה לוגריתם זה קרוב?</p>
 <p><strong>להגשה:</strong> הפונקציה <code>num_multiplications_to_1</code> בקובץ <code>ex03.py</code>. בקובץ התשובות – מספר הצעדים עבור מיליון, והלוגריתם שהוא קרוב אליו.</p></li>
 </ol>
 </section>
 </section>
 <section id="סכומים" class="level1">
 <h1>סכומים</h1>
-<section id="תרגיל-4-טור-חשבוני-וטור-הנדסי-בלי-בינה-מלאכותית" class="level2">
-<h2 class="anchored" data-anchor-id="תרגיל-4-טור-חשבוני-וטור-הנדסי-בלי-בינה-מלאכותית">תרגיל 4 – טור חשבוני וטור הנדסי (בלי בינה מלאכותית)</h2>
+<section id="תרגיל-4-טור-חשבוני-וטור-הנדסי" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-4-טור-חשבוני-וטור-הנדסי">תרגיל 4 – טור חשבוני וטור הנדסי</h2>
 <ol type="1">
-<li><p>חשבו את הסכום <span class="math inline">\(1 + 2 + \dots + 100\)</span>, והסבירו את השיטה.</p>
+<li><p>חשבי את הסכום <span class="math inline">\(1 + 2 + \dots + 100\)</span>, והסבירי את השיטה.</p>
 <p><strong>להגשה:</strong> בקובץ התשובות – הסכום וההסבר.</p></li>
-<li><p>הוכיחו באינדוקציה ש:</p>
+<li><p>הוכיחי באינדוקציה ש:</p>
 <p><span class="math display">\[
 \sum_{i=1}^{n} i = \frac{n(n+1)}{2}
 \]</span></p>
 <p><strong>להגשה:</strong> בקובץ התשובות – ההוכחה.</p></li>
-<li><p>הוכיחו באינדוקציה ש:</p>
+<li><p>הוכיחי באינדוקציה ש:</p>
 <p><span class="math display">\[
 \sum_{i=0}^{k} 2^i = 2^{k+1} - 1
 \]</span></p>
 <p><strong>להגשה:</strong> בקובץ התשובות – ההוכחה.</p></li>
 <li><p>כמה זה <span class="math inline">\(1 + \frac{1}{2} + \frac{1}{4} + \dots + \frac{1}{2^k}\)</span>? האם הסכום יכול להיות גדול מ-2?</p>
 <p><strong>להגשה:</strong> בקובץ התשובות – התשובה וההסבר.</p></li>
-<li><p>בדקו את סעיפים 2 ו-3 בפייתון, עבור כמה ערכים של <code>n</code> ושל <code>k</code> לבחירתכן.</p>
+<li><p>בדקי את סעיפים 2 ו-3 בפייתון, עבור כמה ערכים של <code>n</code> ושל <code>k</code> לבחירתך.</p>
 <p><strong>להגשה:</strong> בקובץ התשובות – תוצאות הבדיקה.</p></li>
 </ol>
 </section>
-<section id="תרגיל-5-כמה-פעמים-רצה-הלולאה-בלי-בינה-מלאכותית" class="level2">
-<h2 class="anchored" data-anchor-id="תרגיל-5-כמה-פעמים-רצה-הלולאה-בלי-בינה-מלאכותית">תרגיל 5 – כמה פעמים רצה הלולאה? (בלי בינה מלאכותית)</h2>
-<p>לכל אחד מקטעי הקוד הבאים: כתבו נוסחה לערך של <code>count</code> בסוף הריצה (כפונקציה של <code>n</code>), וחשבו את הערך עבור <code>n = 10</code> ועבור <code>n = 1000</code> לפני ההרצה.</p>
+<section id="תרגיל-5-כמה-פעמים-רצה-הלולאה" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-5-כמה-פעמים-רצה-הלולאה">תרגיל 5 – כמה פעמים רצה הלולאה?</h2>
+<p>לכל אחד מקטעי הקוד הבאים: כתבי נוסחה לערך של <code>count</code> בסוף הריצה (כפונקציה של <code>n</code>), וחשבי את הערך עבור <code>n = 10</code> ועבור <code>n = 1000</code> לפני ההרצה.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># (a)</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>count <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n):</span>
@@ -374,9 +378,9 @@ window.Quarto = {
 <span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> j <span class="op">&gt;</span> <span class="dv">1</span>:</span>
 <span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a>        j <span class="op">=</span> j <span class="op">//</span> <span class="dv">2</span></span>
 <span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a>        count <span class="op">+=</span> <span class="dv">1</span></span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p>אחר כך הריצו את הקוד ובדקו. אפשר להיעזר בקובץ הבא:</p>
+<p>אחר כך הריצי את הקוד ובדקי. אפשר להיעזר בקובץ הבא:</p>
 <pre class="text"><code>code/count_steps.py</code></pre>
-<p>רכזו בטבלה, לכל קטע קוד: הנוסחה, התחזית לכל ערך של <code>n</code>, והתוצאה בפועל.</p>
+<p>רכזי בטבלה, לכל קטע קוד: הנוסחה, התחזית לכל ערך של <code>n</code>, והתוצאה בפועל.</p>
 <p><strong>להגשה:</strong> בקובץ התשובות – הטבלה.</p>
 </section>
 </section>
@@ -504,104 +508,125 @@ search Turing: index None, steps 4</code></pre></li>
 </section>
 <section id="תרגיל-9-מדידת-זמנים" class="level2">
 <h2 class="anchored" data-anchor-id="תרגיל-9-מדידת-זמנים">תרגיל 9 – מדידת זמנים</h2>
-<p>הריצו את הקובץ הבא:</p>
+<p>הריצי את הקובץ הבא:</p>
 <pre class="text"><code>code/search_timing.py</code></pre>
 <ol type="1">
-<li><p><strong>בלי בינה מלאכותית</strong>: לפני ההרצה, נחשו פי כמה החיפוש הבינארי יהיה מהיר יותר מהחיפוש הלינארי ברשימה של מיליון מספרים.</p>
+<li><p>לפני ההרצה, נחשי פי כמה החיפוש הבינארי יהיה מהיר יותר מהחיפוש הלינארי ברשימה של מיליון מספרים.</p>
 <p><strong>להגשה:</strong> בקובץ התשובות – התחזית.</p></li>
-<li><p>הריצו. מה היחס בפועל? הסבירו בעזרת מספר הצעדים של כל אחד מהחיפושים.</p>
+<li><p>הריצי. מה היחס בפועל? הסבירי בעזרת מספר הצעדים של כל אחד מהחיפושים.</p>
 <p><strong>להגשה:</strong> בקובץ התשובות – היחס וההסבר.</p></li>
-<li><p>שנו את גודל הרשימה (‏<code>n</code>) למאה אלף ולעשרה מיליון. איך משתנה הזמן של כל אחת משלוש השיטות? רכזו בטבלה את הזמנים של שלוש השיטות, לכל אחד משלושת הגדלים של הרשימה.</p>
+<li><p>שני את גודל הרשימה (‏<code>n</code>) למאה אלף ולעשרה מיליון. איך משתנה הזמן של כל אחת משלוש השיטות? רכזי בטבלה את הזמנים של שלוש השיטות, לכל אחד משלושת הגדלים של הרשימה.</p>
 <p><strong>להגשה:</strong> בקובץ התשובות – הטבלה וההסבר.</p></li>
-<li><p>החיפוש בקבוצה (‏<code>set</code>) מהיר אפילו מהחיפוש הבינארי. מה המחיר שלו? (רמז: בדקו כמה זמן לוקח לבנות את הקבוצה.)</p>
+<li><p>החיפוש בקבוצה (‏<code>set</code>) מהיר אפילו מהחיפוש הבינארי. מה המחיר שלו? (רמז: בדקי כמה זמן לוקח לבנות את הקבוצה.)</p>
 <p><strong>להגשה:</strong> בקובץ התשובות – התשובה.</p></li>
 </ol>
 </section>
-<section id="תרגיל-10-בונוס-המודול-bisect-ושורש-שלם" class="level2">
-<h2 class="anchored" data-anchor-id="תרגיל-10-בונוס-המודול-bisect-ושורש-שלם">תרגיל 10 – בונוס: המודול bisect ושורש שלם</h2>
+<section id="תרגיל-10-האם-הרשימה-ממוינת" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-10-האם-הרשימה-ממוינת">תרגיל 10 – האם הרשימה ממוינת?</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex10.docx</code> (או <code>ex10.md</code>). את הקוד בקובץ <code>ex10.py</code>. את הפלט בקובץ <code>ex10_output.txt</code>.</p>
+<p>חיפוש בינארי עובד רק על רשימה ממוינת. בתרגיל הזה נבדוק מה קורה כשהרשימה אינה ממוינת, ואיך אפשר לבדוק אם היא ממוינת.</p>
 <ol type="1">
-<li><p>קראו את התיעוד של המודול <code>bisect</code> בכתובת הבאה:</p>
+<li><p>כתבי פונקציה שמחזירה <code>True</code> אם הרשימה ממוינת לפי המפתח (מהקטן לגדול; מותר שיהיו מפתחות שווים), ו-<code>False</code> אחרת. על הפונקציה לעצור ברגע שהיא מוצאת שני פריטים סמוכים שאינם בסדר הנכון. חתימת הפונקציה:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> is_sorted(a, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>הוסיפי את הקוד הבא, והריצי:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>tests <span class="op">=</span> [[<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">8</span>], [<span class="dv">8</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">1</span>], [<span class="dv">5</span>, <span class="dv">1</span>, <span class="dv">9</span>, <span class="dv">3</span>, <span class="dv">7</span>], [<span class="dv">7</span>], []]</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> a <span class="kw">in</span> tests:</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(a, is_sorted(a))</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>by_name <span class="op">=</span> <span class="bu">sorted</span>(scientists, key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">0</span>])</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(is_sorted(by_name, key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">0</span>]))</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(is_sorted(by_name, key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">2</span>]))</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>כמה השוואות עושה הפונקציה על רשימה של <code>n</code> פריטים, במקרה הטוב ובמקרה הגרוע? תני דוגמה לרשימה בכל אחד מהמקרים. מה הפונקציה מחזירה עבור רשימה ריקה ועבור רשימה עם פריט אחד, ולמה זה הגיוני?</p></li>
+<li><p>מה קורה כשמריצים חיפוש בינארי על רשימה שאינה ממוינת? הריצי את הפונקציה מתרגיל 7 (הגרסה שמדפיסה את הצעדים) על הרשימה הבאה, וחפשי בה כל אחד מהפריטים שלה:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> [<span class="dv">5</span>, <span class="dv">1</span>, <span class="dv">9</span>, <span class="dv">3</span>, <span class="dv">7</span>]</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x <span class="kw">in</span> a:</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"search"</span>, x, <span class="st">"-&gt;"</span>, binary_search(a, x))</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>אילו פריטים נמצאו, ואילו לא? בחרי פריט אחד שלא נמצא, והסבירי בעזרת הפלט למה החיפוש לא מצא אותו.</p></li>
+<li><p>חברה מציעה להוסיף בדיקה לתחילת הפונקציה <code>binary_search</code>, כדי שהיא לא תחזיר תשובה שגויה על רשימה שאינה ממוינת:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> is_sorted(a, key):</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"the list is not sorted"</span>)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>כמה צעדים יעשה החיפוש עם הבדיקה הזו ברשימה ממוינת של מיליון פריטים? האם עדיין כדאי להשתמש בחיפוש בינארי במקום בחיפוש לינארי? מתי כן כדאי לבדוק שהרשימה ממוינת?</p></li>
+</ol>
+</section>
+<section id="תרגיל-11-בונוס-המודול-bisect-ושורש-שלם" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-11-בונוס-המודול-bisect-ושורש-שלם">תרגיל 11 – בונוס: המודול bisect ושורש שלם</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex11.docx</code> (או <code>ex11.md</code>). את הקוד בקובץ <code>ex11.py</code>.</p>
+<ol type="1">
+<li><p>קראי את התיעוד של המודול <code>bisect</code> בכתובת הבאה:</p>
 <pre class="text"><code>https://docs.python.org/3/library/bisect.html</code></pre>
-<p><strong>בלי בינה מלאכותית</strong>: מה מחזירות הקריאות הבאות?</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> bisect</span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">7</span>]</span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>bisect.bisect_left(a, <span class="dv">3</span>)</span>
-<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>bisect.bisect_right(a, <span class="dv">3</span>)</span>
-<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>bisect.bisect_left(a, <span class="dv">4</span>)</span>
-<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>bisect.bisect_left(a, <span class="dv">0</span>)</span>
-<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>bisect.bisect_left(a, <span class="dv">9</span>)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>להגשה:</strong> בקובץ התשובות – התחזיות לצד התוצאות בפועל.</p></li>
-<li><p>בעזרת שתי הפונקציות שבסעיף 1, כתבו פונקציה שסופרת כמה פעמים מופיע ערך ברשימה ממוינת, ושמספר הצעדים שלה הוא בערך <span class="math inline">\(2 \log_2 n\)</span> בלבד.</p>
-<p><strong>להגשה:</strong> הפונקציה והבדיקות שלה בקובץ <code>ex10.py</code>.</p></li>
-<li><p>חיפוש בינארי עובד גם בלי רשימה: כתבו פונקציה שמחשבת את השורש השלם של מספר שלם חיובי (המספר השלם הגדול ביותר שהריבוע שלו לא גדול מהמספר), בעזרת חיפוש בינארי ובלי להשתמש בשורש או בחזקה של 0.5. חתימת הפונקציה:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> int_sqrt(n):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p>בדקו את הפונקציה מול הפונקציה הבאה:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>math.isqrt(n)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>להגשה:</strong> הפונקציה והבדיקות שלה בקובץ <code>ex10.py</code>.</p></li>
+<p>הדפיסי את התוצאות של הקריאות הבאות:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> bisect</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">7</span>]</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>bisect.bisect_left(a, <span class="dv">3</span>)</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>bisect.bisect_right(a, <span class="dv">3</span>)</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>bisect.bisect_left(a, <span class="dv">4</span>)</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>bisect.bisect_left(a, <span class="dv">0</span>)</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>bisect.bisect_left(a, <span class="dv">9</span>)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>בקובץ התשובות כתבי את התוצאות, והסבירי בעזרת התיעוד את ההבדל בין <code>bisect_left</code> לבין <code>bisect_right</code>.</p></li>
+<li><p>בעזרת שתי הפונקציות שבסעיף 1, כתבי פונקציה שסופרת כמה פעמים מופיע ערך ברשימה ממוינת, ושמספר הצעדים שלה הוא בערך <span class="math inline">\(2 \log_2 n\)</span> בלבד.</p></li>
+<li><p>חיפוש בינארי עובד גם בלי רשימה: כתבי פונקציה שמחשבת את השורש השלם של מספר שלם חיובי (המספר השלם הגדול ביותר שהריבוע שלו לא גדול מהמספר), בעזרת חיפוש בינארי ובלי להשתמש בשורש או בחזקה של 0.5. חתימת הפונקציה:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> int_sqrt(n):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>בדקי את הפונקציה מול הפונקציה הבאה:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>math.isqrt(n)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ol>
 </section>
 </section>
 <section id="מיון" class="level1">
 <h1>מיון</h1>
-<section id="תרגיל-11-מיון-לפי-מפתח" class="level2">
-<h2 class="anchored" data-anchor-id="תרגיל-11-מיון-לפי-מפתח">תרגיל 11 – מיון לפי מפתח</h2>
+<section id="תרגיל-12-מיון-לפי-מפתח" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-12-מיון-לפי-מפתח">תרגיל 12 – מיון לפי מפתח</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex12.docx</code> (או <code>ex12.md</code>). את הקוד בקובץ <code>ex12.py</code>. את הפלט בקובץ <code>ex12_output.txt</code>.</p>
 <p>נתונה הרשימה הבאה:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>students <span class="op">=</span> [(<span class="st">"Yael"</span>, <span class="dv">88</span>), (<span class="st">"Shira"</span>, <span class="dv">92</span>), (<span class="st">"Ayala"</span>, <span class="dv">88</span>), (<span class="st">"Miri"</span>, <span class="dv">75</span>), (<span class="st">"Hadas"</span>, <span class="dv">92</span>)]</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>students <span class="op">=</span> [(<span class="st">"Yael"</span>, <span class="dv">88</span>), (<span class="st">"Shira"</span>, <span class="dv">92</span>), (<span class="st">"Ayala"</span>, <span class="dv">88</span>), (<span class="st">"Miri"</span>, <span class="dv">75</span>), (<span class="st">"Hadas"</span>, <span class="dv">92</span>)]</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
 <ol type="1">
-<li><p>כתבו תוכנית שמדפיסה את התוצאה של כל אחת מהקריאות הבאות. לפני כל תוצאה הדפיסו את המספר של הקריאה (1 עד 7):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="bu">sorted</span>(students, key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">0</span>])                 <span class="co"># 1</span></span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="bu">sorted</span>(students, key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">1</span>])                 <span class="co"># 2</span></span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="bu">sorted</span>(students, key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">1</span>], reverse<span class="op">=</span><span class="va">True</span>)   <span class="co"># 3</span></span>
-<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a><span class="bu">sorted</span>(students, key<span class="op">=</span><span class="kw">lambda</span> s: (<span class="op">-</span>s[<span class="dv">1</span>], s[<span class="dv">0</span>]))        <span class="co"># 4</span></span>
-<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="bu">sorted</span>(students, key<span class="op">=</span><span class="kw">lambda</span> s: <span class="bu">len</span>(s[<span class="dv">0</span>]))            <span class="co"># 5</span></span>
-<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a><span class="bu">sorted</span>(students)                                     <span class="co"># 6</span></span>
-<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>students.sort(key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">1</span>])                    <span class="co"># 7</span></span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<li><p>כתבי תוכנית שמדפיסה את התוצאה של כל אחת מהקריאות הבאות. לפני כל תוצאה הדפיסי את המספר של הקריאה (1 עד 7):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="bu">sorted</span>(students, key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">0</span>])                 <span class="co"># 1</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="bu">sorted</span>(students, key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">1</span>])                 <span class="co"># 2</span></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="bu">sorted</span>(students, key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">1</span>], reverse<span class="op">=</span><span class="va">True</span>)   <span class="co"># 3</span></span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a><span class="bu">sorted</span>(students, key<span class="op">=</span><span class="kw">lambda</span> s: (<span class="op">-</span>s[<span class="dv">1</span>], s[<span class="dv">0</span>]))        <span class="co"># 4</span></span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a><span class="bu">sorted</span>(students, key<span class="op">=</span><span class="kw">lambda</span> s: <span class="bu">len</span>(s[<span class="dv">0</span>]))            <span class="co"># 5</span></span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a><span class="bu">sorted</span>(students)                                     <span class="co"># 6</span></span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>students.sort(key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">1</span>])                    <span class="co"># 7</span></span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
 <p>למשל, כך מדפיסים את הקריאה הראשונה, וזו השורה הראשונה בפלט:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">1</span>, <span class="bu">sorted</span>(students, key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">0</span>]))</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">1</span>, <span class="bu">sorted</span>(students, key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">0</span>]))</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
 <pre class="text"><code>1 [('Ayala', 88), ('Hadas', 92), ('Miri', 75), ('Shira', 92), ('Yael', 88)]</code></pre>
-<p>בקריאה 7, הדפיסו את מה שהקריאה מחזירה, ובשורה נפרדת גם את <code>students</code> אחריה. שימו לב שהקריאה הזו משנה את הרשימה, ולכן היא צריכה להיות האחרונה בתוכנית.</p>
-<p><strong>להגשה:</strong> התוכנית בקובץ <code>ex11.py</code>, והפלט שלה בקובץ <code>ex11_output.txt</code>.</p></li>
-<li><p>צרו טבלה עם שתי עמודות: הקריאה, והסבר קצר במילים של מה שהיא עושה. ההסבר צריך להיות מדויק מספיק כדי שאפשר יהיה לכתוב לפיו את הקריאה בחזרה. אפשר לכתוב את ההסבר בעברית או באנגלית. למשל:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> call <span class="pp">|</span> what it does <span class="pp">|</span></span>
-<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a><span class="pp">|------|--------------|</span></span>
-<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`sorted(students, key=lambda s: s[0])`</span> <span class="pp">|</span> sort by name <span class="pp">|</span></span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>להגשה:</strong> בקובץ התשובות – הטבלה.</p></li>
+<p>בקריאה 7, הדפיסי את מה שהקריאה מחזירה, ובשורה נפרדת גם את <code>students</code> אחריה. שימי לב שהקריאה הזו משנה את הרשימה, ולכן היא צריכה להיות האחרונה בתוכנית.</p></li>
+<li><p>צרי טבלה עם שתי עמודות: הקריאה, והסבר קצר במילים של מה שהיא עושה. ההסבר צריך להיות מדויק מספיק כדי שאפשר יהיה לכתוב לפיו את הקריאה בחזרה. אפשר לכתוב את ההסבר בעברית או באנגלית. למשל:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> call <span class="pp">|</span> what it does <span class="pp">|</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="pp">|------|--------------|</span></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`sorted(students, key=lambda s: s[0])`</span> <span class="pp">|</span> sort by name <span class="pp">|</span></span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>בפלט של קריאה 2, יעל מופיעה לפני איילה, למרות שאיילה קודמת לה לפי האלף-בית. למה?</p>
-<p>ובקריאה 3: באיזה סדר מופיעות יעל ואיילה, ובאיזה סדר שירה והדס? השוו לפלט של קריאה 2, מהסוף להתחלה. מה זה אומר על הפרמטר <code>reverse</code>?</p>
-<p><strong>להגשה:</strong> בקובץ התשובות – התשובות.</p></li>
-<li><p>קריאות 1 ו-6 החזירו את אותה תוצאה. למה? (רמז: איך פייתון משווה שני tuples?) האם יש רשימה של זוגות שעבורה התוצאות של שתי הקריאות שונות? תנו דוגמה, ובדקו אותה.</p>
-<p><strong>להגשה:</strong> בקובץ התשובות – התשובה והדוגמה.</p></li>
-<li><p>מה הדפיסה קריאה 7, ומה הודפס כשהדפסתן את <code>students</code> אחריה? מה ההבדל בין הפונקציה <code>sorted</code> לבין הפעולה <code>sort</code> של רשימה?</p>
-<p><strong>להגשה:</strong> בקובץ התשובות – התשובה.</p></li>
-<li><p>הוסיפו לתוכנית את שתי הקריאות הבאות (לפני קריאה 7), והדפיסו את התוצאות שלהן:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="bu">sorted</span>(students, key<span class="op">=</span><span class="kw">lambda</span> s: (<span class="op">-</span>s[<span class="dv">1</span>], s[<span class="dv">0</span>]))</span>
-<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="bu">sorted</span>(<span class="bu">sorted</span>(students, key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">0</span>]), key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">1</span>], reverse<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p>הסבירו במילים מה עושה כל אחת מהן, ולמה התוצאות זהות. האם יש רשימה שעבורה התוצאות שלהן שונות?</p>
-<p><strong>להגשה:</strong> הקריאות בקובץ <code>ex11.py</code>, והפלט בקובץ <code>ex11_output.txt</code>. בקובץ התשובות – ההסבר.</p></li>
-<li><p>בכיוון ההפוך: כתבו קריאה לפונקציה <code>sorted</code> לכל אחד מהתיאורים הבאים. הוסיפו אותן לתוכנית (לפני קריאה 7), ובדקו בפלט שהן עושות את מה שכתוב:</p>
+<p>ובקריאה 3: באיזה סדר מופיעות יעל ואיילה, ובאיזה סדר שירה והדס? השווי לפלט של קריאה 2, מהסוף להתחלה. מה זה אומר על הפרמטר <code>reverse</code>?</p></li>
+<li><p>קריאות 1 ו-6 החזירו את אותה תוצאה. למה? (רמז: איך פייתון משווה שני tuples?) האם יש רשימה של זוגות שעבורה התוצאות של שתי הקריאות שונות? תני דוגמה, ובדקי אותה.</p></li>
+<li><p>מה הדפיסה קריאה 7, ומה הודפס כשהדפסת את <code>students</code> אחריה? מה ההבדל בין הפונקציה <code>sorted</code> לבין הפעולה <code>sort</code> של רשימה?</p></li>
+<li><p>הוסיפי לתוכנית את שתי הקריאות הבאות (לפני קריאה 7), והדפיסי את התוצאות שלהן:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="bu">sorted</span>(students, key<span class="op">=</span><span class="kw">lambda</span> s: (<span class="op">-</span>s[<span class="dv">1</span>], s[<span class="dv">0</span>]))</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="bu">sorted</span>(<span class="bu">sorted</span>(students, key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">0</span>]), key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">1</span>], reverse<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>הסבירי במילים מה עושה כל אחת מהן, ולמה התוצאות זהות. האם יש רשימה שעבורה התוצאות שלהן שונות?</p></li>
+<li><p>בכיוון ההפוך: כתבי קריאה לפונקציה <code>sorted</code> לכל אחד מהתיאורים הבאים. הוסיפי אותן לתוכנית (לפני קריאה 7), ובדקי בפלט שהן עושות את מה שכתוב:</p>
 <ul>
 <li>מיון לפי האות האחרונה של השם.</li>
 <li>מיון לפי אורך השם, מהארוך לקצר.</li>
 <li>מיון לפי הציון, מהנמוך לגבוה, וכשהציון שווה – לפי השם, לפי האלף-בית.</li>
-</ul>
-<p><strong>להגשה:</strong> הקריאות בקובץ <code>ex11.py</code>, והפלט בקובץ <code>ex11_output.txt</code>.</p></li>
+</ul></li>
 </ol>
 </section>
-<section id="תרגיל-12-מעקב-אחרי-מיון-הכנסה" class="level2">
-<h2 class="anchored" data-anchor-id="תרגיל-12-מעקב-אחרי-מיון-הכנסה">תרגיל 12 – מעקב אחרי מיון הכנסה</h2>
+<section id="תרגיל-13-מעקב-אחרי-מיון-הכנסה" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-13-מעקב-אחרי-מיון-הכנסה">תרגיל 13 – מעקב אחרי מיון הכנסה</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex13.docx</code> (או <code>ex13.md</code>). את הקוד בקובץ <code>ex13.py</code>. את הפלט בקובץ <code>ex13_output.txt</code>.</p>
 <p>נתונה הפונקציה מהמצגת:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> insertion_sort(a, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span>
-<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="bu">len</span>(a)):</span>
-<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>        item <span class="op">=</span> a[i]</span>
-<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>        j <span class="op">=</span> i <span class="op">-</span> <span class="dv">1</span></span>
-<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> j <span class="op">&gt;=</span> <span class="dv">0</span> <span class="kw">and</span> key(a[j]) <span class="op">&gt;</span> key(item):</span>
-<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>            a[j <span class="op">+</span> <span class="dv">1</span>] <span class="op">=</span> a[j]</span>
-<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a>            j <span class="op">-=</span> <span class="dv">1</span></span>
-<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a>        a[j <span class="op">+</span> <span class="dv">1</span>] <span class="op">=</span> item</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> insertion_sort(a, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="bu">len</span>(a)):</span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>        item <span class="op">=</span> a[i]</span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>        j <span class="op">=</span> i <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> j <span class="op">&gt;=</span> <span class="dv">0</span> <span class="kw">and</span> key(a[j]) <span class="op">&gt;</span> key(item):</span>
+<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a>            a[j <span class="op">+</span> <span class="dv">1</span>] <span class="op">=</span> a[j]</span>
+<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a>            j <span class="op">-=</span> <span class="dv">1</span></span>
+<span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a>        a[j <span class="op">+</span> <span class="dv">1</span>] <span class="op">=</span> item</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
 <ol type="1">
-<li><p>כתבו גרסה של הפונקציה שמדפיסה מה קורה בכל צעד של הלולאה החיצונית. חתימת הפונקציה:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> insertion_sort_trace(a, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<li><p>כתבי גרסה של הפונקציה שמדפיסה מה קורה בכל צעד של הלולאה החיצונית. חתימת הפונקציה:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> insertion_sort_trace(a, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
 <p>בהתחלה הפונקציה מדפיסה את הרשימה. בסוף כל צעד היא מדפיסה שורה אחת, ובה: הערך של <code>i</code>, הערך של <code>item</code>, מספר ההשוואות ומספר ההזזות בצעד הזה, החלק הממוין של הרשימה, והחלק שעוד לא מוין. בסוף היא מדפיסה את סך כל ההשוואות וההזזות.</p>
 <p>השוואה היא בדיקה אחת של התנאי <code dir="ltr">key(a[j]) &gt; key(item)</code>, והזזה היא ביצוע אחד של השורה <code dir="ltr">a[j + 1] = a[j]</code>. כדי לספור את ההשוואות, צריך לפרק את התנאי של לולאת ה-while. אפשר להיעזר בפונקציה <code>insertion_sort_counted</code> שבקובץ הבא, שכבר סופרת השוואות והזזות:</p>
 <pre class="text"><code>code/insertion_sort.py</code></pre>
@@ -609,95 +634,79 @@ search Turing: index None, steps 4</code></pre></li>
 <pre class="text"><code>start: [7, 3, 9, 3, 1, 8]
 i=1 item=3 comparisons=1 shifts=1 sorted=[3, 7] remaining=[9, 3, 1, 8]
 i=2 item=9 comparisons=1 shifts=0 sorted=[3, 7, 9] remaining=[3, 1, 8]</code></pre>
-<p>והשורה האחרונה של הפלט נראית כך (עם המספרים שלכן במקום הנקודות):</p>
-<pre class="text"><code>total: comparisons=... shifts=...</code></pre>
-<p><strong>להגשה:</strong> הפונקציה בקובץ <code>ex12.py</code>.</p></li>
-<li><p>הריצו את הפונקציה על כל אחת מהרשימות הבאות:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>insertion_sort_trace([<span class="dv">7</span>, <span class="dv">3</span>, <span class="dv">9</span>, <span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">8</span>])</span>
-<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>insertion_sort_trace([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>])</span>
-<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>insertion_sort_trace([<span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">1</span>])</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>להגשה:</strong> הקריאות בקובץ <code>ex12.py</code>, והפלט בקובץ <code>ex12_output.txt</code>.</p></li>
-<li><p>ענו על השאלות הבאות בעזרת הפלט:</p>
+<p>והשורה האחרונה של הפלט נראית כך (עם המספרים שלך במקום הנקודות):</p>
+<pre class="text"><code>total: comparisons=... shifts=...</code></pre></li>
+<li><p>הריצי את הפונקציה על כל אחת מהרשימות הבאות:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>insertion_sort_trace([<span class="dv">7</span>, <span class="dv">3</span>, <span class="dv">9</span>, <span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">8</span>])</span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>insertion_sort_trace([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>])</span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>insertion_sort_trace([<span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">1</span>])</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>עני על השאלות הבאות בעזרת הפלט:</p>
 <ul>
 <li>מה סך כל ההשוואות וההזזות בכל אחת משלוש הרשימות?</li>
 <li>בכל צעד, מספר ההשוואות שווה למספר ההזזות, או גדול ממנו ב-1. מתי קורה כל אחד מהמקרים? למה?</li>
-<li>הסבירו את המספרים של הרשימה הממוינת ושל הרשימה שממוינת בסדר הפוך. כמה השוואות וכמה הזזות יהיו עבור רשימות כאלה באורך 100?</li>
-</ul>
-<p><strong>להגשה:</strong> בקובץ התשובות – התשובות.</p></li>
-<li><p>ברשימה הראשונה יש שני מופעים של 3. כדי לראות איזה מהם מגיע ראשון, הריצו את הפונקציה על רשימה של זוגות, שבה כל מספר מקבל אות, ומיינו לפי המספר:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>insertion_sort_trace([(<span class="dv">7</span>, <span class="st">"a"</span>), (<span class="dv">3</span>, <span class="st">"b"</span>), (<span class="dv">9</span>, <span class="st">"c"</span>), (<span class="dv">3</span>, <span class="st">"d"</span>), (<span class="dv">1</span>, <span class="st">"e"</span>), (<span class="dv">8</span>, <span class="st">"f"</span>)], key<span class="op">=</span><span class="kw">lambda</span> x: x[<span class="dv">0</span>])</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p>באיזה סדר מופיעים <code dir="ltr">(3, 'b')</code> ו-<code dir="ltr">(3, 'd')</code> בסוף? באיזה צעד נקבע הסדר ביניהם, ולמה דווקא בסדר הזה?</p>
-<p><strong>להגשה:</strong> הקריאה בקובץ <code>ex12.py</code>, והפלט בקובץ <code>ex12_output.txt</code>. בקובץ התשובות – התשובה.</p></li>
+<li>הסבירי את המספרים של הרשימה הממוינת ושל הרשימה שממוינת בסדר הפוך. כמה השוואות וכמה הזזות יהיו עבור רשימות כאלה באורך 100?</li>
+</ul></li>
+<li><p>ברשימה הראשונה יש שני מופעים של 3. כדי לראות איזה מהם מגיע ראשון, הריצי את הפונקציה על רשימה של זוגות, שבה כל מספר מקבל אות, ומייני לפי המספר:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>insertion_sort_trace([(<span class="dv">7</span>, <span class="st">"a"</span>), (<span class="dv">3</span>, <span class="st">"b"</span>), (<span class="dv">9</span>, <span class="st">"c"</span>), (<span class="dv">3</span>, <span class="st">"d"</span>), (<span class="dv">1</span>, <span class="st">"e"</span>), (<span class="dv">8</span>, <span class="st">"f"</span>)], key<span class="op">=</span><span class="kw">lambda</span> x: x[<span class="dv">0</span>])</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>באיזה סדר מופיעים <code dir="ltr">(3, 'b')</code> ו-<code dir="ltr">(3, 'd')</code> בסוף? באיזה צעד נקבע הסדר ביניהם, ולמה דווקא בסדר הזה?</p></li>
 </ol>
 </section>
-<section id="תרגיל-13-מימוש-מיון-הכנסה-לפי-מפתח" class="level2">
-<h2 class="anchored" data-anchor-id="תרגיל-13-מימוש-מיון-הכנסה-לפי-מפתח">תרגיל 13 – מימוש מיון הכנסה לפי מפתח</h2>
+<section id="תרגיל-14-מימוש-מיון-הכנסה-לפי-מפתח" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-14-מימוש-מיון-הכנסה-לפי-מפתח">תרגיל 14 – מימוש מיון הכנסה לפי מפתח</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex14.docx</code> (או <code>ex14.md</code>). את הקוד בקובץ <code>ex14.py</code>.</p>
 <ol type="1">
-<li><p>כתבו בעצמכן את הפונקציה של מיון הכנסה, בלי להעתיק מהמצגת. הפונקציה ממיינת את הרשימה במקום, ולא מחזירה כלום. חתימת הפונקציה:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> insertion_sort(a, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>להגשה:</strong> הפונקציה בקובץ <code>ex13.py</code>.</p></li>
-<li><p>מיינו עותק של רשימת המדענים לפי כל אחד מארבעת הערכים, ובדקו שהתוצאה זהה לתוצאה של <code>sorted</code>, כשמעבירים לה את אותו פרמטר <code>key</code> שהעברתן לפונקציה שלכן.</p>
-<p><strong>להגשה:</strong> הבדיקות בקובץ <code>ex13.py</code>.</p></li>
-<li><p>בדיקת יציבות: מיינו לפי מפתח שיש בו הרבה ערכים שווים, למשל האות הראשונה של שם המשפחה:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">0</span>][<span class="dv">0</span>]</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p>ובדקו שגם עכשיו התוצאה זהה לתוצאה של <code>sorted</code>. למה הבדיקה הזו בודקת גם את היציבות?</p>
-<p><strong>להגשה:</strong> הבדיקה בקובץ <code>ex13.py</code>. בקובץ התשובות – ההסבר.</p></li>
+<li><p>כתבי בעצמך את הפונקציה של מיון הכנסה, בלי להעתיק מהמצגת. הפונקציה ממיינת את הרשימה במקום, ולא מחזירה כלום. חתימת הפונקציה:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> insertion_sort(a, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>מייני עותק של רשימת המדענים לפי כל אחד מארבעת הערכים, ובדקי שהתוצאה זהה לתוצאה של <code>sorted</code>, כשמעבירים לה את אותו פרמטר <code>key</code> שהעברת לפונקציה שלך.</p></li>
+<li><p>בדיקת יציבות: מייני לפי מפתח שיש בו הרבה ערכים שווים, למשל האות הראשונה של שם המשפחה:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">0</span>][<span class="dv">0</span>]</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>ובדקי שגם עכשיו התוצאה זהה לתוצאה של <code>sorted</code>. למה הבדיקה הזו בודקת גם את היציבות?</p></li>
 </ol>
 </section>
-<section id="תרגיל-14-כמה-צעדים" class="level2">
-<h2 class="anchored" data-anchor-id="תרגיל-14-כמה-צעדים">תרגיל 14 – כמה צעדים?</h2>
+<section id="תרגיל-15-כמה-צעדים" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-15-כמה-צעדים">תרגיל 15 – כמה צעדים?</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex15.docx</code> (או <code>ex15.md</code>). את הקוד בקובץ <code>ex15.py</code>.</p>
 <ol type="1">
-<li><p><strong>בלי בינה מלאכותית</strong>: כתבו נוסחה למספר ההשוואות ולמספר ההזזות של מיון הכנסה, כפונקציה של אורך הרשימה <code>n</code>: עבור רשימה ממוינת, עבור רשימה ממוינת בסדר הפוך, ועבור רשימה אקראית (בערך).</p>
-<p><strong>להגשה:</strong> בקובץ התשובות – הנוסחאות.</p></li>
-<li><p>הוסיפו לפונקציה שלכן ספירה של ההשוואות ושל ההזזות, והחזירו את שני המספרים.</p>
-<p><strong>להגשה:</strong> הפונקציה בקובץ <code>ex14.py</code>.</p></li>
-<li><p>מלאו טבלה עבור <code>n = 10, 100, 1000</code>, ולכל אחד מסוגי הרשימות שבסעיף 1. השוו לנוסחאות.</p>
-<p><strong>להגשה:</strong> הקוד בקובץ <code>ex14.py</code>. בקובץ התשובות – הטבלה וההשוואה לנוסחאות.</p></li>
-<li><p>רשימה "כמעט ממוינת": קחו רשימה ממוינת של 1000 מספרים, והחליפו 10 פעמים בין שני מספרים סמוכים שנבחרו באקראי. כמה השוואות וכמה הזזות יש עכשיו? הסבירו.</p>
-<p><strong>להגשה:</strong> הקוד בקובץ <code>ex14.py</code>. בקובץ התשובות – המספרים וההסבר.</p></li>
-<li><p><strong>בלי בינה מלאכותית</strong>: מה הקשר בין מספר ההשוואות למספר ההזזות? למה ההפרש ביניהם לעולם לא גדול מ-<code>n - 1</code> השוואות?</p>
-<p><strong>להגשה:</strong> בקובץ התשובות – ההסבר.</p></li>
+<li><p>כתבי נוסחה למספר ההשוואות ולמספר ההזזות של מיון הכנסה, כפונקציה של אורך הרשימה <code>n</code>: עבור רשימה ממוינת, עבור רשימה ממוינת בסדר הפוך, ועבור רשימה אקראית (בערך).</p></li>
+<li><p>הוסיפי לפונקציה שלך ספירה של ההשוואות ושל ההזזות, והחזירי את שני המספרים.</p></li>
+<li><p>מלאי טבלה עבור <code>n = 10, 100, 1000</code>, ולכל אחד מסוגי הרשימות שבסעיף 1. השווי לנוסחאות.</p></li>
+<li><p>רשימה "כמעט ממוינת": קחי רשימה ממוינת של 1000 מספרים, והחליפי 10 פעמים בין שני מספרים סמוכים שנבחרו באקראי. כמה השוואות וכמה הזזות יש עכשיו? הסבירי.</p></li>
+<li><p>מה הקשר בין מספר ההשוואות למספר ההזזות? למה ההפרש ביניהם לעולם לא גדול מ-<code>n - 1</code> השוואות?</p></li>
 </ol>
 </section>
-<section id="תרגיל-15-מצאו-את-ההבדל-בלי-בינה-מלאכותית" class="level2">
-<h2 class="anchored" data-anchor-id="תרגיל-15-מצאו-את-ההבדל-בלי-בינה-מלאכותית">תרגיל 15 – מצאו את ההבדל (בלי בינה מלאכותית)</h2>
-<p>בכל אחת מהגרסאות הבאות שונתה רק השורה של לולאת ה-while בפונקציה מתרגיל 12:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="co"># (a)</span></span>
-<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> j <span class="op">&gt;=</span> <span class="dv">0</span> <span class="kw">and</span> key(a[j]) <span class="op">&gt;=</span> key(item):</span>
-<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a><span class="co"># (b)</span></span>
-<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> j <span class="op">&gt;</span> <span class="dv">0</span> <span class="kw">and</span> key(a[j]) <span class="op">&gt;</span> key(item):</span>
-<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a><span class="co"># (c)</span></span>
-<span id="cb55-8"><a href="#cb55-8" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> key(a[j]) <span class="op">&gt;</span> key(item) <span class="kw">and</span> j <span class="op">&gt;=</span> <span class="dv">0</span>:</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p>לכל גרסה ענו:</p>
+<section id="תרגיל-16-מצאי-את-ההבדל" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-16-מצאי-את-ההבדל">תרגיל 16 – מצאי את ההבדל</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex16.docx</code> (או <code>ex16.md</code>).</p>
+<p>בכל אחת מהגרסאות הבאות שונתה רק השורה של לולאת ה-while בפונקציה מתרגיל 13:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="co"># (a)</span></span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> j <span class="op">&gt;=</span> <span class="dv">0</span> <span class="kw">and</span> key(a[j]) <span class="op">&gt;=</span> key(item):</span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a><span class="co"># (b)</span></span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> j <span class="op">&gt;</span> <span class="dv">0</span> <span class="kw">and</span> key(a[j]) <span class="op">&gt;</span> key(item):</span>
+<span id="cb59-6"><a href="#cb59-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-7"><a href="#cb59-7" aria-hidden="true" tabindex="-1"></a><span class="co"># (c)</span></span>
+<span id="cb59-8"><a href="#cb59-8" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> key(a[j]) <span class="op">&gt;</span> key(item) <span class="kw">and</span> j <span class="op">&gt;=</span> <span class="dv">0</span>:</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>לכל גרסה עני:</p>
 <ol type="1">
-<li><p>האם היא עדיין ממיינת כל רשימה? אם לא – מצאו רשימה קצרה שעבורה התוצאה שגויה.</p>
-<p><strong>להגשה:</strong> בקובץ התשובות – התשובה לכל אחת מהגרסאות, עם הדוגמה.</p></li>
-<li><p>האם המיון עדיין יציב? אם לא – מצאו דוגמה.</p>
-<p><strong>להגשה:</strong> בקובץ התשובות – התשובה לכל אחת מהגרסאות, עם הדוגמה.</p></li>
-<li><p>אם התשובה לשני הסעיפים היא "כן" – האם יש בכל זאת חיסרון לגרסה הזו?</p>
-<p><strong>להגשה:</strong> בקובץ התשובות – התשובה.</p></li>
+<li><p>האם היא עדיין ממיינת כל רשימה? אם לא – מצאי רשימה קצרה שעבורה התוצאה שגויה.</p></li>
+<li><p>האם המיון עדיין יציב? אם לא – מצאי דוגמה.</p></li>
+<li><p>אם התשובה לשני הסעיפים היא "כן" – האם יש בכל זאת חיסרון לגרסה הזו?</p></li>
 </ol>
 <p>רמז לגרסה (c): מה קורה בפייתון כשכותבים <code>a[-1]</code>? האם בשפה אחרת זה היה עובד?</p>
-<p>אחר כך הריצו את שלוש הגרסאות ובדקו את התשובות שלכן.</p>
+<p>אחר כך הריצי את שלוש הגרסאות ובדקי את התשובות שלך.</p>
 </section>
-<section id="תרגיל-16-בונוס-זמנים-ומיון-הכנסה-עם-חיפוש-בינארי" class="level2">
-<h2 class="anchored" data-anchor-id="תרגיל-16-בונוס-זמנים-ומיון-הכנסה-עם-חיפוש-בינארי">תרגיל 16 – בונוס: זמנים, ומיון הכנסה עם חיפוש בינארי</h2>
+<section id="תרגיל-17-בונוס-זמנים-ומיון-הכנסה-עם-חיפוש-בינארי" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-17-בונוס-זמנים-ומיון-הכנסה-עם-חיפוש-בינארי">תרגיל 17 – בונוס: זמנים, ומיון הכנסה עם חיפוש בינארי</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex17.docx</code> (או <code>ex17.md</code>). את הקוד בקובץ <code>ex17.py</code>.</p>
 <ol type="1">
-<li><p>הריצו את הקובץ הבא:</p>
+<li><p>הריצי את הקובץ הבא:</p>
 <pre class="text"><code>code/insertion_sort.py</code></pre>
-<p>מה קורה לזמן של מיון הכנסה כשמכפילים את <code>n</code>? <strong>בלי בינה מלאכותית</strong>: נחשו כמה זמן ייקח למיין 16,000 מספרים, ואז בדקו.</p>
-<p><strong>להגשה:</strong> בקובץ התשובות – התחזית והתוצאה.</p></li>
-<li><p>את המקום של <code>item</code> בחלק הממוין אפשר למצוא בחיפוש בינארי. כתבו גרסה של מיון הכנסה שמשתמשת בפונקציה <code>bisect.bisect_right</code> כדי למצוא את המקום, ובפעולות <code>pop</code> ו-<code>insert</code> של רשימה כדי להעביר את הפריט. חתימת הפונקציה:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> binary_insertion_sort(a, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>להגשה:</strong> הפונקציה בקובץ <code>ex16.py</code>.</p></li>
-<li><p>כמה השוואות היא מבצעת עכשיו (בערך)? וכמה הזזות?</p>
-<p><strong>להגשה:</strong> בקובץ התשובות – התשובה.</p></li>
-<li><p>השוו את הזמנים שלה לזמנים של מיון ההכנסה הרגיל. מה יותר מהיר? הסבירו את התוצאה, למרות שמספר ההזזות לא השתנה.</p>
-<p><strong>להגשה:</strong> הקוד שמשווה את הזמנים בקובץ <code>ex16.py</code>. בקובץ התשובות – הזמנים וההסבר.</p></li>
-<li><p>האם הגרסה שלכן יציבה? מה היה קורה אם הייתן משתמשות בפונקציה <code>bisect_left</code> במקום בפונקציה <code>bisect_right</code> שבסעיף 2?</p>
-<p><strong>להגשה:</strong> בקובץ התשובות – התשובה.</p></li>
+<p>מה קורה לזמן של מיון הכנסה כשמכפילים את <code>n</code>? הוסיפי לרשימת הגדלים בקובץ גם 16,000, והסבירי את הזמן שהתקבל בעזרת מספר ההשוואות. בקובץ התשובות כתבי את הזמנים ואת ההסבר.</p></li>
+<li><p>את המקום של <code>item</code> בחלק הממוין אפשר למצוא בחיפוש בינארי. כתבי גרסה של מיון הכנסה שמשתמשת בפונקציה <code>bisect.bisect_right</code> כדי למצוא את המקום, ובפעולות <code>pop</code> ו-<code>insert</code> של רשימה כדי להעביר את הפריט. חתימת הפונקציה:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb61"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> binary_insertion_sort(a, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>כמה השוואות היא מבצעת עכשיו (בערך)? וכמה הזזות?</p></li>
+<li><p>השווי את הזמנים שלה לזמנים של מיון ההכנסה הרגיל. מה יותר מהיר? הסבירי את התוצאה, למרות שמספר ההזזות לא השתנה.</p></li>
+<li><p>האם הגרסה שלך יציבה? מה היה קורה אם היית משתמשת בפונקציה <code>bisect_left</code> במקום בפונקציה <code>bisect_right</code> שבסעיף 2?</p></li>
 </ol>
 </section>
 </section>
@@ -705,13 +714,14 @@ i=2 item=9 comparisons=1 shifts=0 sorted=[3, 7, 9] remaining=[3, 1, 8]</code></p
 <h1>מיון מיזוג</h1>
 <p>בתרגילים הבאים נשתמש בפונקציות שבקובץ הבא:</p>
 <pre class="text"><code>code/merge_sort.py</code></pre>
-<p>הקובץ משתמש בקבצים <code>insertion_sort.py</code> ו-<code>random_tuples.py</code> שבאותה תיקייה. כדי להשתמש בפונקציות, שמרו את הקוד שלכן בתיקייה <code>code</code> (או העתיקו את שלושת הקבצים לתיקייה של הקוד שלכן), וכתבו בתחילת הקוד, למשל:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> merge_sort <span class="im">import</span> merge, merge_sort</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<section id="תרגיל-17-מיזוג" class="level2">
-<h2 class="anchored" data-anchor-id="תרגיל-17-מיזוג">תרגיל 17 – מיזוג</h2>
+<p>הקובץ משתמש בקבצים <code>insertion_sort.py</code> ו-<code>random_tuples.py</code> שבאותה תיקייה. כדי להשתמש בפונקציות, שמרי את הקוד שלך בתיקייה <code>code</code> (או העתיקי את שלושת הקבצים לתיקייה של הקוד שלך), וכתבי בתחילת הקוד, למשל:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb63"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> merge_sort <span class="im">import</span> merge, merge_sort</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="תרגיל-18-מיזוג" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-18-מיזוג">תרגיל 18 – מיזוג</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex18.docx</code> (או <code>ex18.md</code>). את הקוד בקובץ <code>ex18.py</code>. את הפלט בקובץ <code>ex18_output.txt</code>.</p>
 <ol type="1">
-<li><p>העתיקו את הפונקציה <code>merge</code> לקובץ שלכן, ושנו את השם שלה ל-<code>merge_trace</code>. הוסיפו לה הדפסות: בכל השוואה היא מדפיסה אילו שני פריטים הושוו, ומאיזו רשימה נלקח הפריט. אחרי הלולאה היא מדפיסה מה נשאר בכל אחת מהרשימות, ובסוף את התוצאה ואת מספר ההשוואות. עבור הדוגמה מהמצגת:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>merge_trace([<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">6</span>], [<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">8</span>])</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<li><p>העתיקי את הפונקציה <code>merge</code> לקובץ שלך, ושני את השם שלה ל-<code>merge_trace</code>. הוסיפי לה הדפסות: בכל השוואה היא מדפיסה אילו שני פריטים הושוו, ומאיזו רשימה נלקח הפריט. אחרי הלולאה היא מדפיסה מה נשאר בכל אחת מהרשימות, ובסוף את התוצאה ואת מספר ההשוואות. עבור הדוגמה מהמצגת:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb64"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>merge_trace([<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">6</span>], [<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">8</span>])</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
 <p>הפלט צריך להיראות כך:</p>
 <pre class="text"><code>compare 1 and 2: take 1 from a
 compare 3 and 2: take 2 from b
@@ -720,217 +730,198 @@ compare 5 and 4: take 4 from b
 compare 5 and 7: take 5 from a
 compare 6 and 7: take 6 from a
 rest of a: [], rest of b: [7, 8]
-result: [1, 2, 3, 4, 5, 6, 7, 8], comparisons: 6</code></pre>
-<p><strong>להגשה:</strong> הפונקציה בקובץ <code>ex17.py</code>.</p></li>
-<li><p>הריצו את הפונקציה על הזוגות הבאים:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>merge_trace([<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">6</span>], [<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">8</span>])</span>
-<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>merge_trace([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>], [<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>])</span>
-<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a>merge_trace([<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">7</span>], [<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">8</span>])</span>
-<span id="cb62-4"><a href="#cb62-4" aria-hidden="true" tabindex="-1"></a>merge_trace([<span class="dv">5</span>], [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>])</span>
-<span id="cb62-5"><a href="#cb62-5" aria-hidden="true" tabindex="-1"></a>merge_trace([], [<span class="dv">1</span>, <span class="dv">2</span>])</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>להגשה:</strong> הקריאות בקובץ <code>ex17.py</code>, והפלט בקובץ <code>ex17_output.txt</code>.</p></li>
-<li><p>בעזרת הפלט, רכזו בטבלה לכל קריאה: האורך של כל אחת משתי הרשימות, מספר ההשוואות, ומספר הפריטים שהועתקו בסוף, בלי השוואה. אחר כך ענו:</p>
+result: [1, 2, 3, 4, 5, 6, 7, 8], comparisons: 6</code></pre></li>
+<li><p>הריצי את הפונקציה על הזוגות הבאים:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb66"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>merge_trace([<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">6</span>], [<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">8</span>])</span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>merge_trace([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>], [<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>])</span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a>merge_trace([<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">7</span>], [<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">8</span>])</span>
+<span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a>merge_trace([<span class="dv">5</span>], [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>])</span>
+<span id="cb66-5"><a href="#cb66-5" aria-hidden="true" tabindex="-1"></a>merge_trace([], [<span class="dv">1</span>, <span class="dv">2</span>])</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>בעזרת הפלט, רכזי בטבלה לכל קריאה: האורך של כל אחת משתי הרשימות, מספר ההשוואות, ומספר הפריטים שהועתקו בסוף, בלי השוואה. אחר כך עני:</p>
 <ul>
 <li>בכל השוואה מועתק פריט אחד לתוצאה. למה מספר ההשוואות אף פעם לא גדול מ-<code>n - 1</code>, כאשר <code>n</code> הוא מספר הפריטים בשתי הרשימות יחד?</li>
-<li><strong>בלי בינה מלאכותית</strong>: ברשימה אחת יש <code>p</code> פריטים, ובשנייה <code>q</code> פריטים. מה מספר ההשוואות הקטן ביותר האפשרי, ומה הגדול ביותר? תנו דוגמה לכל אחד מהמקרים.</li>
-</ul>
-<p><strong>להגשה:</strong> בקובץ התשובות – הטבלה והתשובות.</p></li>
+<li>ברשימה אחת יש <code>p</code> פריטים, ובשנייה <code>q</code> פריטים. מה מספר ההשוואות הקטן ביותר האפשרי, ומה הגדול ביותר? תני דוגמה לכל אחד מהמקרים.</li>
+</ul></li>
 <li><p>יציבות: נמזג שני חלקים של רשימת המדענים, כשכל חלק ממוין לפי המאה של התגלית:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb63"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> century(s):</span>
-<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> s[<span class="dv">2</span>] <span class="op">//</span> <span class="dv">100</span></span>
-<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="bu">sorted</span>(scientists[:<span class="dv">10</span>], key<span class="op">=</span>century)</span>
-<span id="cb63-5"><a href="#cb63-5" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="bu">sorted</span>(scientists[<span class="dv">10</span>:], key<span class="op">=</span>century)</span>
-<span id="cb63-6"><a href="#cb63-6" aria-hidden="true" tabindex="-1"></a>merged <span class="op">=</span> merge(a, b, key<span class="op">=</span>century)</span>
-<span id="cb63-7"><a href="#cb63-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(merged <span class="op">==</span> <span class="bu">sorted</span>(scientists, key<span class="op">=</span>century))</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p>אחר כך העתיקו את הפונקציה <code>merge</code>, ושנו בעותק את <code dir="ltr">&lt;=</code> ל-<code dir="ltr">&lt;</code>. מזגו שוב את <code>a</code> ו-<code>b</code> בעזרת העותק, והשוו שוב לתוצאה של <code>sorted</code>.</p>
-<p>הדפיסו את שתי התוצאות של המיזוג (רק שם המשפחה ושנת התגלית, פריט בכל שורה), ומצאו את הפריטים שהסדר שלהם השתנה. הסבירו: למה הסדר השתנה, ולמה עם <code dir="ltr">&lt;=</code> התוצאה זהה לתוצאה של <code>sorted</code>?</p>
-<p><strong>להגשה:</strong> הקוד בקובץ <code>ex17.py</code>, והפלט בקובץ <code>ex17_output.txt</code>. בקובץ התשובות – ההסבר.</p></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb67"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> century(s):</span>
+<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> s[<span class="dv">2</span>] <span class="op">//</span> <span class="dv">100</span></span>
+<span id="cb67-3"><a href="#cb67-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-4"><a href="#cb67-4" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="bu">sorted</span>(scientists[:<span class="dv">10</span>], key<span class="op">=</span>century)</span>
+<span id="cb67-5"><a href="#cb67-5" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="bu">sorted</span>(scientists[<span class="dv">10</span>:], key<span class="op">=</span>century)</span>
+<span id="cb67-6"><a href="#cb67-6" aria-hidden="true" tabindex="-1"></a>merged <span class="op">=</span> merge(a, b, key<span class="op">=</span>century)</span>
+<span id="cb67-7"><a href="#cb67-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(merged <span class="op">==</span> <span class="bu">sorted</span>(scientists, key<span class="op">=</span>century))</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>אחר כך העתיקי את הפונקציה <code>merge</code>, ושני בעותק את <code dir="ltr">&lt;=</code> ל-<code dir="ltr">&lt;</code>. מזגי שוב את <code>a</code> ו-<code>b</code> בעזרת העותק, והשווי שוב לתוצאה של <code>sorted</code>.</p>
+<p>הדפיסי את שתי התוצאות של המיזוג (רק שם המשפחה ושנת התגלית, פריט בכל שורה), ומצאי את הפריטים שהסדר שלהם השתנה. הסבירי: למה הסדר השתנה, ולמה עם <code dir="ltr">&lt;=</code> התוצאה זהה לתוצאה של <code>sorted</code>?</p></li>
 </ol>
 </section>
-<section id="תרגיל-18-הקריאות-של-מיון-מיזוג" class="level2">
-<h2 class="anchored" data-anchor-id="תרגיל-18-הקריאות-של-מיון-מיזוג">תרגיל 18 – הקריאות של מיון מיזוג</h2>
+<section id="תרגיל-19-הקריאות-של-מיון-מיזוג" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-19-הקריאות-של-מיון-מיזוג">תרגיל 19 – הקריאות של מיון מיזוג</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex19.docx</code> (או <code>ex19.md</code>). את הפלט בקובץ <code>ex19_output.txt</code>.</p>
 <ol type="1">
-<li><p>הפונקציה <code>merge_sort_traced</code> שבקובץ <code>merge_sort.py</code> ממיינת כמו <code>merge_sort</code>, ומדפיסה כל קריאה, עם הזחה לפי העומק של הרקורסיה. הריצו אותה על שתי הרשימות הבאות:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb64"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>merge_sort_traced([<span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">8</span>, <span class="dv">7</span>, <span class="dv">2</span>, <span class="dv">4</span>])</span>
-<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>merge_sort_traced([<span class="dv">5</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">1</span>, <span class="dv">3</span>])</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>להגשה:</strong> הפלט בקובץ <code>ex18_output.txt</code>.</p></li>
-<li><p>בעזרת הפלט, רכזו בטבלה לכל אחת משתי הרשימות:</p>
+<li><p>הפונקציה <code>merge_sort_traced</code> שבקובץ <code>merge_sort.py</code> ממיינת כמו <code>merge_sort</code>, ומדפיסה כל קריאה, עם הזחה לפי העומק של הרקורסיה. הריצי אותה על שתי הרשימות הבאות:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb68"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>merge_sort_traced([<span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">8</span>, <span class="dv">7</span>, <span class="dv">2</span>, <span class="dv">4</span>])</span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>merge_sort_traced([<span class="dv">5</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">1</span>, <span class="dv">3</span>])</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>בעזרת הפלט, רכזי בטבלה לכל אחת משתי הרשימות:</p>
 <ul>
 <li>מספר הקריאות לפונקציה (מספר השורות שמתחילות ב-<code>merge_sort</code>).</li>
 <li>מספר הקריאות עם פריט אחד.</li>
 <li>מספר המיזוגים (מספר השורות עם החץ).</li>
 <li>העומק הגדול ביותר של הרקורסיה (הקריאה הראשונה בעומק 0, הקריאות שהיא קוראת להן בעומק 1, וכן הלאה).</li>
 </ul>
-<p>מה הקשר בין כל אחד מהמספרים האלה לבין מספר הפריטים ברשימה?</p>
-<p><strong>להגשה:</strong> בקובץ התשובות – הטבלה והקשר למספר הפריטים.</p></li>
-<li><p>בפלט של הרשימה השנייה: למה החצי השמאלי הוא <code dir="ltr">[5, 2, 4]</code>, ואיך הוא מתחלק בהמשך? איזה מיזוג מתבצע ראשון? למה הקריאה <code dir="ltr">merge_sort([7, 1, 3])</code> מתחילה רק אחרי שהחצי השמאלי כבר ממוין?</p>
-<p><strong>להגשה:</strong> בקובץ התשובות – התשובות.</p></li>
-<li><p>מקרה הבסיס: העתיקו את הפונקציה <code>merge_sort</code>, ושנו בעותק את התנאי <code>len(a) &lt;= 1</code> לתנאי <code>len(a) == 1</code>. הריצו את העותק על שתי הרשימות של סעיף 1, ועל רשימה ריקה. מה קורה? הסבירו: למה שתי הרשימות עדיין ממוינות, ומה קורה ברשימה הריקה?</p>
-<p><strong>להגשה:</strong> בקובץ התשובות – מה קרה, וההסבר.</p></li>
-<li><p><strong>בלי בינה מלאכותית</strong> (תרגול למבחן): כתבו ביד את הפלט של הקריאה הבאה. אחר כך הריצו, ובדקו.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb65"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a>merge_sort_traced([<span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">5</span>])</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>להגשה:</strong> בקובץ התשובות – הפלט שכתבתן ביד, והטעויות שמצאתן (אם היו).</p></li>
+<p>מה הקשר בין כל אחד מהמספרים האלה לבין מספר הפריטים ברשימה?</p></li>
+<li><p>בפלט של הרשימה השנייה: למה החצי השמאלי הוא <code dir="ltr">[5, 2, 4]</code>, ואיך הוא מתחלק בהמשך? איזה מיזוג מתבצע ראשון? למה הקריאה <code dir="ltr">merge_sort([7, 1, 3])</code> מתחילה רק אחרי שהחצי השמאלי כבר ממוין?</p></li>
+<li><p>מקרה הבסיס: העתיקי את הפונקציה <code>merge_sort</code>, ושני בעותק את התנאי <code>len(a) &lt;= 1</code> לתנאי <code>len(a) == 1</code>. הריצי את העותק על שתי הרשימות של סעיף 1, ועל רשימה ריקה. מה קורה? הסבירי: למה שתי הרשימות עדיין ממוינות, ומה קורה ברשימה הריקה?</p></li>
 </ol>
 </section>
-<section id="תרגיל-19-כמה-העתקות-וכמה-השוואות" class="level2">
-<h2 class="anchored" data-anchor-id="תרגיל-19-כמה-העתקות-וכמה-השוואות">תרגיל 19 – כמה העתקות וכמה השוואות?</h2>
+<section id="תרגיל-20-כמה-העתקות-וכמה-השוואות" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-20-כמה-העתקות-וכמה-השוואות">תרגיל 20 – כמה העתקות וכמה השוואות?</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex20.docx</code> (או <code>ex20.md</code>). את הקוד בקובץ <code>ex20.py</code>.</p>
 <p>הפונקציה <code>merge_sort_counted</code> שבקובץ <code>merge_sort.py</code> מחזירה את הרשימה הממוינת, את מספר ההשוואות, ואת מספר הפריטים שהעתיקה הפונקציה <code>merge</code> (בכל הקריאות יחד). הפונקציה <code>insertion_sort_counted</code> שבקובץ <code>insertion_sort.py</code> ממיינת במקום, ומחזירה את מספר ההשוואות ואת מספר ההזזות.</p>
 <p>כך יוצרים רשימה אקראית של המספרים 0 עד <code dir="ltr">n - 1</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb66"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
-<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> random.sample(<span class="bu">range</span>(n), n)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb69"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
+<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-3"><a href="#cb69-3" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> random.sample(<span class="bu">range</span>(n), n)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
 <ol type="1">
-<li><p>הריצו את <code>merge_sort_counted</code> על רשימות אקראיות באורכים הבאים:</p>
+<li><p>הריצי את <code>merge_sort_counted</code> על רשימות אקראיות באורכים הבאים:</p>
 <pre class="text"><code>8, 16, 1024, 5, 6, 7, 10, 1000</code></pre>
-<p>רכזו בטבלה, לכל אורך <code>n</code>: את מספר ההעתקות, את <span class="math inline">\(n \log_2 n\)</span>, ואת <span class="math inline">\(n \lceil \log_2 n \rceil\)</span> (בפייתון: <code>math.ceil</code>). אחר כך ענו:</p>
+<p>רכזי בטבלה, לכל אורך <code>n</code>: את מספר ההעתקות, את <span class="math inline">\(n \log_2 n\)</span>, ואת <span class="math inline">\(n \lceil \log_2 n \rceil\)</span> (בפייתון: <code>math.ceil</code>). אחר כך עני:</p>
 <ul>
 <li>למה עבור חזקות של 2 מספר ההעתקות שווה בדיוק ל- <span class="math inline">\(n \log_2 n\)</span>?</li>
-<li>האם מספר ההעתקות תלוי בסדר של הפריטים ברשימה? בדקו גם על רשימה ממוינת, והסבירו.</li>
-</ul>
-<p><strong>להגשה:</strong> הקוד בקובץ <code>ex19.py</code>. בקובץ התשובות – הטבלה והתשובות.</p></li>
-<li><p>השוו את מספר ההשוואות של מיון מיזוג ושל מיון הכנסה, עבור <code>n = 1024</code>, על שלוש רשימות: ממוינת, ממוינת בסדר הפוך, ואקראית. שימו לב ש-<code>insertion_sort_counted</code> משנה את הרשימה, ולכן העבירו לה עותק. רכזו בטבלה, ואחר כך ענו:</p>
+<li>האם מספר ההעתקות תלוי בסדר של הפריטים ברשימה? בדקי גם על רשימה ממוינת, והסבירי.</li>
+</ul></li>
+<li><p>השווי את מספר ההשוואות של מיון מיזוג ושל מיון הכנסה, עבור <code>n = 1024</code>, על שלוש רשימות: ממוינת, ממוינת בסדר הפוך, ואקראית. שימי לב ש-<code>insertion_sort_counted</code> משנה את הרשימה, ולכן העבירי לה עותק. רכזי בטבלה, ואחר כך עני:</p>
 <ul>
-<li>עבור הרשימה הממוינת, מספר ההשוואות של מיון מיזוג הוא בדיוק מחצית ממספר ההעתקות. למה? (רמז: הקריאה השנייה של סעיף 2 בתרגיל 17.) ולמה זה נכון גם עבור הרשימה שממוינת בסדר הפוך?</li>
+<li>עבור הרשימה הממוינת, מספר ההשוואות של מיון מיזוג הוא בדיוק מחצית ממספר ההעתקות. למה? (רמז: הקריאה השנייה של סעיף 2 בתרגיל 18.) ולמה זה נכון גם עבור הרשימה שממוינת בסדר הפוך?</li>
 <li>איזה מיון עדיף לרשימה ממוינת? ולרשימה אקראית?</li>
-</ul>
-<p><strong>להגשה:</strong> הקוד בקובץ <code>ex19.py</code>. בקובץ התשובות – הטבלה והתשובות.</p></li>
+</ul></li>
 </ol>
 </section>
-<section id="תרגיל-20-נוסחת-הנסיגה-של-מיון-מיזוג" class="level2">
-<h2 class="anchored" data-anchor-id="תרגיל-20-נוסחת-הנסיגה-של-מיון-מיזוג">תרגיל 20 – נוסחת הנסיגה של מיון מיזוג</h2>
+<section id="תרגיל-21-נוסחת-הנסיגה-של-מיון-מיזוג" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-21-נוסחת-הנסיגה-של-מיון-מיזוג">תרגיל 21 – נוסחת הנסיגה של מיון מיזוג</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex21.docx</code> (או <code>ex21.md</code>). את הקוד בקובץ <code>ex21.py</code>.</p>
 <p>נוסחת הנסיגה (recurrence) של מיון מיזוג, כאשר <span class="math inline">\(n\)</span> הוא חזקה של 2:</p>
 <p><span class="math display">\[
 T(1) = 0 \qquad\qquad T(n) = 2\,T(n/2) + n
 \]</span></p>
 <ol type="1">
-<li><p><strong>בלי בינה מלאכותית</strong>: במצגת חישבנו ש- <span class="math inline">\(T(8) = 24\)</span>. חשבו בעזרת הנוסחה את <span class="math inline">\(T(16)\)</span> ואת <span class="math inline">\(T(32)\)</span>, והשוו ל- <span class="math inline">\(n \log_2 n\)</span>.</p>
-<p><strong>להגשה:</strong> בקובץ התשובות – החישוב.</p></li>
-<li><p>כתבו פונקציה רקורסיבית שמחשבת את <span class="math inline">\(T(n)\)</span> לכל <span class="math inline">\(n\)</span>, גם כשהוא אינו חזקה של 2, כמו במצגת: החצאים הם <code>n // 2</code> ו-<code>n - n // 2</code> פריטים. חתימת הפונקציה:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb68"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> T_halves(n):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p>בדקו שלכל <code>n</code> מ-1 עד 300, הפונקציה מחזירה בדיוק את מספר ההעתקות של <code>merge_sort_counted</code>. הדפיסו את הערכים עבור <code>n = 5, 6, 7, 10, 1000, 1000000</code>, והשוו לטבלה במצגת. למה התוצאות שוות בדיוק?</p>
-<p><strong>להגשה:</strong> הפונקציה והבדיקה בקובץ <code>ex20.py</code>. בקובץ התשובות – ההסבר.</p></li>
-<li><p><strong>בלי בינה מלאכותית</strong>: נסמן ב- <span class="math inline">\(C(n)\)</span> את מספר הקריאות לפונקציה <code>merge_sort</code> במיון של <span class="math inline">\(n\)</span> פריטים (כולל הקריאה הראשונה). כאשר <span class="math inline">\(n\)</span> הוא חזקה של 2:</p>
+<li><p>במצגת חישבנו ש- <span class="math inline">\(T(8) = 24\)</span>. חשבי בעזרת הנוסחה את <span class="math inline">\(T(16)\)</span> ואת <span class="math inline">\(T(32)\)</span>, והשווי ל- <span class="math inline">\(n \log_2 n\)</span>.</p></li>
+<li><p>כתבי פונקציה רקורסיבית שמחשבת את <span class="math inline">\(T(n)\)</span> לכל <span class="math inline">\(n\)</span>, גם כשהוא אינו חזקה של 2, כמו במצגת: החצאים הם <code>n // 2</code> ו-<code>n - n // 2</code> פריטים. חתימת הפונקציה:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb71"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> T_halves(n):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>בדקי שלכל <code>n</code> מ-1 עד 300, הפונקציה מחזירה בדיוק את מספר ההעתקות של <code>merge_sort_counted</code>. הדפיסי את הערכים עבור <code>n = 5, 6, 7, 10, 1000, 1000000</code>, והשווי לטבלה במצגת. למה התוצאות שוות בדיוק?</p></li>
+<li><p>נסמן ב- <span class="math inline">\(C(n)\)</span> את מספר הקריאות לפונקציה <code>merge_sort</code> במיון של <span class="math inline">\(n\)</span> פריטים (כולל הקריאה הראשונה). כאשר <span class="math inline">\(n\)</span> הוא חזקה של 2:</p>
 <p><span class="math display">\[
 C(1) = 1 \qquad\qquad C(n) = 2\,C(n/2) + 1
 \]</span></p>
-<p>הסבירו למה זו הנוסחה. חשבו את <span class="math inline">\(C(2)\)</span>, <span class="math inline">\(C(4)\)</span>, <span class="math inline">\(C(8)\)</span> ו- <span class="math inline">\(C(16)\)</span>, ונחשו נוסחה כללית. הוכיחו באינדוקציה על <span class="math inline">\(k\)</span> ש:</p>
+<p>הסבירי למה זו הנוסחה. חשבי את <span class="math inline">\(C(2)\)</span>, <span class="math inline">\(C(4)\)</span>, <span class="math inline">\(C(8)\)</span> ו- <span class="math inline">\(C(16)\)</span>, ונחשי נוסחה כללית. הוכיחי באינדוקציה על <span class="math inline">\(k\)</span> ש:</p>
 <p><span class="math display">\[
 C(2^k) = 2^{k+1} - 1
-\]</span></p>
-<p><strong>להגשה:</strong> בקובץ התשובות – ההסבר, החישובים וההוכחה.</p></li>
-<li><p>כתבו פונקציה רקורסיבית שמחשבת את <span class="math inline">\(C(n)\)</span> לכל <span class="math inline">\(n\)</span> (עם אותם חצאים כמו בסעיף 2). חתימת הפונקציה:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb69"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> calls(n):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p>בדקו את הנוסחה שמצאתן בסעיף 3 לכל <code>n</code> מ-1 עד 1000, גם כשהוא אינו חזקה של 2. האם זה מתאים לטבלה של תרגיל 18?</p>
-<p><strong>להגשה:</strong> הפונקציה והבדיקה בקובץ <code>ex20.py</code>. בקובץ התשובות – התוצאה.</p></li>
+\]</span></p></li>
+<li><p>כתבי פונקציה רקורסיבית שמחשבת את <span class="math inline">\(C(n)\)</span> לכל <span class="math inline">\(n\)</span> (עם אותם חצאים כמו בסעיף 2). חתימת הפונקציה:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb72"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> calls(n):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>בדקי את הנוסחה שמצאת בסעיף 3 לכל <code>n</code> מ-1 עד 1000, גם כשהוא אינו חזקה של 2. האם זה מתאים לטבלה של תרגיל 19?</p></li>
 </ol>
 </section>
-<section id="תרגיל-21-בונוס-מיון-הכנסה-בתוך-מיון-מיזוג" class="level2">
-<h2 class="anchored" data-anchor-id="תרגיל-21-בונוס-מיון-הכנסה-בתוך-מיון-מיזוג">תרגיל 21 – בונוס: מיון הכנסה בתוך מיון מיזוג</h2>
+<section id="תרגיל-22-בונוס-מיון-הכנסה-בתוך-מיון-מיזוג" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-22-בונוס-מיון-הכנסה-בתוך-מיון-מיזוג">תרגיל 22 – בונוס: מיון הכנסה בתוך מיון מיזוג</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex22.docx</code> (או <code>ex22.md</code>). את הקוד בקובץ <code>ex22.py</code>.</p>
 <ol type="1">
-<li><p>מדדו את הזמן של <code>insertion_sort</code> ושל <code>merge_sort</code> על רשימות אקראיות קצרות, באורכים הבאים:</p>
+<li><p>מדדי את הזמן של <code>insertion_sort</code> ושל <code>merge_sort</code> על רשימות אקראיות קצרות, באורכים הבאים:</p>
 <pre class="text"><code>5, 10, 20, 50, 100, 200</code></pre>
-<p>כל מיון לוקח רק מיקרו-שניות, ולכן חזרו על כל מדידה הרבה פעמים (למשל 1000) ובכל פעם על עותק של אותה רשימה, ומדדו בעזרת <code>time.perf_counter</code>. רכזו בטבלה. מאיזה אורך מיון מיזוג מהיר יותר? למה מיון הכנסה מהיר יותר ברשימות קצרות, למרות שמספר הצעדים שלו גדל כמו <span class="math inline">\(n^2\)</span>?</p>
-<p><strong>להגשה:</strong> הקוד בקובץ <code>ex21.py</code>. בקובץ התשובות – הטבלה וההסבר.</p></li>
-<li><p>כתבו גרסה של מיון מיזוג שממיינת רשימה קצרה (עם <code>k</code> פריטים לכל היותר) בעזרת מיון הכנסה, במקום להמשיך לחלק אותה. הפונקציה מחזירה רשימה חדשה, כמו <code>merge_sort</code>. חתימת הפונקציה:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb71"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> hybrid_merge_sort(a, k, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p>בדקו שהתוצאה זהה לתוצאה של <code>sorted</code>.</p>
-<p><strong>להגשה:</strong> הפונקציה והבדיקה בקובץ <code>ex21.py</code>.</p></li>
-<li><p>מדדו את הזמן של <code>hybrid_merge_sort</code> על רשימה אקראית של 100,000 מספרים, עם ערכים שונים של <code>k</code>:</p>
+<p>כל מיון לוקח רק מיקרו-שניות, ולכן חזרי על כל מדידה הרבה פעמים (למשל 1000) ובכל פעם על עותק של אותה רשימה, ומדדי בעזרת <code>time.perf_counter</code>. רכזי בטבלה. מאיזה אורך מיון מיזוג מהיר יותר? למה מיון הכנסה מהיר יותר ברשימות קצרות, למרות שמספר הצעדים שלו גדל כמו <span class="math inline">\(n^2\)</span>?</p></li>
+<li><p>כתבי גרסה של מיון מיזוג שממיינת רשימה קצרה (עם <code>k</code> פריטים לכל היותר) בעזרת מיון הכנסה, במקום להמשיך לחלק אותה. הפונקציה מחזירה רשימה חדשה, כמו <code>merge_sort</code>. חתימת הפונקציה:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb74"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> hybrid_merge_sort(a, k, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>בדקי שהתוצאה זהה לתוצאה של <code>sorted</code>.</p></li>
+<li><p>מדדי את הזמן של <code>hybrid_merge_sort</code> על רשימה אקראית של 100,000 מספרים, עם ערכים שונים של <code>k</code>:</p>
 <pre class="text"><code>1, 4, 8, 16, 32, 64, 128, 256</code></pre>
-<p>רכזו בטבלה. איזה <code>k</code> הכי מהיר? למה ערך גדול מדי של <code>k</code> מאט את המיון? (הפונקציה <code>sorted</code> של פייתון משתמשת באותו רעיון, ראו במצגת.)</p>
-<p><strong>להגשה:</strong> הקוד בקובץ <code>ex21.py</code>. בקובץ התשובות – הטבלה וההסבר.</p></li>
+<p>רכזי בטבלה. איזה <code>k</code> הכי מהיר? למה ערך גדול מדי של <code>k</code> מאט את המיון? (הפונקציה <code>sorted</code> של פייתון משתמשת באותו רעיון, ראי במצגת.)</p></li>
 </ol>
 </section>
 </section>
 <section id="נוסחת-נסיגה-נוספת" class="level1">
 <h1>נוסחת נסיגה נוספת</h1>
-<section id="תרגיל-22-חלוקה-לחצאים-לעומת-פריט-אחד-פחות" class="level2">
-<h2 class="anchored" data-anchor-id="תרגיל-22-חלוקה-לחצאים-לעומת-פריט-אחד-פחות">תרגיל 22 – חלוקה לחצאים לעומת פריט אחד פחות</h2>
+<section id="תרגיל-23-חלוקה-לחצאים-לעומת-פריט-אחד-פחות" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-23-חלוקה-לחצאים-לעומת-פריט-אחד-פחות">תרגיל 23 – חלוקה לחצאים לעומת פריט אחד פחות</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex23.docx</code> (או <code>ex23.md</code>). את הקוד בקובץ <code>ex23.py</code>.</p>
 <ol type="1">
-<li><p><strong>בלי בינה מלאכותית</strong>: נתונה נוסחת הנסיגה:</p>
+<li><p>נתונה נוסחת הנסיגה:</p>
 <p><span class="math display">\[
 T(1) = 1 \qquad\qquad T(n) = n + T(n - 1)
 \]</span></p>
-<p>חשבו את <span class="math inline">\(T(2)\)</span>, <span class="math inline">\(T(3)\)</span>, <span class="math inline">\(T(4)\)</span> ו- <span class="math inline">\(T(5)\)</span>. הוכיחו באינדוקציה שלכל <span class="math inline">\(n \ge 1\)</span>:</p>
+<p>חשבי את <span class="math inline">\(T(2)\)</span>, <span class="math inline">\(T(3)\)</span>, <span class="math inline">\(T(4)\)</span> ו- <span class="math inline">\(T(5)\)</span>. הוכיחי באינדוקציה שלכל <span class="math inline">\(n \ge 1\)</span>:</p>
 <p><span class="math display">\[
 T(n) = \frac{n(n+1)}{2}
-\]</span></p>
-<p><strong>להגשה:</strong> בקובץ התשובות – החישובים וההוכחה.</p></li>
-<li><p>כתבו פונקציה רקורסיבית שמחשבת את <span class="math inline">\(T(n)\)</span> לפי הנוסחה. חתימת הפונקציה:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb73"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> T_one_less(n):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p>הדפיסו את הערכים עבור <code>n</code> מ-1 עד 10 ועבור <code>n = 100</code>, והשוו לנוסחה של סעיף 1. אחר כך חשבו את הערך עבור <code>n = 2000</code>. מה קורה? הפונקציה <code>T_halves</code> מתרגיל 20 חישבה את הערך עבור מיליון בלי בעיה. למה? (רמז: כמה קריאות מחכות זו לזו בכל רגע? פייתון מגביל את המספר הזה לכ-1000.)</p>
-<p><strong>להגשה:</strong> הפונקציה והקריאות בקובץ <code>ex22.py</code>. בקובץ התשובות – מה קרה, וההסבר.</p></li>
-<li><p>מיון מיזוג "לא מאוזן": העתיקו את הפונקציה <code>merge_sort_counted</code>, ושנו את השם שלה ל-<code>merge_sort_one_less</code>. בעותק, שנו את השורה של <code>mid</code> לשורה הבאה (וגם את הקריאות הרקורסיביות, לשם החדש):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb74"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a>mid <span class="op">=</span> <span class="bu">len</span>(a) <span class="op">-</span> <span class="dv">1</span></span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p>עכשיו החצי השמאלי כולל את כל הפריטים חוץ מהאחרון, והחצי הימני כולל פריט אחד. בדקו שהפונקציה עדיין ממיינת. רכזו בטבלה את מספר ההעתקות עבור רשימות אקראיות באורכים הבאים:</p>
+\]</span></p></li>
+<li><p>כתבי פונקציה רקורסיבית שמחשבת את <span class="math inline">\(T(n)\)</span> לפי הנוסחה. חתימת הפונקציה:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb76"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> T_one_less(n):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>הדפיסי את הערכים עבור <code>n</code> מ-1 עד 10 ועבור <code>n = 100</code>, והשווי לנוסחה של סעיף 1. אחר כך חשבי את הערך עבור <code>n = 2000</code>. מה קורה? הפונקציה <code>T_halves</code> מתרגיל 21 חישבה את הערך עבור מיליון בלי בעיה. למה? (רמז: כמה קריאות מחכות זו לזו בכל רגע? פייתון מגביל את המספר הזה לכ-1000.)</p></li>
+<li><p>מיון מיזוג "לא מאוזן": העתיקי את הפונקציה <code>merge_sort_counted</code>, ושני את השם שלה ל-<code>merge_sort_one_less</code>. בעותק, שני את השורה של <code>mid</code> לשורה הבאה (וגם את הקריאות הרקורסיביות, לשם החדש):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb77"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>mid <span class="op">=</span> <span class="bu">len</span>(a) <span class="op">-</span> <span class="dv">1</span></span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>עכשיו החצי השמאלי כולל את כל הפריטים חוץ מהאחרון, והחצי הימני כולל פריט אחד. בדקי שהפונקציה עדיין ממיינת. רכזי בטבלה את מספר ההעתקות עבור רשימות אקראיות באורכים הבאים:</p>
 <pre class="text"><code>2, 3, 4, 5, 10, 100, 500</code></pre>
-<p>כתבו נוסחת נסיגה למספר ההעתקות של הפונקציה, ופתרו אותה בעזרת סעיף 1. האם הפתרון מתאים לטבלה? מה קורה עבור רשימה של 2000 פריטים? לאיזה מיון שלמדנו דומה הפונקציה הזו, ולמה?</p>
-<p><strong>להגשה:</strong> הפונקציה והמדידות בקובץ <code>ex22.py</code>. בקובץ התשובות – הטבלה, נוסחת הנסיגה והפתרון שלה, וההסברים.</p></li>
+<p>כתבי נוסחת נסיגה למספר ההעתקות של הפונקציה, ופתרי אותה בעזרת סעיף 1. האם הפתרון מתאים לטבלה? מה קורה עבור רשימה של 2000 פריטים? לאיזה מיון שלמדנו דומה הפונקציה הזו, ולמה?</p></li>
 </ol>
 </section>
 </section>
 <section id="סימון-אסימפטוטי" class="level1">
 <h1>סימון אסימפטוטי</h1>
-<section id="תרגיל-23-קצב-גידול" class="level2">
-<h2 class="anchored" data-anchor-id="תרגיל-23-קצב-גידול">תרגיל 23 – קצב גידול</h2>
+<section id="תרגיל-24-קצב-גידול" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-24-קצב-גידול">תרגיל 24 – קצב גידול</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex24.docx</code> (או <code>ex24.md</code>). את הקוד בקובץ <code>ex24.py</code>.</p>
 <ol type="1">
-<li><p>כתבו תוכנית שמדפיסה טבלה של הפונקציות הבאות, עבור <code>n = 10, 100, 1000, 1000000</code>:</p>
+<li><p>כתבי תוכנית שמדפיסה טבלה של הפונקציות הבאות, עבור <code>n = 10, 100, 1000, 1000000</code>:</p>
 <p><span class="math display">\[
 \log_2 n, \quad \sqrt{n}, \quad n \log_2 n, \quad n^2, \quad n^3, \quad 2^n
 \]</span></p>
-<p>את <span class="math inline">\(2^n\)</span> אי אפשר להדפיס עבור מיליון: הדפיסו במקום זה את מספר הספרות שלו. עבור <code>n = 1000</code> אפשר לספור את הספרות כך:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb76"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="bu">len</span>(<span class="bu">str</span>(<span class="dv">2</span> <span class="op">**</span> n))</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p>אבל עבור מיליון פייתון מסרב להמיר מספר כל כך גדול למחרוזת. השתמשו במקום זה בנוסחה הבאה, ובדקו שעבור <code>n = 1000</code> היא נותנת אותה תוצאה:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb77"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>math.floor(n <span class="op">*</span> math.log10(<span class="dv">2</span>)) <span class="op">+</span> <span class="dv">1</span></span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p>למה הנוסחה נותנת את מספר הספרות? (רמז: תרגיל 3, סעיף 5.)</p>
-<p><strong>להגשה:</strong> התוכנית בקובץ <code>ex23.py</code>. בקובץ התשובות – הטבלה, וההסבר לנוסחה.</p></li>
-<li><p>לכל אחת מהפונקציות, חשבו פי כמה היא גדלה כשמכפילים את <code>n</code> מ-1000 ל-2000. השוו לטבלה "What happens when n doubles" במצגת.</p>
-<p><strong>להגשה:</strong> הקוד בקובץ <code>ex23.py</code>. בקובץ התשובות – היחסים.</p></li>
+<p>את <span class="math inline">\(2^n\)</span> אי אפשר להדפיס עבור מיליון: הדפיסי במקום זה את מספר הספרות שלו. עבור <code>n = 1000</code> אפשר לספור את הספרות כך:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb79"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="bu">len</span>(<span class="bu">str</span>(<span class="dv">2</span> <span class="op">**</span> n))</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>אבל עבור מיליון פייתון מסרב להמיר מספר כל כך גדול למחרוזת. השתמשי במקום זה בנוסחה הבאה, ובדקי שעבור <code>n = 1000</code> היא נותנת אותה תוצאה:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb80"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a>math.floor(n <span class="op">*</span> math.log10(<span class="dv">2</span>)) <span class="op">+</span> <span class="dv">1</span></span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>למה הנוסחה נותנת את מספר הספרות? (רמז: תרגיל 3, סעיף 5.)</p></li>
+<li><p>לכל אחת מהפונקציות, חשבי פי כמה היא גדלה כשמכפילים את <code>n</code> מ-1000 ל-2000. השווי לטבלה "What happens when n doubles" במצגת.</p></li>
 <li><p>כל אחת מהפונקציות הבאות סופרת כמה פעמים רצה השורה <code dir="ltr">count += 1</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb78"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> f1(n):</span>
-<span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a>    count <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb78-3"><a href="#cb78-3" aria-hidden="true" tabindex="-1"></a>    i <span class="op">=</span> <span class="dv">1</span></span>
-<span id="cb78-4"><a href="#cb78-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> i <span class="op">&lt;</span> n:</span>
-<span id="cb78-5"><a href="#cb78-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(i):</span>
-<span id="cb78-6"><a href="#cb78-6" aria-hidden="true" tabindex="-1"></a>            count <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb78-7"><a href="#cb78-7" aria-hidden="true" tabindex="-1"></a>        i <span class="op">=</span> i <span class="op">*</span> <span class="dv">2</span></span>
-<span id="cb78-8"><a href="#cb78-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> count</span>
-<span id="cb78-9"><a href="#cb78-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb78-10"><a href="#cb78-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb78-11"><a href="#cb78-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> f2(n):</span>
-<span id="cb78-12"><a href="#cb78-12" aria-hidden="true" tabindex="-1"></a>    count <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb78-13"><a href="#cb78-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n):</span>
-<span id="cb78-14"><a href="#cb78-14" aria-hidden="true" tabindex="-1"></a>        j <span class="op">=</span> <span class="dv">1</span></span>
-<span id="cb78-15"><a href="#cb78-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> j <span class="op">&lt;</span> n:</span>
-<span id="cb78-16"><a href="#cb78-16" aria-hidden="true" tabindex="-1"></a>            count <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb78-17"><a href="#cb78-17" aria-hidden="true" tabindex="-1"></a>            j <span class="op">=</span> j <span class="op">*</span> <span class="dv">2</span></span>
-<span id="cb78-18"><a href="#cb78-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> count</span>
-<span id="cb78-19"><a href="#cb78-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb78-20"><a href="#cb78-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb78-21"><a href="#cb78-21" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> f3(n):</span>
-<span id="cb78-22"><a href="#cb78-22" aria-hidden="true" tabindex="-1"></a>    count <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb78-23"><a href="#cb78-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n):</span>
-<span id="cb78-24"><a href="#cb78-24" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(i, n):</span>
-<span id="cb78-25"><a href="#cb78-25" aria-hidden="true" tabindex="-1"></a>            count <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb78-26"><a href="#cb78-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> count</span>
-<span id="cb78-27"><a href="#cb78-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb78-28"><a href="#cb78-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb78-29"><a href="#cb78-29" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> f4(n):</span>
-<span id="cb78-30"><a href="#cb78-30" aria-hidden="true" tabindex="-1"></a>    count <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb78-31"><a href="#cb78-31" aria-hidden="true" tabindex="-1"></a>    i <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb78-32"><a href="#cb78-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> i <span class="op">*</span> i <span class="op">&lt;</span> n:</span>
-<span id="cb78-33"><a href="#cb78-33" aria-hidden="true" tabindex="-1"></a>        count <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb78-34"><a href="#cb78-34" aria-hidden="true" tabindex="-1"></a>        i <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb78-35"><a href="#cb78-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> count</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p>הריצו כל אחת מהן עבור <code>n = 1000, 2000, 4000, 8000</code>. רכזו בטבלה את התוצאות, ופי כמה גדלה התוצאה בכל הכפלה של <code>n</code>. לפי היחסים, מה קצב הגידול של כל פונקציה (בסימון <span class="math inline">\(\Theta\)</span>)? אחר כך הסבירו את קצב הגידול מתוך הקוד. בפונקציה <code>f1</code> יש לולאה בתוך לולאה, והלולאה החיצונית רצה בערך <span class="math inline">\(\log_2 n\)</span> פעמים. למה בכל זאת התוצאה אינה בערך <span class="math inline">\(n \log_2 n\)</span>?</p>
-<p><strong>להגשה:</strong> הקוד בקובץ <code>ex23.py</code>. בקובץ התשובות – הטבלה, קצב הגידול של כל פונקציה, וההסברים.</p></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb81"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> f1(n):</span>
+<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a>    count <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb81-3"><a href="#cb81-3" aria-hidden="true" tabindex="-1"></a>    i <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb81-4"><a href="#cb81-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> i <span class="op">&lt;</span> n:</span>
+<span id="cb81-5"><a href="#cb81-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(i):</span>
+<span id="cb81-6"><a href="#cb81-6" aria-hidden="true" tabindex="-1"></a>            count <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb81-7"><a href="#cb81-7" aria-hidden="true" tabindex="-1"></a>        i <span class="op">=</span> i <span class="op">*</span> <span class="dv">2</span></span>
+<span id="cb81-8"><a href="#cb81-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> count</span>
+<span id="cb81-9"><a href="#cb81-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb81-10"><a href="#cb81-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb81-11"><a href="#cb81-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> f2(n):</span>
+<span id="cb81-12"><a href="#cb81-12" aria-hidden="true" tabindex="-1"></a>    count <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb81-13"><a href="#cb81-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb81-14"><a href="#cb81-14" aria-hidden="true" tabindex="-1"></a>        j <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb81-15"><a href="#cb81-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> j <span class="op">&lt;</span> n:</span>
+<span id="cb81-16"><a href="#cb81-16" aria-hidden="true" tabindex="-1"></a>            count <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb81-17"><a href="#cb81-17" aria-hidden="true" tabindex="-1"></a>            j <span class="op">=</span> j <span class="op">*</span> <span class="dv">2</span></span>
+<span id="cb81-18"><a href="#cb81-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> count</span>
+<span id="cb81-19"><a href="#cb81-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb81-20"><a href="#cb81-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb81-21"><a href="#cb81-21" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> f3(n):</span>
+<span id="cb81-22"><a href="#cb81-22" aria-hidden="true" tabindex="-1"></a>    count <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb81-23"><a href="#cb81-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb81-24"><a href="#cb81-24" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(i, n):</span>
+<span id="cb81-25"><a href="#cb81-25" aria-hidden="true" tabindex="-1"></a>            count <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb81-26"><a href="#cb81-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> count</span>
+<span id="cb81-27"><a href="#cb81-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb81-28"><a href="#cb81-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb81-29"><a href="#cb81-29" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> f4(n):</span>
+<span id="cb81-30"><a href="#cb81-30" aria-hidden="true" tabindex="-1"></a>    count <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb81-31"><a href="#cb81-31" aria-hidden="true" tabindex="-1"></a>    i <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb81-32"><a href="#cb81-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> i <span class="op">*</span> i <span class="op">&lt;</span> n:</span>
+<span id="cb81-33"><a href="#cb81-33" aria-hidden="true" tabindex="-1"></a>        count <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb81-34"><a href="#cb81-34" aria-hidden="true" tabindex="-1"></a>        i <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb81-35"><a href="#cb81-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> count</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>הריצי כל אחת מהן עבור <code>n = 1000, 2000, 4000, 8000</code>. רכזי בטבלה את התוצאות, ופי כמה גדלה התוצאה בכל הכפלה של <code>n</code>. לפי היחסים, מה קצב הגידול של כל פונקציה (בסימון <span class="math inline">\(\Theta\)</span>)? אחר כך הסבירי את קצב הגידול מתוך הקוד. בפונקציה <code>f1</code> יש לולאה בתוך לולאה, והלולאה החיצונית רצה בערך <span class="math inline">\(\log_2 n\)</span> פעמים. למה בכל זאת התוצאה אינה בערך <span class="math inline">\(n \log_2 n\)</span>?</p></li>
 </ol>
 </section>
-<section id="תרגיל-24-מציאת-c-ו-n0" class="level2">
-<h2 class="anchored" data-anchor-id="תרגיל-24-מציאת-c-ו-n0">תרגיל 24 – מציאת c ו-n0</h2>
+<section id="תרגיל-25-מציאת-c-ו-n0" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-25-מציאת-c-ו-n0">תרגיל 25 – מציאת c ו-n0</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex25.docx</code> (או <code>ex25.md</code>). את הקוד בקובץ <code>ex25.py</code>.</p>
 <ol type="1">
-<li><p><strong>בלי בינה מלאכותית</strong>: לכל אחת מהטענות הבאות, מצאו קבועים <span class="math inline">\(c\)</span> ו- <span class="math inline">\(n_0\)</span> (או <span class="math inline">\(c_1\)</span>, <span class="math inline">\(c_2\)</span> ו- <span class="math inline">\(n_0\)</span>), והראו שהם מתאימים, כמו בדוגמאות שבמצגת:</p>
+<li><p>לכל אחת מהטענות הבאות, מצאי קבועים <span class="math inline">\(c\)</span> ו- <span class="math inline">\(n_0\)</span> (או <span class="math inline">\(c_1\)</span>, <span class="math inline">\(c_2\)</span> ו- <span class="math inline">\(n_0\)</span>), והראי שהם מתאימים, כמו בדוגמאות שבמצגת:</p>
 <p><span class="math display">\[
 \begin{array}{ll}
 \text{(a)} &amp; 3n + 7 = O(n) \\
@@ -939,29 +930,26 @@ T(n) = \frac{n(n+1)}{2}
 \text{(d)} &amp; 5n^3 + 2n + 100 = \Theta(n^3)
 \end{array}
 \]</span></p>
-<p>בנוסף, הוכיחו ש- <span class="math inline">\(n^2\)</span> אינו <span class="math inline">\(O(n)\)</span>.</p>
-<p><strong>להגשה:</strong> בקובץ התשובות – הקבועים וההוכחות.</p></li>
-<li><p>כתבו פונקציה שבודקת אם <span class="math inline">\(f(n) \le c \cdot g(n)\)</span> לכל <code>n</code> בין <code>n0</code> ל-<code>n_max</code>. הפונקציה מקבלת את <code>f</code> ואת <code>g</code> כפרמטרים (פונקציות), ומחזירה את ה-<code>n</code> הראשון שעבורו אי-השוויון לא מתקיים, או <code>None</code> אם הוא מתקיים לכל <code>n</code> בתחום. חתימת הפונקציה:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb79"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> check_bound(f, g, c, n0, n_max):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>בנוסף, הוכיחי ש- <span class="math inline">\(n^2\)</span> אינו <span class="math inline">\(O(n)\)</span>.</p></li>
+<li><p>כתבי פונקציה שבודקת אם <span class="math inline">\(f(n) \le c \cdot g(n)\)</span> לכל <code>n</code> בין <code>n0</code> ל-<code>n_max</code>. הפונקציה מקבלת את <code>f</code> ואת <code>g</code> כפרמטרים (פונקציות), ומחזירה את ה-<code>n</code> הראשון שעבורו אי-השוויון לא מתקיים, או <code>None</code> אם הוא מתקיים לכל <code>n</code> בתחום. חתימת הפונקציה:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb82"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> check_bound(f, g, c, n0, n_max):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
 <p>למשל, הקריאה הראשונה מחזירה <code>None</code> (הדוגמה מהמצגת, עם <span class="math inline">\(c = 3\)</span> ו- <span class="math inline">\(n_0 = 5\)</span>), והשנייה מחזירה 4:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb80"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a>check_bound(<span class="kw">lambda</span> n: <span class="dv">2</span> <span class="op">*</span> n<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> n <span class="op">+</span> <span class="dv">10</span>, <span class="kw">lambda</span> n: n<span class="op">**</span><span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">10</span><span class="op">**</span><span class="dv">6</span>)</span>
-<span id="cb80-2"><a href="#cb80-2" aria-hidden="true" tabindex="-1"></a>check_bound(<span class="kw">lambda</span> n: <span class="dv">2</span> <span class="op">*</span> n<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> n <span class="op">+</span> <span class="dv">10</span>, <span class="kw">lambda</span> n: n<span class="op">**</span><span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">10</span><span class="op">**</span><span class="dv">6</span>)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p>בדקו בעזרת הפונקציה את הקבועים שמצאתן בסעיף 1, עם <code>n_max = 10**5</code>. בטענה (b) צריך לבדוק אי-שוויון בכיוון ההפוך: איך אפשר לעשות את זה עם אותה פונקציה?</p>
-<p><strong>להגשה:</strong> הפונקציה והבדיקות בקובץ <code>ex24.py</code>. בקובץ התשובות – התוצאות.</p></li>
-<li><p>ככל ש- <span class="math inline">\(c\)</span> קטן יותר, צריך <span class="math inline">\(n_0\)</span> גדול יותר. כתבו פונקציה שמחזירה את ה-<code>n</code> הגדול ביותר בין 1 ל-<code>n_max</code> שעבורו <span class="math inline">\(f(n) &gt; c \cdot g(n)\)</span>, או 0 אם אין כזה. ה- <span class="math inline">\(n_0\)</span> הקטן ביותר הוא המספר שאחריו. חתימת הפונקציה:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb81"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> last_violation(f, g, c, n_max):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-<p>עבור <span class="math inline">\(f(n) = 2n^2 + 3n + 10\)</span> ו- <span class="math inline">\(g(n) = n^2\)</span>, ועם <code>n_max = 10**6</code>, רכזו בטבלה את <span class="math inline">\(n_0\)</span> הקטן ביותר לכל אחד מהערכים הבאים של <span class="math inline">\(c\)</span>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb83"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a>check_bound(<span class="kw">lambda</span> n: <span class="dv">2</span> <span class="op">*</span> n<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> n <span class="op">+</span> <span class="dv">10</span>, <span class="kw">lambda</span> n: n<span class="op">**</span><span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">10</span><span class="op">**</span><span class="dv">6</span>)</span>
+<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a>check_bound(<span class="kw">lambda</span> n: <span class="dv">2</span> <span class="op">*</span> n<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> n <span class="op">+</span> <span class="dv">10</span>, <span class="kw">lambda</span> n: n<span class="op">**</span><span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">10</span><span class="op">**</span><span class="dv">6</span>)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>בדקי בעזרת הפונקציה את הקבועים שמצאת בסעיף 1, עם <code>n_max = 10**5</code>. בטענה (b) צריך לבדוק אי-שוויון בכיוון ההפוך: איך אפשר לעשות את זה עם אותה פונקציה?</p></li>
+<li><p>ככל ש- <span class="math inline">\(c\)</span> קטן יותר, צריך <span class="math inline">\(n_0\)</span> גדול יותר. כתבי פונקציה שמחזירה את ה-<code>n</code> הגדול ביותר בין 1 ל-<code>n_max</code> שעבורו <span class="math inline">\(f(n) &gt; c \cdot g(n)\)</span>, או 0 אם אין כזה. ה- <span class="math inline">\(n_0\)</span> הקטן ביותר הוא המספר שאחריו. חתימת הפונקציה:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb84"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> last_violation(f, g, c, n_max):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>עבור <span class="math inline">\(f(n) = 2n^2 + 3n + 10\)</span> ו- <span class="math inline">\(g(n) = n^2\)</span>, ועם <code>n_max = 10**6</code>, רכזי בטבלה את <span class="math inline">\(n_0\)</span> הקטן ביותר לכל אחד מהערכים הבאים של <span class="math inline">\(c\)</span>:</p>
 <pre class="text"><code>15, 3, 2.1, 2.01, 2</code></pre>
-<p>מה קורה עבור <span class="math inline">\(c = 2\)</span>? הסבירו למה אין <span class="math inline">\(n_0\)</span> שמתאים ל- <span class="math inline">\(c = 2\)</span>, ולמה בכל זאת <span class="math inline">\(f(n) = O(n^2)\)</span>.</p>
-<p><strong>להגשה:</strong> הפונקציה בקובץ <code>ex24.py</code>. בקובץ התשובות – הטבלה וההסבר.</p></li>
-<li><p>עבור <span class="math inline">\(f(n) = n^2\)</span> ו- <span class="math inline">\(g(n) = n\)</span>, מצאו בעזרת <code>check_bound</code> (עם <code>n0 = 1</code>) את ה-<code>n</code> הראשון שבו אי-השוויון לא מתקיים, עבור <code>c = 10, 100, 1000</code>. מה הקשר להוכחה של סעיף 1, ש- <span class="math inline">\(n^2\)</span> אינו <span class="math inline">\(O(n)\)</span>?</p>
-<p><strong>להגשה:</strong> הקוד בקובץ <code>ex24.py</code>. בקובץ התשובות – התוצאות וההסבר.</p></li>
+<p>מה קורה עבור <span class="math inline">\(c = 2\)</span>? הסבירי למה אין <span class="math inline">\(n_0\)</span> שמתאים ל- <span class="math inline">\(c = 2\)</span>, ולמה בכל זאת <span class="math inline">\(f(n) = O(n^2)\)</span>.</p></li>
+<li><p>עבור <span class="math inline">\(f(n) = n^2\)</span> ו- <span class="math inline">\(g(n) = n\)</span>, מצאי בעזרת <code>check_bound</code> (עם <code>n0 = 1</code>) את ה-<code>n</code> הראשון שבו אי-השוויון לא מתקיים, עבור <code>c = 10, 100, 1000</code>. מה הקשר להוכחה של סעיף 1, ש- <span class="math inline">\(n^2\)</span> אינו <span class="math inline">\(O(n)\)</span>?</p></li>
 </ol>
 </section>
-<section id="תרגיל-25-נכון-או-לא-נכון" class="level2">
-<h2 class="anchored" data-anchor-id="תרגיל-25-נכון-או-לא-נכון">תרגיל 25 – נכון או לא נכון?</h2>
+<section id="תרגיל-26-נכון-או-לא-נכון" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-26-נכון-או-לא-נכון">תרגיל 26 – נכון או לא נכון?</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex26.docx</code> (או <code>ex26.md</code>). את הקוד בקובץ <code>ex26.py</code>.</p>
 <ol type="1">
-<li><p><strong>בלי בינה מלאכותית</strong>: לכל אחת מהטענות הבאות, כתבו אם היא נכונה, ונמקו במשפט אחד (למשל: אילו <span class="math inline">\(c\)</span> ו- <span class="math inline">\(n_0\)</span> מתאימים, או למה אין כאלה).</p>
+<li><p>לכל אחת מהטענות הבאות, כתבי אם היא נכונה, ונמקי במשפט אחד (למשל: אילו <span class="math inline">\(c\)</span> ו- <span class="math inline">\(n_0\)</span> מתאימים, או למה אין כאלה).</p>
 <p><span class="math display">\[
 \begin{array}{ll}
 \text{(a)} &amp; 100n = O(n^2) \\
@@ -981,15 +969,164 @@ T(n) = \frac{n(n+1)}{2}
 <li>טענה (k): מיון הכנסה מבצע <span class="math inline">\(\Theta(n^2)\)</span> השוואות על כל רשימה באורך <span class="math inline">\(n\)</span>.</li>
 <li>טענה (l): מיון מיזוג מבצע <span class="math inline">\(\Theta(n \log n)\)</span> השוואות על כל רשימה באורך <span class="math inline">\(n\)</span>.</li>
 <li>טענה (m): מספר הצעדים של חיפוש בינארי במקרה הגרוע הוא <span class="math inline">\(O(n)\)</span>.</li>
-</ul>
-<p><strong>להגשה:</strong> בקובץ התשובות – התשובות והנימוקים.</p></li>
-<li><p><strong>בלי בינה מלאכותית</strong>: סדרו את הפונקציות הבאות לפי קצב הגידול שלהן, מהאיטית למהירה. פונקציות שקצב הגידול שלהן זהה (‏ <span class="math inline">\(\Theta\)</span> זה של זה) כתבו באותה קבוצה.</p>
+</ul></li>
+<li><p>סדרי את הפונקציות הבאות לפי קצב הגידול שלהן, מהאיטית למהירה. פונקציות שקצב הגידול שלהן זהה (‏ <span class="math inline">\(\Theta\)</span> זה של זה) כתבי באותה קבוצה.</p>
 <p><span class="math display">\[
 n^2, \quad n \log_2 n, \quad 2^n, \quad \log_2 n, \quad \sqrt{n}, \quad 100n, \quad \frac{n^3}{1000}, \quad \log_2 (n^2), \quad n^2 + n, \quad 2^{n/2}
-\]</span></p>
-<p><strong>להגשה:</strong> בקובץ התשובות – הסדר.</p></li>
-<li><p>חשבו בפייתון את הערכים של כל הפונקציות של סעיף 2 עבור <code>n = 10</code> ועבור <code>n = 1000000</code> (עבור <span class="math inline">\(2^n\)</span> ו- <span class="math inline">\(2^{n/2}\)</span> מספיק מספר הספרות, כמו בתרגיל 23). האם הסדר של הערכים זהה לסדר שמצאתן בסעיף 2? מצאו זוגות של פונקציות שהסדר שלהן "הפוך" עבור <code>n = 1000000</code>. מאיזה <code>n</code> הסדר שלהן נכון? למה זה לא סותר את התשובה של סעיף 2?</p>
-<p><strong>להגשה:</strong> הקוד בקובץ <code>ex25.py</code>. בקובץ התשובות – הערכים, הזוגות, וההסבר.</p></li>
+\]</span></p></li>
+<li><p>חשבי בפייתון את הערכים של כל הפונקציות של סעיף 2 עבור <code>n = 10</code> ועבור <code>n = 1000000</code> (עבור <span class="math inline">\(2^n\)</span> ו- <span class="math inline">\(2^{n/2}\)</span> מספיק מספר הספרות, כמו בתרגיל 24). האם הסדר של הערכים זהה לסדר שמצאת בסעיף 2? מצאי זוגות של פונקציות שהסדר שלהן "הפוך" עבור <code>n = 1000000</code>. מאיזה <code>n</code> הסדר שלהן נכון? למה זה לא סותר את התשובה של סעיף 2?</p></li>
+</ol>
+</section>
+</section>
+<section id="מיון-מהיר" class="level1">
+<h1>מיון מהיר</h1>
+<p>בתרגילים הבאים נשתמש בפונקציות שבקובץ הבא:</p>
+<pre class="text"><code>code/quick_sort.py</code></pre>
+<p>הקובץ משתמש בקובץ <code>merge_sort.py</code>, שמשתמש בקבצים <code>insertion_sort.py</code> ו-<code>random_tuples.py</code>. כדי להשתמש בפונקציות, שמרי את הקוד שלך בתיקייה <code>code</code> (או העתיקי את ארבעת הקבצים, ואת <code>scientists_list.py</code>, לתיקייה של הקוד שלך), וכתבי בתחילת הקוד, למשל:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb87"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> quick_sort <span class="im">import</span> partition_lomuto, quick_sort</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="תרגיל-27-חלוקה-partition" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-27-חלוקה-partition">תרגיל 27 – חלוקה (partition)</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex27.docx</code> (או <code>ex27.md</code>). את הקוד בקובץ <code>ex27.py</code>. את הפלט בקובץ <code>ex27_output.txt</code>.</p>
+<ol type="1">
+<li><p>העתיקי את הפונקציה <code>partition_lomuto</code> לקובץ שלך, ושני את השם שלה ל-<code>partition_trace</code> (בלי הפרמטר <code>key</code>). הוסיפי לה הדפסות: בהתחלה היא מדפיסה את הציר (pivot). בכל סיבוב של הלולאה היא מדפיסה את <code>j</code>, את תוצאת ההשוואה, אילו שני מקומות הוחלפו (אם הייתה החלפה), ואת החלק <code dir="ltr">a[lo:hi]</code>. בסוף היא מדפיסה לאיזה מקום הועבר הציר, את החלק <code dir="ltr">a[lo:hi]</code> ואת מספר ההשוואות. חתימת הפונקציה:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb88"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> partition_trace(a, lo, hi):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>עבור הדוגמה מהמצגת:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb89"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a>partition_trace([<span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">1</span>, <span class="dv">8</span>, <span class="dv">3</span>, <span class="dv">7</span>, <span class="dv">2</span>, <span class="dv">4</span>], <span class="dv">0</span>, <span class="dv">8</span>)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>הפלט צריך להתחיל כך:</p>
+<pre class="text"><code>pivot 4
+j=0: 5 &gt; 4: [5, 6, 1, 8, 3, 7, 2, 4]
+j=1: 6 &gt; 4: [5, 6, 1, 8, 3, 7, 2, 4]
+j=2: 1 &lt;= 4, swap a[0] and a[2]: [1, 6, 5, 8, 3, 7, 2, 4]</code></pre>
+<p>והשורה האחרונה שלו צריכה להיות:</p>
+<pre class="text"><code>pivot to a[3]: [1, 3, 2, 4, 6, 7, 5, 8], comparisons: 7</code></pre></li>
+<li><p>הריצי את הפונקציה על כל אחת מהרשימות הבאות (על כל הרשימה: <code>lo</code> הוא 0, ו-<code>hi</code> הוא האורך שלה):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb92"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a>[<span class="dv">3</span>, <span class="dv">7</span>, <span class="dv">1</span>, <span class="dv">9</span>, <span class="dv">5</span>]</span>
+<span id="cb92-2"><a href="#cb92-2" aria-hidden="true" tabindex="-1"></a>[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>]</span>
+<span id="cb92-3"><a href="#cb92-3" aria-hidden="true" tabindex="-1"></a>[<span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">1</span>]</span>
+<span id="cb92-4"><a href="#cb92-4" aria-hidden="true" tabindex="-1"></a>[<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">4</span>]</span>
+<span id="cb92-5"><a href="#cb92-5" aria-hidden="true" tabindex="-1"></a>[<span class="dv">2</span>, <span class="dv">9</span>, <span class="dv">2</span>, <span class="dv">9</span>, <span class="dv">2</span>]</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>עני בעזרת הפלט:</p>
+<ul>
+<li>כמה השוואות היו בכל רשימה? למה מספר ההשוואות לא תלוי בסדר של הפריטים?</li>
+<li>בחלק מהשורות פריט מוחלף עם עצמו (למשל <code dir="ltr">swap a[0] and a[0]</code>). מתי זה קורה?</li>
+<li>באיזה מקום נמצא הציר בסוף, בכל אחת מהרשימות? באילו רשימות כל שאר הפריטים נמצאים בצד אחד שלו? מה זה אומר על מיון מהיר של רשימות כאלה?</li>
+<li>האם החלק שמשמאל לציר ממוין אחרי החלוקה? תני דוגמה מהפלט.</li>
+</ul></li>
+<li><p>כתבי פונקציה שבודקת את התוצאה של חלוקה: היא מחזירה <code>True</code> אם המפתח של כל פריט ב-<code dir="ltr">a[lo:p]</code> קטן מהמפתח של הציר <code dir="ltr">a[p]</code> או שווה לו, והמפתח של כל פריט ב-<code dir="ltr">a[p + 1:hi]</code> גדול ממנו, ו-<code>False</code> אחרת. חתימת הפונקציה:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb93"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> is_partitioned(a, lo, hi, p, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>בדקי שהיא מזהה חלוקה שגויה (הקריאה הבאה צריכה להחזיר <code>False</code>):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb94"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(is_partitioned([<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">4</span>], <span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">2</span>))</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>אחר כך בדקי בעזרתה את <code>partition_lomuto</code> על 1000 רשימות אקראיות, ועל רשימת המדענים לפי שם המשפחה:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb95"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
+<span id="cb95-2"><a href="#cb95-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb95-3"><a href="#cb95-3" aria-hidden="true" tabindex="-1"></a>failed <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb95-4"><a href="#cb95-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1000</span>):</span>
+<span id="cb95-5"><a href="#cb95-5" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> random.randint(<span class="dv">1</span>, <span class="dv">20</span>)</span>
+<span id="cb95-6"><a href="#cb95-6" aria-hidden="true" tabindex="-1"></a>    a <span class="op">=</span> [random.randint(<span class="dv">0</span>, <span class="dv">9</span>) <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(n)]</span>
+<span id="cb95-7"><a href="#cb95-7" aria-hidden="true" tabindex="-1"></a>    lo <span class="op">=</span> random.randint(<span class="dv">0</span>, n <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb95-8"><a href="#cb95-8" aria-hidden="true" tabindex="-1"></a>    hi <span class="op">=</span> random.randint(lo <span class="op">+</span> <span class="dv">1</span>, n)</span>
+<span id="cb95-9"><a href="#cb95-9" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> partition_lomuto(a, lo, hi)</span>
+<span id="cb95-10"><a href="#cb95-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> is_partitioned(a, lo, hi, p):</span>
+<span id="cb95-11"><a href="#cb95-11" aria-hidden="true" tabindex="-1"></a>        failed <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb95-12"><a href="#cb95-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"failed:"</span>, failed)</span>
+<span id="cb95-13"><a href="#cb95-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb95-14"><a href="#cb95-14" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> scientists[:]</span>
+<span id="cb95-15"><a href="#cb95-15" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> partition_lomuto(a, <span class="dv">0</span>, <span class="bu">len</span>(a), key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">0</span>])</span>
+<span id="cb95-16"><a href="#cb95-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p, a[p][<span class="dv">0</span>], is_partitioned(a, <span class="dv">0</span>, <span class="bu">len</span>(a), p, key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">0</span>]))</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>למה הבדיקה בוחרת גם <code>lo</code> ו-<code>hi</code> אקראיים, ולא בודקת רק חלוקה של כל הרשימה? (רמז: על אילו חלקים של הרשימה הפונקציה <code>quick_sort</code> קוראת ל-<code>partition_lomuto</code>?)</p></li>
+</ol>
+</section>
+<section id="תרגיל-28-הקריאות-של-מיון-מהיר" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-28-הקריאות-של-מיון-מהיר">תרגיל 28 – הקריאות של מיון מהיר</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex28.docx</code> (או <code>ex28.md</code>). את הפלט בקובץ <code>ex28_output.txt</code>.</p>
+<ol type="1">
+<li><p>הפונקציה <code>quick_sort_traced</code> שבקובץ <code>quick_sort.py</code> ממיינת כמו <code>quick_sort</code>, ומדפיסה כל קריאה, את הציר, ואת הרשימה אחרי החלוקה, עם הזחה לפי העומק של הרקורסיה. הריצי אותה על הרשימות הבאות:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb96"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a>quick_sort_traced([<span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">1</span>, <span class="dv">8</span>, <span class="dv">3</span>, <span class="dv">7</span>, <span class="dv">2</span>, <span class="dv">4</span>])</span>
+<span id="cb96-2"><a href="#cb96-2" aria-hidden="true" tabindex="-1"></a>quick_sort_traced([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>])</span>
+<span id="cb96-3"><a href="#cb96-3" aria-hidden="true" tabindex="-1"></a>quick_sort_traced([<span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">1</span>])</span>
+<span id="cb96-4"><a href="#cb96-4" aria-hidden="true" tabindex="-1"></a>quick_sort_traced([<span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">3</span>])</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>בעזרת הפלט, רכזי בטבלה לכל אחת מהרשימות:</p>
+<ul>
+<li>מספר הקריאות לפונקציה (מספר השורות שמתחילות ב-<code>quick_sort</code>).</li>
+<li>מספר החלוקות (מספר השורות עם החץ).</li>
+<li>מספר הקריאות עם רשימה ריקה.</li>
+<li>העומק הגדול ביותר של הרקורסיה (הקריאה הראשונה בעומק 0).</li>
+</ul>
+<p>השווי את הרשימה הראשונה לטבלה של מיון מיזוג בתרגיל 19: הרשימה זהה, אבל העומק לא. למה?</p></li>
+<li><p>עני בעזרת הפלט:</p>
+<ul>
+<li>ברשימה הממוינת: מה הגודל של כל אחד משני החלקים בכל חלוקה? כמה השוואות יש בסך הכול, ברשימה ממוינת באורך <code>n</code>?</li>
+<li>למה הרשימה <code dir="ltr">[3, 3, 3, 3]</code> מתנהגת כמו רשימה ממוינת?</li>
+<li>ברשימה שממוינת בסדר הפוך: באילו חלוקות הציר הוא הפריט הקטן ביותר, ובאילו הגדול ביותר? למה?</li>
+</ul></li>
+</ol>
+</section>
+<section id="תרגיל-29-המקרה-הממוצע-והמקרה-הגרוע" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-29-המקרה-הממוצע-והמקרה-הגרוע">תרגיל 29 – המקרה הממוצע והמקרה הגרוע</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex29.docx</code> (או <code>ex29.md</code>). את הקוד בקובץ <code>ex29.py</code>.</p>
+<ol type="1">
+<li><p>הריצי את השורה הבאה:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb97"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb97-1"><a href="#cb97-1" aria-hidden="true" tabindex="-1"></a>quick_sort(<span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">2000</span>)))</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>מה קרה? הסבירי בעזרת העומק של הרקורסיה ברשימה ממוינת. בהמשך התרגיל, כתבי בתחילת הקוד את השורות הבאות, שמגדילות את העומק המותר:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb98"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb98-2"><a href="#cb98-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb98-3"><a href="#cb98-3" aria-hidden="true" tabindex="-1"></a>sys.setrecursionlimit(<span class="dv">10_000</span>)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>הפונקציה <code>quick_sort_counted</code> שבקובץ <code>quick_sort.py</code> ממיינת כמו <code>quick_sort</code>, ומחזירה את מספר ההשוואות, את מספר ההחלפות, ואת העומק הגדול ביותר של הרקורסיה. כתבי תוכנית שמריצה אותה על רשימה אקראית ועל רשימה ממוינת, באורכים הבאים:</p>
+<pre class="text"><code>100, 200, 400, 800, 1600</code></pre>
+<p>כך יוצרים רשימה אקראית של המספרים 0 עד <code dir="ltr">n - 1</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb100"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> random.sample(<span class="bu">range</span>(n), n)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>התוכנית מדפיסה טבלה בפורמט הבא (המספרים שלך במקום הנקודות):</p>
+<pre class="text"><code>    n   input  comparisons  depth  n log2 n  n(n-1)/2
+  100  random          ...    ...       664     4,950
+  100  sorted          ...    ...       664     4,950</code></pre>
+<p>עני בעזרת הטבלה:</p>
+<ul>
+<li>לאיזו מהעמודות <span class="math inline">\(n \log_2 n\)</span> ו- <span class="math inline">\(n(n-1)/2\)</span> קרוב מספר ההשוואות ברשימה אקראית? וברשימה ממוינת?</li>
+<li>פי כמה גדל מספר ההשוואות כשמכפילים את <code>n</code>, בכל אחד משני סוגי הרשימות?</li>
+<li>איך משתנה העומק של הרקורסיה כשמכפילים את <code>n</code>, בכל אחד משני סוגי הרשימות?</li>
+</ul></li>
+<li><p>מדדי את הזמן של <code>quick_sort</code> ושל <code>quick_sort_random</code> (עם ציר אקראי, ראי במצגת) על שלוש רשימות: אקראית, ממוינת, ורשימה שכל הפריטים בה שווים (<code dir="ltr">[7] * n</code>), עבור <code>n = 1000, 2000, 4000</code>. מייני בכל פעם עותק של הרשימה. רכזי בטבלה, ועני:</p>
+<ul>
+<li>למה ציר אקראי פותר את הבעיה של הרשימה הממוינת?</li>
+<li>למה הוא לא פותר את הבעיה של הרשימה שכל הפריטים בה שווים? (רמז: הרשימה <code dir="ltr">[4, 4, 4, 4]</code> בתרגיל 27.)</li>
+</ul></li>
+</ol>
+</section>
+<section id="תרגיל-30-מיון-מהיר-אינו-יציב" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-30-מיון-מהיר-אינו-יציב">תרגיל 30 – מיון מהיר אינו יציב</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex30.docx</code> (או <code>ex30.md</code>). את הקוד בקובץ <code>ex30.py</code>. את הפלט בקובץ <code>ex30_output.txt</code>.</p>
+<ol type="1">
+<li><p>נמיין את רשימת המדענים לפי המאה של התגלית, ב-<code>quick_sort</code> וב-<code>sorted</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb102"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> century(s):</span>
+<span id="cb102-2"><a href="#cb102-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> s[<span class="dv">2</span>] <span class="op">//</span> <span class="dv">100</span></span>
+<span id="cb102-3"><a href="#cb102-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb102-4"><a href="#cb102-4" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> scientists[:]</span>
+<span id="cb102-5"><a href="#cb102-5" aria-hidden="true" tabindex="-1"></a>quick_sort(a, key<span class="op">=</span>century)</span>
+<span id="cb102-6"><a href="#cb102-6" aria-hidden="true" tabindex="-1"></a>expected <span class="op">=</span> <span class="bu">sorted</span>(scientists, key<span class="op">=</span>century)</span>
+<span id="cb102-7"><a href="#cb102-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a <span class="op">==</span> expected)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>הדפיסי את שתי התוצאות זו לצד זו: שם המשפחה ושנת התגלית, פריט בכל שורה, ובסוף כל שורה שבה הפריטים שונים את הסימן <code dir="ltr">&lt;-</code>. כך מתחיל הפלט:</p>
+<pre class="text"><code>Newton     1687   Newton     1687
+Galilei    1610   Galilei    1610</code></pre>
+<p>אילו מדענים שינו את הסדר שלהם, ביחס לסדר ברשימה המקורית?</p></li>
+<li><p>איזו פעולה של החלוקה יכולה להעביר פריט אל מעבר לפריט אחר עם אותו מפתח? מצאי רשימה של 3 זוגות, כמו בדוגמה שבמצגת, שבה זה קורה, והריצי עליה את <code>quick_sort</code>, עם המפתח של האיבר הראשון בכל זוג.</p></li>
+<li><p>אפשר להפוך את המיון ליציב, אם מוסיפים לכל פריט את המקום שלו ברשימה המקורית, וממיינים לפי המפתח ואחר כך לפי המקום:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb104"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="bu">list</span>(<span class="bu">enumerate</span>(scientists))</span>
+<span id="cb104-2"><a href="#cb104-2" aria-hidden="true" tabindex="-1"></a>quick_sort(b, key<span class="op">=</span><span class="kw">lambda</span> t: (century(t[<span class="dv">1</span>]), t[<span class="dv">0</span>]))</span>
+<span id="cb104-3"><a href="#cb104-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([s <span class="cf">for</span> i, s <span class="kw">in</span> b] <span class="op">==</span> expected)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>הריצי. מה עושה הפונקציה <code>enumerate</code>? למה עכשיו התוצאה זהה לתוצאה של <code>sorted</code>? מה המחיר של הפתרון הזה, בזיכרון?</p></li>
+</ol>
+</section>
+<section id="תרגיל-31-בונוס-החלוקה-של-hoare" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-31-בונוס-החלוקה-של-hoare">תרגיל 31 – בונוס: החלוקה של Hoare</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex31.docx</code> (או <code>ex31.md</code>). את הקוד בקובץ <code>ex31.py</code>.</p>
+<ol type="1">
+<li><p>כתבי שתי פונקציות, עותקים של <code>partition_lomuto</code> ושל <code>partition_hoare</code> (בלי הפרמטר <code>key</code>), שמחזירות גם את מספר ההחלפות. ב-<code>lomuto_swaps</code> גם ההעברה של הציר למקומו בסוף נחשבת להחלפה. חתימות הפונקציות:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb105"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb105-1"><a href="#cb105-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> lomuto_swaps(a, lo, hi):</span>
+<span id="cb105-2"><a href="#cb105-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> hoare_swaps(a, lo, hi):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>שתיהן מחזירות שני ערכים:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb106"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> p, swaps</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>הריצי את שתיהן על 100 רשימות אקראיות באורך 1000, ועל 100 רשימות אקראיות באורך 10,000 (כל פונקציה על עותק משלה של אותה רשימה). רכזי בטבלה את הממוצע של מספר ההחלפות. איזו חלוקה מחליפה פחות? הסבירי למה, בעזרת הקוד: אילו פריטים מוחלפים בכל אחת מהשיטות?</p></li>
+<li><p>הריצי את שתי הפונקציות על רשימה שכל הפריטים בה שווים, <code dir="ltr">[7] * 1000</code>. מה הערך של <code>p</code> בכל אחת מהן? מדדי את הזמן של <code>quick_sort</code> ושל <code>quick_sort_hoare</code> על <code dir="ltr">[7] * n</code>, עבור <code>n = 1000, 2000, 4000</code>. רכזי בטבלה, והסבירי את ההבדל בעזרת הערכים של <code>p</code>.</p></li>
 </ol>
 </section>
 </section>

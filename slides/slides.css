@@ -37,6 +37,15 @@
   display: none;
 }
 
+/* Copies of a formula stacked in an .r-stack, one per click (e.g. with another part highlighted):
+   top aligned, full width, opaque, so each copy hides the ones before it */
+.reveal .r-stack > .formula-frame {
+  margin: 0 0 auto 0;
+  width: 100%;
+  min-height: 100%;
+  background: #ffffff;
+}
+
 /* The button on slides with the class .fast-forward: jump to the last step of the animation */
 .reveal .fast-forward-button {
   position: absolute;

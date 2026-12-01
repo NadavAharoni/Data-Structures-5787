@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="400" viewBox="0 0 840 400" font-family="Consolas, monospace" font-size="24">
+<defs></defs>
+<rect width="840" height="400" fill="#ffffff"/>
+<text x="250.0" y="30" text-anchor="middle" font-size="24" fill="#1f3a68" font-weight="bold">the pivot at a[k]</text>
+<text x="510.0" y="30" text-anchor="middle" font-size="24" fill="#1f3a68" font-weight="bold">left</text>
+<text x="680.0" y="30" text-anchor="middle" font-size="24" fill="#1f3a68" font-weight="bold">right</text>
+<text x="94" y="73.0" text-anchor="end" font-size="28" fill="#1f3a68">k = 0</text>
+<rect x="166" y="44" width="224" height="38" fill="#e6d8f2" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="278.0" y="72.1" text-anchor="middle" font-size="26" fill="#000000"></text>
+<rect x="110" y="44" width="56" height="38" fill="#ffd27f" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="138.0" y="72.1" text-anchor="middle" font-size="26" fill="#000000"></text>
+<rect x="450" y="44" width="120" height="38" rx="6" fill="#eeeeee" stroke="#1f3a68" stroke-width="1"/>
+<text x="510.0" y="73.0" text-anchor="middle" font-size="28" fill="#000000">C(0)</text>
+<rect x="620" y="44" width="120" height="38" rx="6" fill="#e6d8f2" stroke="#1f3a68" stroke-width="1"/>
+<text x="680.0" y="73.0" text-anchor="middle" font-size="28" fill="#000000">C(4)</text>
+<text x="595.0" y="73.0" text-anchor="middle" font-size="28" fill="#1f3a68">+</text>
+<text x="94" y="119.0" text-anchor="end" font-size="28" fill="#1f3a68">k = 1</text>
+<rect x="110" y="90" width="56" height="38" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="138.0" y="118.1" text-anchor="middle" font-size="26" fill="#000000"></text>
+<rect x="222" y="90" width="168" height="38" fill="#fde3c8" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="306.0" y="118.1" text-anchor="middle" font-size="26" fill="#000000"></text>
+<rect x="166" y="90" width="56" height="38" fill="#ffd27f" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="194.0" y="118.1" text-anchor="middle" font-size="26" fill="#000000"></text>
+<rect x="450" y="90" width="120" height="38" rx="6" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1"/>
+<text x="510.0" y="119.0" text-anchor="middle" font-size="28" fill="#000000">C(1)</text>
+<rect x="620" y="90" width="120" height="38" rx="6" fill="#fde3c8" stroke="#1f3a68" stroke-width="1"/>
+<text x="680.0" y="119.0" text-anchor="middle" font-size="28" fill="#000000">C(3)</text>
+<text x="595.0" y="119.0" text-anchor="middle" font-size="28" fill="#1f3a68">+</text>
+<text x="94" y="165.0" text-anchor="end" font-size="28" fill="#1f3a68">k = 2</text>
+<rect x="110" y="136" width="112" height="38" fill="#c8ead5" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="166.0" y="164.1" text-anchor="middle" font-size="26" fill="#000000"></text>
+<rect x="278" y="136" width="112" height="38" fill="#c8ead5" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="334.0" y="164.1" text-anchor="middle" font-size="26" fill="#000000"></text>
+<rect x="222" y="136" width="56" height="38" fill="#ffd27f" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="250.0" y="164.1" text-anchor="middle" font-size="26" fill="#000000"></text>
+<rect x="450" y="136" width="120" height="38" rx="6" fill="#c8ead5" stroke="#1f3a68" stroke-width="1"/>
+<text x="510.0" y="165.0" text-anchor="middle" font-size="28" fill="#000000">C(2)</text>
+<rect x="620" y="136" width="120" height="38" rx="6" fill="#c8ead5" stroke="#1f3a68" stroke-width="1"/>
+<text x="680.0" y="165.0" text-anchor="middle" font-size="28" fill="#000000">C(2)</text>
+<text x="595.0" y="165.0" text-anchor="middle" font-size="28" fill="#1f3a68">+</text>
+<text x="94" y="211.0" text-anchor="end" font-size="28" fill="#1f3a68">k = 3</text>
+<rect x="110" y="182" width="168" height="38" fill="#fde3c8" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="194.0" y="210.1" text-anchor="middle" font-size="26" fill="#000000"></text>
+<rect x="334" y="182" width="56" height="38" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="362.0" y="210.1" text-anchor="middle" font-size="26" fill="#000000"></text>
+<rect x="278" y="182" width="56" height="38" fill="#ffd27f" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="306.0" y="210.1" text-anchor="middle" font-size="26" fill="#000000"></text>
+<rect x="450" y="182" width="120" height="38" rx="6" fill="#fde3c8" stroke="#1f3a68" stroke-width="1"/>
+<text x="510.0" y="211.0" text-anchor="middle" font-size="28" fill="#000000">C(3)</text>
+<rect x="620" y="182" width="120" height="38" rx="6" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1"/>
+<text x="680.0" y="211.0" text-anchor="middle" font-size="28" fill="#000000">C(1)</text>
+<text x="595.0" y="211.0" text-anchor="middle" font-size="28" fill="#1f3a68">+</text>
+<text x="94" y="257.0" text-anchor="end" font-size="28" fill="#1f3a68">k = 4</text>
+<rect x="110" y="228" width="224" height="38" fill="#e6d8f2" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="222.0" y="256.1" text-anchor="middle" font-size="26" fill="#000000"></text>
+<rect x="334" y="228" width="56" height="38" fill="#ffd27f" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="362.0" y="256.1" text-anchor="middle" font-size="26" fill="#000000"></text>
+<rect x="450" y="228" width="120" height="38" rx="6" fill="#e6d8f2" stroke="#1f3a68" stroke-width="1"/>
+<text x="510.0" y="257.0" text-anchor="middle" font-size="28" fill="#000000">C(4)</text>
+<rect x="620" y="228" width="120" height="38" rx="6" fill="#eeeeee" stroke="#1f3a68" stroke-width="1"/>
+<text x="680.0" y="257.0" text-anchor="middle" font-size="28" fill="#000000">C(0)</text>
+<text x="595.0" y="257.0" text-anchor="middle" font-size="28" fill="#1f3a68">+</text>
+</svg>

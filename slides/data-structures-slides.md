@@ -516,7 +516,7 @@ See `code/search_timing.py` (exact times depend on the computer).
 
 ## Exercises
 
-Exercises 6–9 in the exercises file.
+Exercises 6–10 in the exercises file (11 is a bonus).
 
 # Sorting
 
@@ -682,7 +682,7 @@ See `code/insertion_sort.py` (exact times depend on the computer).
 
 ## Exercises
 
-Exercises 11–15 in the exercises file (16 is a bonus).
+Exercises 12–16 in the exercises file (17 is a bonus).
 
 # Merge sort
 
@@ -1419,9 +1419,30 @@ $$
 - $f = \Omega(g)$ exactly when $g = O(f)$.
 - Insertion sort, worst case: $\frac{n(n-1)}{2} \ge \frac{1}{4}\,n^2$ for all $n \ge 2$, so it is $\Omega(n^2)$.
 
+## $\Theta$: the idea
+
+Informally, $f = \Theta(g)$ means: $f$ is **"equal to"** $g$, that is, $f$ grows at the same rate as $g$.
+Both $f = O(g)$ ("$\le$") and $f = \Omega(g)$ ("$\ge$").
+
+::: {.incremental}
+- $2n^2 = \Theta(n^2)$: only a constant factor.
+- $2n^2 + 10n + 20 = \Theta(n^2)$ and $n^2 - 10n = \Theta(n^2)$: lower-order terms do not matter.
+- $\frac{n(n-1)}{2} = \Theta(n^2)$: insertion sort, worst case.
+- $3\,n \log_2 n + 5n = \Theta(n \log n)$
+- $100\,n = \Theta(n)$
+- $n \ne \Theta(n^2)$: $n = O(n^2)$, but not $\Omega(n^2)$.
+- $n^3 \ne \Theta(n^2)$: $n^3 = \Omega(n^2)$, but not $O(n^2)$.
+:::
+
 ## $\Theta$: a tight bound
 
-$f(n) = \Theta(g(n))$ if $f = O(g)$ **and** $f = \Omega(g)$: there are constants $c_1, c_2 > 0$ and $n_0$ such that
+Definition:
+
+$$
+f(n) = \Theta(g(n))
+$$
+
+if $f = O(g)$ **and** $f = \Omega(g)$: there are constants $c_1, c_2 > 0$ and $n_0$ such that
 
 $$
 c_1 \cdot g(n) \;\le\; f(n) \;\le\; c_2 \cdot g(n) \quad \text{for all } n \ge n_0
@@ -1775,6 +1796,62 @@ after:   [4, 2, 1, 3, 8, 7, 6, 5]      return 3
 | steps | $\Theta(n)$ | $\Theta(n)$, usually fewer swaps |
 | extra memory | $\Theta(1)$ | $\Theta(1)$ |
 
+## Quicksort: the calls and the list {.fast-forward}
+
+::: {.r-stack}
+![](media/quicksort_stack/stack_00.svg){width=100%}
+
+![](media/quicksort_stack/stack_01.svg){.fragment width=100%}
+
+![](media/quicksort_stack/stack_02.svg){.fragment width=100%}
+
+![](media/quicksort_stack/stack_03.svg){.fragment width=100%}
+
+![](media/quicksort_stack/stack_04.svg){.fragment width=100%}
+
+![](media/quicksort_stack/stack_05.svg){.fragment width=100%}
+
+![](media/quicksort_stack/stack_06.svg){.fragment width=100%}
+
+![](media/quicksort_stack/stack_07.svg){.fragment width=100%}
+
+![](media/quicksort_stack/stack_08.svg){.fragment width=100%}
+
+![](media/quicksort_stack/stack_09.svg){.fragment width=100%}
+
+![](media/quicksort_stack/stack_10.svg){.fragment width=100%}
+
+![](media/quicksort_stack/stack_11.svg){.fragment width=100%}
+
+![](media/quicksort_stack/stack_12.svg){.fragment width=100%}
+
+![](media/quicksort_stack/stack_13.svg){.fragment width=100%}
+
+![](media/quicksort_stack/stack_14.svg){.fragment width=100%}
+
+![](media/quicksort_stack/stack_15.svg){.fragment width=100%}
+
+![](media/quicksort_stack/stack_16.svg){.fragment width=100%}
+
+![](media/quicksort_stack/stack_17.svg){.fragment width=100%}
+
+![](media/quicksort_stack/stack_18.svg){.fragment width=100%}
+
+![](media/quicksort_stack/stack_19.svg){.fragment width=100%}
+
+![](media/quicksort_stack/stack_20.svg){.fragment width=100%}
+
+![](media/quicksort_stack/stack_21.svg){.fragment width=100%}
+
+![](media/quicksort_stack/stack_22.svg){.fragment width=100%}
+
+![](media/quicksort_stack/stack_23.svg){.fragment width=100%}
+
+![](media/quicksort_stack/stack_24.svg){.fragment width=100%}
+
+![](media/quicksort_stack/stack_25.svg){.fragment width=100%}
+:::
+
 ## Quicksort: the code
 
 ```python
@@ -1812,56 +1889,310 @@ quick_sort([5, 6, 1, 8, 3, 7, 2, 4]), pivot 4
 
 See `quick_sort_traced` in `code/quick_sort.py`.
 
-## Best case: the pivot in the middle
+## Quicksort: running time
+
+**The best case**: the pivot in the middle.
 
 Every partition splits the items into two halves:
 
 $$
-T(n) = 2\,T(n/2) + n
+T(n) = \underbrace{n - 1}_{\text{partition}} + \underbrace{2\,T(n/2)}_{\text{the two parts}}
 $$
 
-- The same recurrence as merge sort: $T(n) = \Theta(n \log n)$.
+- Partition first, then the recursive calls: the order of the code.
+- Each part has $\frac{n - 1}{2}$ items, about $\frac{n}{2}$.
+- Almost the same recurrence as merge sort: $T(n) = \Theta(n \log n)$.
 - Recursion depth: $\log_2 n$.
 
-## Worst case: the pivot at an end
+## Quicksort: running time {.fast-forward}
+
+**The best case**, level by level:
+
+::: {.r-stack}
+![](media/quicksort_best/best_00.svg){width=100%}
+
+![](media/quicksort_best/best_01.svg){.fragment width=100%}
+
+![](media/quicksort_best/best_02.svg){.fragment width=100%}
+
+![](media/quicksort_best/best_03.svg){.fragment width=100%}
+
+![](media/quicksort_best/best_04.svg){.fragment width=100%}
+
+![](media/quicksort_best/best_05.svg){.fragment width=100%}
+:::
+
+## Quicksort: running time
+
+**The worst case**: the pivot at an end.
 
 Every partition leaves all the other items on one side: sizes $n - 1$ and $0$.
 
 $$
-T(n) = n + T(n - 1)
+T(n) = \underbrace{n - 1}_{\text{partition}} + \underbrace{T(n - 1)}_{\text{the other items}}
 $$
 
-- The recurrence from "Another recurrence": $T(n) = \Theta(n^2)$, about $\frac{n^2}{2}$ comparisons.
+Open the recurrence, with $T(1) = 0$:
+
+$$
+\begin{aligned}
+T(n) &= (n - 1) + (n - 2) + \dots + 1 + 0 \\
+     &= \sum_{i=1}^{n-1} i = \frac{n(n - 1)}{2} = \Theta(n^2)
+\end{aligned}
+$$
+
 - With the last item as the pivot, this happens for an input that is **already sorted**!
-- Recursion depth: $n$. In Python, `quick_sort(list(range(1000)))` raises `RecursionError` (the default limit is 1000 calls).
 
-## Random input: the average case
+## Quicksort: running time {.fast-forward}
 
-| $n$ | input | comparisons | recursion depth | $\frac{n(n-1)}{2}$ |
-|---|---|---|---|---|
-| 1,000 | random | about 11,000 | about 22 | 499,500 |
-| 1,000 | sorted | 499,500 | 1,000 | 499,500 |
-| 4,000 | random | about 54,000 | about 27 | 7,998,000 |
-| 4,000 | sorted | 7,998,000 | 4,000 | 7,998,000 |
+**The worst case**, level by level:
 
-- On random input, quicksort makes a little more comparisons than $n \log_2 n$: the average is $\Theta(n \log n)$.
-- A split does not have to be in the middle: if both parts have at least $\frac{1}{4}$ of the items, the larger part has at most $\frac{3}{4}\,n$ (see $T(n) = n + T(3n/4)$).
+::: {.r-stack}
+![](media/quicksort_worst/worst_00.svg){width=100%}
 
-## A random pivot
+![](media/quicksort_worst/worst_01.svg){.fragment width=100%}
+
+![](media/quicksort_worst/worst_02.svg){.fragment width=100%}
+
+![](media/quicksort_worst/worst_03.svg){.fragment width=100%}
+
+![](media/quicksort_worst/worst_04.svg){.fragment width=100%}
+
+![](media/quicksort_worst/worst_05.svg){.fragment width=100%}
+:::
+
+## Quicksort: running time
+
+**The worst case**: the recursion depth.
+
+- Every call makes one call with one item less: the depth is $n$.
+- At the deepest call, all $n$ calls are on the call stack: none of them has returned yet.
+- In Python, the default limit is 1000 calls:
 
 ```python
-r = random.randrange(lo, hi)           # a random index in a[lo:hi]
-a[r], a[hi - 1] = a[hi - 1], a[r]      # move that item to the end
-p = partition_lomuto(a, lo, hi, key)   # then partition as before
+>>> quick_sort(list(range(1000)))
+RecursionError: maximum recursion depth exceeded
 ```
 
-| $n$ | last item, random input | last item, sorted input | random pivot, sorted input |
-|---|---|---|---|
-| 2,000 | 2 ms | 190 ms | 2 ms |
-| 4,000 | 4 ms | 800 ms | 4 ms |
-| 8,000 | 8 ms | 3,200 ms | 9 ms |
+- In the best case the depth is $\log_2 n$: about 10 calls for $n = 1000$.
 
-- No input is always bad: the worst case is still $\Theta(n^2)$, but it is very unlikely.
+## Quicksort: the average case
+
+**What is the average?**
+
+- All the orders of the $n$ items are equally likely: a random input.
+- The pivot is the last item, so it is a random item of the list.
+- So its place after partition, $k$, is equally likely to be any of $0, 1, \dots, n - 1$: probability $\frac{1}{n}$ each.
+- With the pivot at `a[k]`, the parts have $k$ and $n - 1 - k$ items.
+- The items of each part are again in random order, so the same holds in every call.
+
+## Quicksort: the average case {.fast-forward}
+
+**A recurrence**: $C(n)$ is the average number of comparisons on $n$ items. $\;C(0) = C(1) = 0$.
+
+<!-- One copy of the formula per click, each with another part highlighted (\bbox), in the colors of its figure.
+     The copies are stacked (.r-stack); .formula-frame (slides.css) gives them a white background, top aligned. -->
+
+:::: {.r-stack}
+::: {.formula-frame}
+$$
+C(n) = (n - 1) + \frac{1}{n} \sum_{k=0}^{n-1} \Big( C(k) + C(n - 1 - k) \Big)
+$$
+:::
+
+::: {.formula-frame .fragment}
+$$
+C(n) = \bbox[#fff2a8,6px]{(n - 1)} + \frac{1}{n} \sum_{k=0}^{n-1} \Big( C(k) + C(n - 1 - k) \Big)
+$$
+
+**Partition**: compare each of the other $n - 1$ items with the pivot `p`.
+
+![](media/quicksort_recurrence/rec_00.svg){width=100%}
+:::
+
+::: {.formula-frame .fragment}
+$$
+C(n) = (n - 1) + \frac{1}{n} \sum_{k=0}^{n-1} \Big( \bbox[#dbe6f6,6px]{C(k) + C(n - 1 - k)} \Big)
+$$
+
+**The two recursive calls**, when the pivot lands at `a[k]`:
+
+![](media/quicksort_recurrence/rec_01.svg){width=100%}
+:::
+
+::: {.formula-frame .fragment}
+$$
+C(n) = (n - 1) + \bbox[#c8ead5,6px]{\frac{1}{n} \sum_{k=0}^{n-1}} \Big( C(k) + C(n - 1 - k) \Big)
+$$
+
+**The average** over the $n$ places of the pivot: add up all of them, divide by $n$.
+
+![](media/quicksort_recurrence/rec_02.svg){width=80%}
+:::
+::::
+
+## Quicksort: the average case {.fast-forward}
+
+**A shorter form**: in the sum, each $C(k)$ appears twice. An example, $n = 5$:
+
+$$
+\sum_{k=0}^{n-1} \Big( C(k) + C(n - 1 - k) \Big) = 2 \sum_{k=0}^{n-1} C(k)
+$$
+
+::: {.r-stack}
+![](media/quicksort_twice/twice_00.svg){height=370px}
+
+![](media/quicksort_twice/twice_01.svg){.fragment height=370px}
+
+![](media/quicksort_twice/twice_02.svg){.fragment height=370px}
+
+![](media/quicksort_twice/twice_03.svg){.fragment height=370px}
+:::
+
+## Quicksort: the average case
+
+**A shorter form** of the recurrence:
+
+$$
+C(n) = (n - 1) + \frac{2}{n} \sum_{k=0}^{n-1} C(k)
+$$
+
+## Quicksort: the average case
+
+**Solving the recurrence** (1): get rid of the sum. Multiply by $n$:
+
+$$
+n\,C(n) = n(n - 1) + 2 \sum_{k=0}^{n-1} C(k)
+$$
+
+The same for $n - 1$ (for $n \ge 2$):
+
+$$
+(n - 1)\,C(n - 1) = (n - 1)(n - 2) + 2 \sum_{k=0}^{n-2} C(k)
+$$
+
+Subtract: the two sums differ only in $C(n - 1)$.
+
+$$
+\begin{aligned}
+n\,C(n) - (n - 1)\,C(n - 1) &= 2(n - 1) + 2\,C(n - 1) \\
+n\,C(n) &= (n + 1)\,C(n - 1) + 2(n - 1)
+\end{aligned}
+$$
+
+## Quicksort: the average case
+
+**Solving the recurrence** (2): divide by $n(n + 1)$, and write $D(n) = \frac{C(n)}{n + 1}$.
+
+$$
+\begin{aligned}
+\frac{C(n)}{n + 1} &= \frac{C(n - 1)}{n} + \frac{2(n - 1)}{n(n + 1)} \\
+D(n) &= D(n - 1) + \frac{2(n - 1)}{n(n + 1)}
+\end{aligned}
+$$
+
+- $D(1) = \frac{C(1)}{2} = 0$.
+- Like $H(n) = H(n - 1) + \frac{1}{n}$: open it into a sum.
+
+$$
+D(n) = \sum_{j=2}^{n} \frac{2(j - 1)}{j(j + 1)}
+$$
+
+## Quicksort: the average case
+
+**Solving the recurrence** (3): the harmonic numbers, $H(n) = 1 + \frac{1}{2} + \dots + \frac{1}{n}$.
+
+- Split the fraction: $\;\frac{2(j - 1)}{j(j + 1)} = \frac{4}{j + 1} - \frac{2}{j}$.
+
+$$
+\begin{aligned}
+D(n) &= 4 \sum_{j=2}^{n} \frac{1}{j + 1} - 2 \sum_{j=2}^{n} \frac{1}{j} \\
+     &= 4 \Big( H(n) + \frac{1}{n + 1} - 1 - \frac{1}{2} \Big) - 2 \big( H(n) - 1 \big) \\
+     &= 2\,H(n) + \frac{4}{n + 1} - 4
+\end{aligned}
+$$
+
+- And $C(n) = (n + 1)\,D(n) = 2(n + 1)\,H(n) - 4n$.
+
+## Quicksort: the average case
+
+**The solution** of the recurrence:
+
+$$
+C(n) = 2(n + 1)\,H(n) - 4n
+$$
+
+- Check: $C(2) = 2 \cdot 3 \cdot \frac{3}{2} - 8 = 1$ (two items: one comparison), $\;C(3) = 2 \cdot 4 \cdot \frac{11}{6} - 12 = \frac{8}{3}$.
+- $H(n) \approx \ln n$ (see "Recurrence formulas (contd.)"), so for large $n$:
+
+$$
+C(n) \approx 2\, n \ln n = 2 \ln 2 \cdot n \log_2 n \approx 1.39\; n \log_2 n
+$$
+
+- So the average is $\Theta(n \log n)$, like the best case: only about 39% more comparisons than $n \log_2 n$.
+- $C(1000) = 10{,}986$. Measured on random lists: about 11,000.
+
+## Quicksort: the average case
+
+**An intuitive approach**: a question.
+
+- The pivot lands at a random place `a[k]`: every $k$ from $0$ to $n - 1$ is equally likely.
+- One part is smaller, and one is bigger (or they are equal).
+
+<br>
+
+What is the **average size of the bigger part**?
+
+## Quicksort: the average case {.fast-forward}
+
+**An intuitive approach**: the bigger part (green), for $n = 8$.
+
+::: {.r-stack}
+![](media/quicksort_bigger/bigger_00.svg){height=480px}
+
+![](media/quicksort_bigger/bigger_01.svg){.fragment height=480px}
+
+![](media/quicksort_bigger/bigger_02.svg){.fragment height=480px}
+
+![](media/quicksort_bigger/bigger_03.svg){.fragment height=480px}
+
+![](media/quicksort_bigger/bigger_04.svg){.fragment height=480px}
+:::
+
+## Quicksort: the average case
+
+**An intuitive approach**: the bigger part is always $\frac{3}{4}$ of the items.
+
+$$
+T(n) = \underbrace{n - 1}_{\text{partition}} + \underbrace{T\big(\tfrac{n}{4}\big) + T\big(\tfrac{3n}{4}\big)}_{\text{the two parts}}
+$$
+
+Substitute once, for $T\big(\tfrac{n}{4}\big)$ and for $T\big(\tfrac{3n}{4}\big)$:
+
+$$
+\begin{aligned}
+T(n) &= (n - 1) + \underbrace{\big(\tfrac{n}{4} - 1\big) + \big(\tfrac{3n}{4} - 1\big)}_{\text{depth 1: } n - 2} \\
+     &\quad + \underbrace{T\big(\tfrac{n}{16}\big) + T\big(\tfrac{3n}{16}\big) + T\big(\tfrac{3n}{16}\big) + T\big(\tfrac{9n}{16}\big)}_{\text{depth 2: four calls}}
+\end{aligned}
+$$
+
+## Quicksort: the average case
+
+**An intuitive approach**: the longest path.
+
+- Every depth: at most $n$ steps.
+- The biggest call: $\;n,\; \frac{3}{4}n,\; \left(\frac{3}{4}\right)^2 n,\; \dots$: after $k$ levels, $\left(\frac{3}{4}\right)^k n$ items.
+
+$$
+\begin{aligned}
+\left(\tfrac{3}{4}\right)^k n = 1 \quad &\Longleftrightarrow\quad \left(\tfrac{4}{3}\right)^k = n \\
+&\Longleftrightarrow\quad k = \log_{4/3} n = \frac{\log_2 n}{\log_2 (4/3)} \approx 2.4 \log_2 n
+\end{aligned}
+$$
+
+$$
+T(n) \le \underbrace{n}_{\text{each level}} \cdot \underbrace{\log_{4/3} n}_{\text{levels}} \approx 2.4\; n \log_2 n = O(n \log n)
+$$
 
 ## Quicksort: memory and stability
 
@@ -1875,20 +2206,6 @@ quick_sort(a, key=lambda r: r[0])
 print(a)        # [(0, 'c'), (1, 'b'), (1, 'a')]: 'b' is now before 'a'
 ```
 
-## Quicksort: timing
-
-| $n$ | quicksort | random pivot | Hoare | merge sort | `sorted` |
-|---|---|---|---|---|---|
-| 10,000 | ~10 ms | ~12 ms | ~12 ms | ~16 ms | ~1 ms |
-| 20,000 | ~23 ms | ~26 ms | ~25 ms | ~37 ms | ~2 ms |
-| 40,000 | ~48 ms | ~57 ms | ~54 ms | ~78 ms | ~4 ms |
-| 80,000 | ~106 ms | ~123 ms | ~112 ms | ~170 ms | ~10 ms |
-
-- Double $n$: a little more than twice the time, like merge sort.
-- In practice quicksort is usually faster than merge sort: no new lists.
-
-See `code/quick_sort.py` (exact times depend on the computer).
-
 ## Sorting: summary
 
 | | best case | average case | worst case | extra memory | stable |
@@ -1896,6 +2213,10 @@ See `code/quick_sort.py` (exact times depend on the computer).
 | insertion sort | $\Theta(n)$ | $\Theta(n^2)$ | $\Theta(n^2)$ | $\Theta(1)$ | yes |
 | merge sort | $\Theta(n \log n)$ | $\Theta(n \log n)$ | $\Theta(n \log n)$ | $\Theta(n)$ | yes |
 | quicksort | $\Theta(n \log n)$ | $\Theta(n \log n)$ | $\Theta(n^2)$ | $\Theta(\log n)$ to $\Theta(n)$ | no |
+
+## Exercises
+
+Exercises 27–30 in the exercises file (31 is a bonus).
 
 # Quickselect
 
@@ -1943,17 +2264,29 @@ def quick_select(a, k, lo=0, hi=None, key=lambda x: x):
 ## Quickselect: step by step {.fast-forward}
 
 ::: {.r-stack}
-![](media/quickselect/select_00.svg){width=100%}
+![](media/quickselect_20/select_00.svg){width=100%}
 
-![](media/quickselect/select_01.svg){.fragment width=100%}
+![](media/quickselect_20/select_01.svg){.fragment width=100%}
 
-![](media/quickselect/select_02.svg){.fragment width=100%}
+![](media/quickselect_20/select_02.svg){.fragment width=100%}
 
-![](media/quickselect/select_03.svg){.fragment width=100%}
+![](media/quickselect_20/select_03.svg){.fragment width=100%}
 
-![](media/quickselect/select_04.svg){.fragment width=100%}
+![](media/quickselect_20/select_04.svg){.fragment width=100%}
 
-![](media/quickselect/select_05.svg){.fragment width=100%}
+![](media/quickselect_20/select_05.svg){.fragment width=100%}
+
+![](media/quickselect_20/select_06.svg){.fragment width=100%}
+
+![](media/quickselect_20/select_07.svg){.fragment width=100%}
+
+![](media/quickselect_20/select_08.svg){.fragment width=100%}
+
+![](media/quickselect_20/select_09.svg){.fragment width=100%}
+
+![](media/quickselect_20/select_10.svg){.fragment width=100%}
+
+![](media/quickselect_20/select_11.svg){.fragment width=100%}
 :::
 
 ## Quickselect: the calls
@@ -1996,7 +2329,7 @@ quick_select(scientists[:], len(scientists) // 2, key=lambda s: s[2])
 - **The pivot in the middle** every time: $\;T(n) = n + T(n/2) \le 2n$, so $\Theta(n)$.
 - **The pivot at an end** every time, with the answer on the other side: $\;T(n) = n + T(n - 1)$, so $\Theta(n^2)$.
   For example: an already sorted list, $k = 0$, the last item as the pivot.
-- A **random pivot**, as in quicksort, makes the bad case very unlikely.
+- A **random pivot** makes the bad case very unlikely: swap a random item of `a[lo:hi]` to the end, then partition.
 
 ## Why linear on average?
 

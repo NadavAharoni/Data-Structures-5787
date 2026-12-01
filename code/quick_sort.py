@@ -116,6 +116,17 @@ def quick_sort_counted(a, lo=0, hi=None, depth=1):
     return comparisons + c1 + c2, swaps + s1 + s2, max(d1, d2)
 
 
+def average_comparisons(n):
+    """The average number of comparisons of quick_sort on n items in random order, from the recurrence
+    C(n) = (n - 1) + 2/n * (C(0) + C(1) + ... + C(n - 1)), C(0) = 0. Return the list C(0), C(1), ..., C(n)."""
+    c = [0] * (n + 1)
+    total = 0                                # c[0] + c[1] + ... + c[m - 1]
+    for m in range(1, n + 1):
+        total += c[m - 1]
+        c[m] = (m - 1) + 2 * total / m
+    return c
+
+
 def main():
     a = [5, 6, 1, 8, 3, 7, 2, 4]
     p = partition_lomuto(a, 0, len(a))

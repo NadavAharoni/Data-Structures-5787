@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="190" viewBox="0 0 860 190" font-family="Consolas, monospace" font-size="24">
+<defs></defs>
+<rect width="860" height="190" fill="#ffffff"/>
+<text x="55.0" y="30" text-anchor="middle" font-size="22" fill="#999999">a[0]</text>
+<text x="355.0" y="30" text-anchor="middle" font-size="22" fill="#999999">a[k]</text>
+<text x="805.0" y="30" text-anchor="middle" font-size="22" fill="#999999">a[n − 1]</text>
+<rect x="30" y="44" width="300" height="56" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="180.0" y="81.1" text-anchor="middle" font-size="26" fill="#000000">k items</text>
+<rect x="330" y="44" width="50" height="56" fill="#ffd27f" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="355.0" y="81.1" text-anchor="middle" font-size="26" fill="#000000">p</text>
+<rect x="380" y="44" width="450" height="56" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="605.0" y="81.1" text-anchor="middle" font-size="26" fill="#000000">n − 1 − k items</text>
+<path d="M 34 110 L 34 122 L 326 122 L 326 110" fill="none" stroke="#1f3a68" stroke-width="2"/>
+<text x="180.0" y="160" text-anchor="middle" font-size="26" fill="#1f3a68">quick_sort: C(k)</text>
+<path d="M 384 110 L 384 122 L 826 122 L 826 110" fill="none" stroke="#1f3a68" stroke-width="2"/>
+<text x="605.0" y="160" text-anchor="middle" font-size="26" fill="#1f3a68">quick_sort: C(n − 1 − k)</text>
+</svg>
