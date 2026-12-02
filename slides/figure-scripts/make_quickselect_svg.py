@@ -1,6 +1,7 @@
 # Generate the quickselect figures, one picture per click (the slides stack them with .r-stack + .fragment):
 #   media/quickselect/select_{k}.svg     the median of [5, 6, 1, 8, 3, 7, 2, 4] (k = 4): before and after each partition
 #   media/quickselect_20/select_{k}.svg  the same for 20 numbers from 1-100 (k = 10)
+#   media/quickselect_idea/idea_{k}.svg  the idea, with the list as a bar (as in "Quicksort: the idea")
 # The steps are computed by running partition_lomuto from code/quick_sort.py.
 # Run from any folder, e.g. from the repo root:  python slides/figure-scripts/make_quickselect_svg.py
 # It prints the Markdown for the stacks, to paste into the slides.
@@ -126,10 +127,73 @@ def make(L):
     print("\n".join(lines))
 
 
+def idea_frames():
+    """The idea, with the list as a bar (as in "Quicksort: the idea"): the list and k; after partition, the pivot at a[p];
+    since k > p, quick_select continues only into the part after the pivot, and the part before it is never sorted."""
+    w, h = 900, 310
+    bx0, bx1, by, bh = 70, 830, 50, 56
+    px = 298                     # the pivot cell: px .. px + 56
+    kx = 560                     # k, inside the part after the pivot
+    defs = (f'<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">'
+            f'<path d="M 0 0 L 10 5 L 0 10 Z" fill="{TAKE}"/></marker></defs>')
+
+    def page(body):
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
+                f'font-family="Consolas, monospace" font-size="26">\n{defs}\n<rect width="{w}" height="{h}" fill="#ffffff"/>\n'
+                + "\n".join(body) + "\n</svg>\n")
+
+    def box(x1, x2, y, fill, label, stroke=INK, color=INK):
+        return [f'<rect x="{x1}" y="{y}" width="{x2 - x1}" height="{bh}" fill="{fill}" stroke="{stroke}" stroke-width="2"/>',
+                f'<text x="{(x1 + x2) / 2}" y="{y + bh / 2 + 9}" text-anchor="middle" fill="{color}">{esc(label)}</text>']
+
+    def k_mark():
+        return [f'<text x="{kx}" y="{by - 26}" text-anchor="middle" font-size="22" fill="{TAKE}">k</text>',
+                f'<path d="M {kx} {by - 6} L {kx - 8} {by - 20} L {kx + 8} {by - 20} Z" fill="{TAKE}"/>']
+
+    def caption(s):
+        return f'<text x="{w / 2}" y="{h - 16}" text-anchor="middle" font-size="22" fill="{INK}">{esc(s)}</text>'
+
+    def pivot(fill, stroke=INK, color=INK):
+        return [f'<rect x="{px}" y="{by}" width="56" height="{bh}" fill="{fill}" stroke="{stroke}" stroke-width="3"/>',
+                f'<text x="{px + 28}" y="{by + bh + 26}" text-anchor="middle" font-size="20" fill="{color}">a[p]</text>']
+
+    result = []
+    # 1: the list, and the index k we want
+    body = box(bx0, bx1, by, ACTIVE, "the list, in any order") + k_mark()
+    body.append(caption("Find the item at index k of the sorted list."))
+    result.append(page(body))
+    # 2: after partition
+    body = (box(bx0, px, by, SMALL, "≤ pivot") + box(px + 56, bx1, by, LARGE, "> pivot") + pivot(PIVOT) + k_mark())
+    body.append(caption("Partition: the pivot lands at a[p], its place in the sorted list."))
+    result.append(page(body))
+    # 3: continue only into the part that holds k
+    body = (box(bx0, px, by, DROPPED, "never sorted", stroke=GREY, color=GREY) + box(px + 56, bx1, by, LARGE, "> pivot")
+            + pivot(DROPPED, stroke=GREY, color=GREY) + k_mark())
+    cx = (px + 56 + bx1) / 2
+    body.append(f'<path d="M {cx} {by + bh + 6} L {cx + 24} {by + bh + 76}" stroke="{TAKE}" stroke-width="3" marker-end="url(#arrow)"/>')
+    body.append(f'<text x="{cx + 26}" y="{by + bh + 46}" font-size="24" fill="{TAKE}">quick_select</text>')
+    body += box(px + 56 + 24, bx1 + 24, by + bh + 84, LARGE, "> pivot")
+    body.append(caption("Here k > p: the answer is after the pivot. Continue only there."))
+    result.append(page(body))
+    return result
+
+
+def make_idea():
+    out_dir = "media/quickselect_idea"
+    os.makedirs(out_dir, exist_ok=True)
+    for name in os.listdir(out_dir):
+        if name.endswith(".svg"):
+            os.remove(os.path.join(out_dir, name))
+    for k, text in enumerate(idea_frames()):
+        with open(f"{out_dir}/idea_{k:02d}.svg", "w", encoding="utf-8") as f:
+            f.write(text)
+
+
 def main():
     for L in EXAMPLES:
         make(L)
         print()
+    make_idea()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" viewBox="0 0 1000 260" font-family="Consolas, monospace" font-size="24">
+<rect width="1000" height="260" fill="#ffffff"/>
+<text x="230.0" y="100" text-anchor="middle" font-size="16" fill="#999999">0</text>
+<rect x="200.0" y="110" width="60" height="52" fill="#ffd27f" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="230.0" y="144.0" text-anchor="middle" fill="#000000">10</text>
+<text x="290.0" y="100" text-anchor="middle" font-size="16" fill="#999999">1</text>
+<rect x="260.0" y="110" width="60" height="52" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="290.0" y="144.0" text-anchor="middle" fill="#000000">8</text>
+<text x="350.0" y="100" text-anchor="middle" font-size="16" fill="#999999">2</text>
+<rect x="320.0" y="110" width="60" height="52" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="350.0" y="144.0" text-anchor="middle" fill="#000000">9</text>
+<text x="410.0" y="100" text-anchor="middle" font-size="16" fill="#999999">3</text>
+<rect x="380.0" y="110" width="60" height="52" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="410.0" y="144.0" text-anchor="middle" fill="#000000">5</text>
+<text x="470.0" y="100" text-anchor="middle" font-size="16" fill="#999999">4</text>
+<rect x="440.0" y="110" width="60" height="52" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="470.0" y="144.0" text-anchor="middle" fill="#000000">6</text>
+<text x="530.0" y="100" text-anchor="middle" font-size="16" fill="#999999">5</text>
+<rect x="500.0" y="110" width="60" height="52" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="530.0" y="144.0" text-anchor="middle" fill="#000000">2</text>
+<text x="590.0" y="100" text-anchor="middle" font-size="16" fill="#999999">6</text>
+<rect x="560.0" y="110" width="60" height="52" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="590.0" y="144.0" text-anchor="middle" fill="#000000">7</text>
+<text x="650.0" y="100" text-anchor="middle" font-size="16" fill="#999999">7</text>
+<rect x="620.0" y="110" width="60" height="52" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="650.0" y="144.0" text-anchor="middle" fill="#000000">1</text>
+<text x="710.0" y="100" text-anchor="middle" font-size="16" fill="#999999">8</text>
+<rect x="680.0" y="110" width="60" height="52" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="710.0" y="144.0" text-anchor="middle" fill="#000000">4</text>
+<text x="770.0" y="100" text-anchor="middle" font-size="16" fill="#999999">9</text>
+<rect x="740.0" y="110" width="60" height="52" fill="#ffd27f" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="770.0" y="144.0" text-anchor="middle" fill="#000000">3</text>
+<path d="M 230.0 172 C 230.0 206, 770.0 206, 770.0 172" fill="none" stroke="#d08a00" stroke-width="2.5"/>
+<path d="M 770.0 166 L 764.0 177 L 776.0 177 Z" fill="#d08a00"/>
+<path d="M 230.0 166 L 224.0 177 L 236.0 177 Z" fill="#d08a00"/>
+<text x="500.0" y="246" text-anchor="middle" font-size="22" fill="#1f3a68">Swap it with the last item of the heap, a[9].</text>
+</svg>

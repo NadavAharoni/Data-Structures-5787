@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450" font-family="Consolas, monospace" font-size="24">
+<rect width="1000" height="450" fill="#ffffff"/>
+<line x1="380.0" y1="53.0" x2="190.0" y2="97.0" stroke="#999999" stroke-width="1.5"/>
+<line x1="380.0" y1="53.0" x2="570.0" y2="97.0" stroke="#999999" stroke-width="1.5"/>
+<line x1="190.0" y1="131.0" x2="95.0" y2="175.0" stroke="#999999" stroke-width="1.5"/>
+<line x1="190.0" y1="131.0" x2="285.0" y2="175.0" stroke="#999999" stroke-width="1.5"/>
+<line x1="570.0" y1="131.0" x2="475.0" y2="175.0" stroke="#999999" stroke-width="1.5"/>
+<line x1="570.0" y1="131.0" x2="665.0" y2="175.0" stroke="#999999" stroke-width="1.5"/>
+<line x1="95.0" y1="209.0" x2="47.5" y2="253.0" stroke="#999999" stroke-width="1.5"/>
+<line x1="95.0" y1="209.0" x2="142.5" y2="253.0" stroke="#999999" stroke-width="1.5"/>
+<line x1="285.0" y1="209.0" x2="237.5" y2="253.0" stroke="#999999" stroke-width="1.5"/>
+<line x1="285.0" y1="209.0" x2="332.5" y2="253.0" stroke="#999999" stroke-width="1.5"/>
+<line x1="475.0" y1="209.0" x2="427.5" y2="253.0" stroke="#999999" stroke-width="1.5"/>
+<line x1="475.0" y1="209.0" x2="522.5" y2="253.0" stroke="#999999" stroke-width="1.5"/>
+<line x1="665.0" y1="209.0" x2="617.5" y2="253.0" stroke="#999999" stroke-width="1.5"/>
+<line x1="665.0" y1="209.0" x2="712.5" y2="253.0" stroke="#999999" stroke-width="1.5"/>
+<rect x="363.0" y="19.0" width="34" height="34" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<rect x="173.0" y="97.0" width="34" height="34" fill="#c8ead5" stroke="#1f3a68" stroke-width="1.5"/>
+<rect x="553.0" y="97.0" width="34" height="34" fill="#c8ead5" stroke="#1f3a68" stroke-width="1.5"/>
+<rect x="78.0" y="175.0" width="34" height="34" fill="#ffe3b3" stroke="#1f3a68" stroke-width="1.5"/>
+<rect x="268.0" y="175.0" width="34" height="34" fill="#ffe3b3" stroke="#1f3a68" stroke-width="1.5"/>
+<rect x="458.0" y="175.0" width="34" height="34" fill="#ffe3b3" stroke="#1f3a68" stroke-width="1.5"/>
+<rect x="648.0" y="175.0" width="34" height="34" fill="#ffe3b3" stroke="#1f3a68" stroke-width="1.5"/>
+<rect x="30.5" y="253.0" width="34" height="34" fill="#ead9f2" stroke="#1f3a68" stroke-width="1.5"/>
+<rect x="125.5" y="253.0" width="34" height="34" fill="#ead9f2" stroke="#1f3a68" stroke-width="1.5"/>
+<rect x="220.5" y="253.0" width="34" height="34" fill="#ead9f2" stroke="#1f3a68" stroke-width="1.5"/>
+<rect x="315.5" y="253.0" width="34" height="34" fill="#ead9f2" stroke="#1f3a68" stroke-width="1.5"/>
+<rect x="410.5" y="253.0" width="34" height="34" fill="#ead9f2" stroke="#1f3a68" stroke-width="1.5"/>
+<rect x="505.5" y="253.0" width="34" height="34" fill="#ead9f2" stroke="#1f3a68" stroke-width="1.5"/>
+<rect x="600.5" y="253.0" width="34" height="34" fill="#ead9f2" stroke="#1f3a68" stroke-width="1.5"/>
+<rect x="695.5" y="253.0" width="34" height="34" fill="#ead9f2" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="990" y="43" text-anchor="end" font-size="18" fill="#1f3a68">level 0: 1 of 1</text>
+<text x="990" y="121" text-anchor="end" font-size="18" fill="#2e8b57">level 1: 2 of 2</text>
+<text x="990" y="199" text-anchor="end" font-size="18" fill="#b86e00">level 2: 4 of 4</text>
+<text x="990" y="277" text-anchor="end" font-size="18" fill="#7a3e9d">level 3: 8 of 8</text>
+<text x="500.0" y="436" text-anchor="middle" font-size="22" fill="#1f3a68">n = 15 = 2^4 - 1: level 3 is full too. Still h = 3.</text>
+</svg>

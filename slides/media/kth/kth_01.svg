@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="270" viewBox="0 0 1000 270" font-family="Consolas, monospace" font-size="24">
+<rect width="1000" height="270" fill="#ffffff"/>
+<text x="20" y="76" text-anchor="start" font-size="20" fill="#1f3a68">sorted(a)</text>
+<text x="44.0" y="100" text-anchor="middle" font-size="15" fill="#999999">0</text>
+<rect x="20" y="110" width="48" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="44.0" y="144.0" text-anchor="middle" font-size="24" fill="#000000">49</text>
+<text x="92.0" y="100" text-anchor="middle" font-size="15" fill="#999999">1</text>
+<rect x="68" y="110" width="48" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="92.0" y="144.0" text-anchor="middle" font-size="24" fill="#000000">56</text>
+<text x="140.0" y="100" text-anchor="middle" font-size="15" fill="#999999">2</text>
+<rect x="116" y="110" width="48" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="140.0" y="144.0" text-anchor="middle" font-size="24" fill="#000000">164</text>
+<text x="188.0" y="100" text-anchor="middle" font-size="15" fill="#999999">3</text>
+<rect x="164" y="110" width="48" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="188.0" y="144.0" text-anchor="middle" font-size="24" fill="#000000">172</text>
+<text x="236.0" y="100" text-anchor="middle" font-size="15" fill="#999999">4</text>
+<rect x="212" y="110" width="48" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="236.0" y="144.0" text-anchor="middle" font-size="24" fill="#000000">248</text>
+<text x="284.0" y="100" text-anchor="middle" font-size="15" fill="#999999">5</text>
+<rect x="260" y="110" width="48" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="284.0" y="144.0" text-anchor="middle" font-size="24" fill="#000000">322</text>
+<text x="332.0" y="100" text-anchor="middle" font-size="15" fill="#999999">6</text>
+<rect x="308" y="110" width="48" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="332.0" y="144.0" text-anchor="middle" font-size="24" fill="#000000">330</text>
+<text x="380.0" y="100" text-anchor="middle" font-size="15" fill="#999999">7</text>
+<rect x="356" y="110" width="48" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="380.0" y="144.0" text-anchor="middle" font-size="24" fill="#000000">376</text>
+<text x="428.0" y="100" text-anchor="middle" font-size="15" fill="#999999">8</text>
+<rect x="404" y="110" width="48" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="428.0" y="144.0" text-anchor="middle" font-size="24" fill="#000000">404</text>
+<text x="476.0" y="100" text-anchor="middle" font-size="15" fill="#999999">9</text>
+<rect x="452" y="110" width="48" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="476.0" y="144.0" text-anchor="middle" font-size="24" fill="#000000">470</text>
+<text x="524.0" y="100" text-anchor="middle" font-size="15" fill="#999999">10</text>
+<rect x="500" y="110" width="48" height="52" fill="#c8ead5" stroke="#2e8b57" stroke-width="4"/>
+<text x="524.0" y="144.0" text-anchor="middle" font-size="24" fill="#000000">564</text>
+<text x="572.0" y="100" text-anchor="middle" font-size="15" fill="#999999">11</text>
+<rect x="548" y="110" width="48" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="572.0" y="144.0" text-anchor="middle" font-size="24" fill="#000000">594</text>
+<text x="620.0" y="100" text-anchor="middle" font-size="15" fill="#999999">12</text>
+<rect x="596" y="110" width="48" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="620.0" y="144.0" text-anchor="middle" font-size="24" fill="#000000">644</text>
+<text x="668.0" y="100" text-anchor="middle" font-size="15" fill="#999999">13</text>
+<rect x="644" y="110" width="48" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="668.0" y="144.0" text-anchor="middle" font-size="24" fill="#000000">676</text>
+<text x="716.0" y="100" text-anchor="middle" font-size="15" fill="#999999">14</text>
+<rect x="692" y="110" width="48" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="716.0" y="144.0" text-anchor="middle" font-size="24" fill="#000000">729</text>
+<text x="764.0" y="100" text-anchor="middle" font-size="15" fill="#999999">15</text>
+<rect x="740" y="110" width="48" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="764.0" y="144.0" text-anchor="middle" font-size="24" fill="#000000">730</text>
+<text x="812.0" y="100" text-anchor="middle" font-size="15" fill="#999999">16</text>
+<rect x="788" y="110" width="48" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="812.0" y="144.0" text-anchor="middle" font-size="24" fill="#000000">776</text>
+<text x="860.0" y="100" text-anchor="middle" font-size="15" fill="#999999">17</text>
+<rect x="836" y="110" width="48" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="860.0" y="144.0" text-anchor="middle" font-size="24" fill="#000000">811</text>
+<text x="908.0" y="100" text-anchor="middle" font-size="15" fill="#999999">18</text>
+<rect x="884" y="110" width="48" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="908.0" y="144.0" text-anchor="middle" font-size="24" fill="#000000">865</text>
+<text x="956.0" y="100" text-anchor="middle" font-size="15" fill="#999999">19</text>
+<rect x="932" y="110" width="48" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="956.0" y="144.0" text-anchor="middle" font-size="24" fill="#000000">920</text>
+<path d="M 524.0 86 L 517.0 74 L 531.0 74 Z" fill="#2e8b57"/>
+<text x="524.0" y="38" text-anchor="middle" font-size="20" fill="#2e8b57">median</text>
+<text x="524.0" y="62" text-anchor="middle" font-size="18" fill="#2e8b57">k = n // 2 = 10</text>
+<rect x="260" y="110" width="48" height="52" fill="#dbe6f6" stroke="#1f3a68" stroke-width="3"/>
+<text x="284.0" y="144.0" text-anchor="middle" font-size="24" fill="#000000">322</text>
+<path d="M 284.0 86 L 277.0 74 L 291.0 74 Z" fill="#1f3a68"/>
+<text x="284.0" y="38" text-anchor="middle" font-size="20" fill="#1f3a68">first quartile</text>
+<text x="284.0" y="62" text-anchor="middle" font-size="18" fill="#1f3a68">k = n // 4 = 5</text>
+<rect x="884" y="110" width="48" height="52" fill="#dbe6f6" stroke="#1f3a68" stroke-width="3"/>
+<text x="908.0" y="144.0" text-anchor="middle" font-size="24" fill="#000000">865</text>
+<path d="M 908.0 86 L 901.0 74 L 915.0 74 Z" fill="#1f3a68"/>
+<text x="932" y="38" text-anchor="end" font-size="20" fill="#1f3a68">90th percentile</text>
+<text x="932" y="62" text-anchor="end" font-size="18" fill="#1f3a68">k = 9 * n // 10 = 18</text>
+<text x="500.0" y="220" text-anchor="middle" font-size="22" fill="#1f3a68">The first quartile: a quarter of the items come before it (5 of 20).</text>
+<text x="500.0" y="252" text-anchor="middle" font-size="22" fill="#1f3a68">The 90th percentile: 90% of the items come before it (18 of 20).</text>
+</svg>

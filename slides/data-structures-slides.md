@@ -2206,60 +2206,71 @@ quick_sort(a, key=lambda r: r[0])
 print(a)        # [(0, 'c'), (1, 'b'), (1, 'a')]: 'b' is now before 'a'
 ```
 
-## Sorting: summary
-
-| | best case | average case | worst case | extra memory | stable |
-|---|---|---|---|---|---|
-| insertion sort | $\Theta(n)$ | $\Theta(n^2)$ | $\Theta(n^2)$ | $\Theta(1)$ | yes |
-| merge sort | $\Theta(n \log n)$ | $\Theta(n \log n)$ | $\Theta(n \log n)$ | $\Theta(n)$ | yes |
-| quicksort | $\Theta(n \log n)$ | $\Theta(n \log n)$ | $\Theta(n^2)$ | $\Theta(\log n)$ to $\Theta(n)$ | no |
-
 ## Exercises
 
 Exercises 27–30 in the exercises file (31 is a bonus).
 
 # Quickselect
 
-## The median
+## The median {.fast-forward}
 
-- The **median**: the item in the middle of the sorted list. Half of the items are smaller, half are larger.
-- `a = [5, 6, 1, 8, 3, 7, 2, 4]`: sorted, `[1, 2, 3, 4, 5, 6, 7, 8]`. We take index `n // 2`: the median is 5.
-  (For an even $n$ there are two middle items; we take the upper one.)
-- Less sensitive to extreme values than the average.
-  Nine people earn 10,000 and one earns 1,000,000: the average is 109,000, the median is 10,000.
+The **median**: the item in the middle of the sorted list.
 
-The simple way: `sorted(a)[n // 2]`, $\Theta(n \log n)$. Can we find it **without sorting**?
+::: {.r-stack}
+![](media/median/median_00.svg){width=100%}
 
-## Quickselect: the idea
+![](media/median/median_01.svg){.fragment width=100%}
 
-Find the item at index $k$ of the sorted list (the median: `k = n // 2`).
+![](media/median/median_02.svg){.fragment width=100%}
+:::
 
-1. **Partition**, as in quicksort. The pivot is now in its final place, `a[p]`.
-2. If `p == k`: the pivot is the answer.
-3. If `k < p`: the answer is among the items before the pivot. Continue **only** there.
-   If `k > p`: continue only among the items after it.
+## The median and the average {.fast-forward}
 
-- Quicksort continues into **both** parts. Quickselect into **one**: the other part is never sorted.
+The median is less sensitive to extreme values than the average.
 
-## Quickselect: the code
+::: {.r-stack}
+![](media/median_average/average_00.svg){width=100%}
 
-```python
-def quick_select(a, k, lo=0, hi=None, key=lambda x: x):
-    """Return the item that would be at index k if a were sorted."""
-    if hi is None:
-        hi = len(a)
-    if hi - lo == 1:                     # one item left: it is the answer
-        return a[lo]
-    p = partition_lomuto(a, lo, hi, key) # the pivot is now in a[p]
-    if k == p:
-        return a[p]
-    if k < p:
-        return quick_select(a, k, lo, p, key)    # only the items before it
-    return quick_select(a, k, p + 1, hi, key)    # only the items after it
-```
+![](media/median_average/average_01.svg){.fragment width=100%}
 
-- `k` is an index of the whole list, so it does not change in the calls.
-- It changes the order of `a`: to keep `a`, call `quick_select(a[:], k)`.
+![](media/median_average/average_02.svg){.fragment width=100%}
+:::
+
+## Finding the median
+
+The simple way: sort, and take the middle item.
+
+`sorted(a)[n // 2]`: $\Theta(n \log n)$.
+
+Can we find it **without sorting**?
+
+## The item at index $k$ {.fast-forward}
+
+The median is one case of the item at index $k$ of the sorted list.
+
+::: {.r-stack}
+![](media/kth/kth_00.svg){width=100%}
+
+![](media/kth/kth_01.svg){.fragment width=100%}
+:::
+
+Percentiles summarize data: grades, salaries, growth charts, page load times.
+
+## Quickselect: the idea {.fast-forward}
+
+::: {.r-stack}
+![](media/quickselect_idea/idea_00.svg){width=100%}
+
+![](media/quickselect_idea/idea_01.svg){.fragment width=100%}
+
+![](media/quickselect_idea/idea_02.svg){.fragment width=100%}
+:::
+
+::: {.fragment}
+If $k < p$: continue only before the pivot. If $k = p$: the pivot is the answer.
+
+Quicksort continues into **both** parts, quickselect into **one**.
+:::
 
 ## Quickselect: step by step {.fast-forward}
 
@@ -2289,6 +2300,26 @@ def quick_select(a, k, lo=0, hi=None, key=lambda x: x):
 ![](media/quickselect_20/select_11.svg){.fragment width=100%}
 :::
 
+## Quickselect: the code
+
+```python
+def quick_select(a, k, lo=0, hi=None, key=lambda x: x):
+    """Return the item that would be at index k if a were sorted."""
+    if hi is None:
+        hi = len(a)
+    if hi - lo == 1:                     # one item left: it is the answer
+        return a[lo]
+    p = partition_lomuto(a, lo, hi, key) # the pivot is now in a[p]
+    if k == p:
+        return a[p]
+    if k < p:
+        return quick_select(a, k, lo, p, key)    # only the items before it
+    return quick_select(a, k, p + 1, hi, key)    # only the items after it
+```
+
+- `k` is an index of the whole list, so it does not change in the calls.
+- It changes the order of `a`: to keep `a`, call `quick_select(a[:], k)`.
+
 ## Quickselect: the calls
 
 ```text
@@ -2305,15 +2336,7 @@ quick_select([5, 6, 1, 8, 3, 7, 2, 4], k=4), pivot 4
 
 See `quick_select_traced` in `code/quick_select.py`.
 
-## Any quantile, not only the median
-
-| $k$ | the item at index $k$ of the sorted list |
-|---|---|
-| `0` | the minimum |
-| `n // 4` | the first quartile: a quarter of the items come before it |
-| `n // 2` | the median |
-| `9 * n // 10` | the 90th percentile: 90% of the items come before it |
-| `n - 1` | the maximum |
+## Quickselect: any quantile
 
 ```python
 # The 90th percentile of the grades
@@ -2359,3 +2382,559 @@ Less is impossible: every item has to be looked at.
 - A linear worst case is possible too (the "median of medians" algorithm, 1973), but it is beyond this course.
 - In Python, `sorted(a)[k]` was faster than our `quick_select` in our measurements (up to 1.6 million items),
   because `sorted` is written in C. Constants matter (see "Constants still matter in practice").
+
+# Heaps
+
+## A heap is a list {.fast-forward}
+
+::: {.r-stack}
+![](media/heap_list/list_00.svg){width=100%}
+
+![](media/heap_list/list_01.svg){.fragment width=100%}
+
+![](media/heap_list/list_02.svg){.fragment width=100%}
+
+![](media/heap_list/list_03.svg){.fragment width=100%}
+
+![](media/heap_list/list_04.svg){.fragment width=100%}
+:::
+
+## Binary trees: the words
+
+![](media/heap_words/words_00.svg){width=100%}
+
+A **complete** binary tree: every level is full, except maybe the last, which is filled from the left.
+
+## A tree in a list {.fast-forward}
+
+::: {.r-stack}
+![](media/heap_array/array_00.svg){width=100%}
+
+![](media/heap_array/array_01.svg){.fragment width=100%}
+
+![](media/heap_array/array_02.svg){.fragment width=100%}
+:::
+
+## A tree in a list: the formulas
+
+```python
+def parent(i):
+    return (i - 1) // 2
+
+def left(i):
+    return 2 * i + 1
+
+def right(i):
+    return 2 * i + 2
+```
+
+No links between the nodes, no extra memory: the tree is only a way of **looking at** the list.
+
+## Why $2i + 1$? {.fast-forward}
+
+::: {.r-stack}
+![](media/heap_why/why_00.svg){width=90%}
+
+![](media/heap_why/why_01.svg){.fragment fragment-index=1 width=90%}
+
+![](media/heap_why/why_02.svg){.fragment fragment-index=2 width=90%}
+:::
+
+::: {.fragment fragment-index=2}
+$$
+\text{left}(i) \;=\; \underbrace{2^{d+1} - 1}_{\text{level } d + 1 \text{ starts}} + \; 2p \;=\; 2\,(\underbrace{2^d - 1 + p}_{i}) + 1 \;=\; 2i + 1
+$$
+:::
+
+## The height of the tree {.fast-forward}
+
+::: {.r-stack}
+![](media/heap_height/height_00.svg){width=95%}
+
+![](media/heap_height/height_01.svg){.fragment width=95%}
+
+![](media/heap_height/height_02.svg){.fragment width=95%}
+:::
+
+$$
+2^h \;\le\; n \;\le\; 2^{h+1} - 1 \qquad\Longrightarrow\qquad h = \lfloor \log_2 n \rfloor
+$$
+
+## Max-heap {.fast-forward}
+
+::: {.r-stack}
+![](media/heap_check/check_00.svg){width=100%}
+
+![](media/heap_check/check_01.svg){.fragment width=100%}
+
+![](media/heap_check/check_02.svg){.fragment width=100%}
+
+![](media/heap_check/check_03.svg){.fragment width=100%}
+:::
+
+## Is it a max-heap?
+
+```python
+def is_max_heap(a, key=lambda x: x):
+    """True if every item is <= its parent (by key)."""
+    for i in range(1, len(a)):
+        if key(a[i]) > key(a[parent(i)]):
+            return False
+    return True
+```
+
+A **min-heap** is the same, upside down: every item is $\le$ its children, and `a[0]` is the smallest.
+
+## Sift down: step by step {.fast-forward}
+
+::: {.r-stack}
+![](media/heap_sift_down/sift_down_00.svg){width=100%}
+
+![](media/heap_sift_down/sift_down_01.svg){.fragment width=100%}
+
+![](media/heap_sift_down/sift_down_02.svg){.fragment width=100%}
+
+![](media/heap_sift_down/sift_down_03.svg){.fragment width=100%}
+
+![](media/heap_sift_down/sift_down_04.svg){.fragment width=100%}
+:::
+
+## Sift down: the code
+
+```python
+def sift_down(a, i, n, key=lambda x: x):
+    """a[0:n] is a max-heap, except that a[i] may be too small.
+    Swap a[i] with its larger child until a[0:n] is a max-heap."""
+    while True:
+        largest = i
+        l, r = left(i), right(i)
+        if l < n and key(a[l]) > key(a[largest]):
+            largest = l
+        if r < n and key(a[r]) > key(a[largest]):
+            largest = r
+        if largest == i:             # a[i] >= its children: done
+            return
+        a[i], a[largest] = a[largest], a[i]
+        i = largest
+```
+
+Why the **larger** child? It becomes the parent of the other child.
+
+## Sift down: how many steps?
+
+![](media/heap_sift_path/sift_path_00.svg){width=100%}
+
+$O(\log n)$. [Textbooks call it **heapify**. Python's `heapq.heapify` is something else: it builds a whole heap.]{.small}
+
+## Build a heap
+
+![](media/heap_build_order/build_order_00.svg){width=100%}
+
+## Build a heap: the code
+
+```python
+def build_heap(a, key=lambda x: x):
+    """Turn the list a into a max-heap, in place."""
+    n = len(a)
+    for i in range(n // 2 - 1, -1, -1):   # from the last parent
+        sift_down(a, i, n, key)
+```
+
+When we reach `a[i]`, both of its subtrees are already max-heaps: just what `sift_down` needs.
+
+## Build a heap: step by step {.fast-forward}
+
+::: {.r-stack}
+![](media/heap_build/build_00.svg){width=100%}
+
+![](media/heap_build/build_01.svg){.fragment width=100%}
+
+![](media/heap_build/build_02.svg){.fragment width=100%}
+
+![](media/heap_build/build_03.svg){.fragment width=100%}
+
+![](media/heap_build/build_04.svg){.fragment width=100%}
+
+![](media/heap_build/build_05.svg){.fragment width=100%}
+
+![](media/heap_build/build_06.svg){.fragment width=100%}
+
+![](media/heap_build/build_07.svg){.fragment width=100%}
+
+![](media/heap_build/build_08.svg){.fragment width=100%}
+
+![](media/heap_build/build_09.svg){.fragment width=100%}
+
+![](media/heap_build/build_10.svg){.fragment width=100%}
+
+![](media/heap_build/build_11.svg){.fragment width=100%}
+
+![](media/heap_build/build_12.svg){.fragment width=100%}
+:::
+
+## Build a heap: how many steps?
+
+$\frac{n}{2}$ calls to `sift_down`, each $O(\log n)$: $\;O(n \log n)$. But most items are near the bottom:
+
+![](media/heap_build_cost/build_cost_00.svg){width=100%}
+
+## Build a heap: $\Theta(n)$
+
+A full tree of height $h$, $n = 2^{h+1} - 1$: $2^{h-k}$ items can move down $k$ levels.
+
+$$
+\text{swaps} \;\le\; \sum_{k=1}^{h} k \cdot 2^{h-k} \;=\; 2^h \sum_{k=1}^{h} \frac{k}{2^k} \;<\; 2^h \cdot 2 \;=\; n + 1
+$$
+
+$$
+\begin{aligned}
+\tfrac{1}{2} + \tfrac{2}{4} + \tfrac{3}{8} + \tfrac{4}{16} + \dots
+&= \left(\tfrac{1}{2} + \tfrac{1}{4} + \tfrac{1}{8} + \dots\right) + \left(\tfrac{1}{4} + \tfrac{1}{8} + \dots\right) + \left(\tfrac{1}{8} + \dots\right) + \dots \\
+&= 1 + \tfrac{1}{2} + \tfrac{1}{4} + \dots \;=\; 2
+\end{aligned}
+$$
+
+So `build_heap` makes fewer than $n$ swaps: $\Theta(n)$.
+
+# Heap sort
+
+## Heap sort: the idea {.fast-forward}
+
+::: {.r-stack}
+![](media/heap_sort_idea/sort_idea_00.svg){width=100%}
+
+![](media/heap_sort_idea/sort_idea_01.svg){.fragment width=100%}
+
+![](media/heap_sort_idea/sort_idea_02.svg){.fragment width=100%}
+
+![](media/heap_sort_idea/sort_idea_03.svg){.fragment width=100%}
+
+![](media/heap_sort_idea/sort_idea_04.svg){.fragment width=100%}
+:::
+
+## Heap sort: step by step {.fast-forward}
+
+::: {.r-stack}
+![](media/heap_sort/sort_00.svg){width=100%}
+
+![](media/heap_sort/sort_01.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_02.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_03.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_04.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_05.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_06.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_07.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_08.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_09.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_10.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_11.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_12.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_13.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_14.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_15.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_16.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_17.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_18.svg){.fragment width=100%}
+:::
+
+## Heap sort: the code
+
+```python
+def heap_sort(a, key=lambda x: x):
+    """Sort a in place."""
+    build_heap(a, key)
+    for end in range(len(a) - 1, 0, -1):
+        a[0], a[end] = a[end], a[0]   # the largest: to its final place
+        sift_down(a, 0, end, key)     # the heap is now a[0:end]
+```
+
+`sift_down(a, 0, end, key)`: the heap is `a[0:end]`; the sorted part `a[end:]` is not touched.
+
+## Heap sort: running time
+
+$$
+\underbrace{\Theta(n)}_{\texttt{build_heap}} \;+\; \underbrace{(n - 1) \cdot O(\log n)}_{n - 1 \text{ calls to } \texttt{sift_down}} \;=\; O(n \log n)
+$$
+
+- In the **worst case** too, unlike quicksort.
+- In practice slower than quicksort and merge sort (`code/heap_sort.py`):
+  two comparisons per level, and jumps from `a[i]` to `a[2 * i + 1]`, far away in a large list.
+
+## Heap sort: memory and stability
+
+- **Memory**: in place, no recursion: $\Theta(1)$ extra memory.
+- **Not stable**: the swaps move items over long distances.
+
+```python
+a = [(1, "a"), (1, "b"), (0, "c")]
+heap_sort(a, key=lambda r: r[0])
+print(a)        # [(0, 'c'), (1, 'b'), (1, 'a')]: 'b' is now before 'a'
+```
+
+## Sorting: summary
+
+| | best case | average case | worst case | extra memory | stable |
+|---|---|---|---|---|---|
+| insertion sort | $\Theta(n)$ | $\Theta(n^2)$ | $\Theta(n^2)$ | $\Theta(1)$ | yes |
+| merge sort | $\Theta(n \log n)$ | $\Theta(n \log n)$ | $\Theta(n \log n)$ | $\Theta(n)$ | yes |
+| quicksort | $\Theta(n \log n)$ | $\Theta(n \log n)$ | $\Theta(n^2)$ | $\Theta(\log n)$ to $\Theta(n)$ | no |
+| heap sort | $\Theta(n \log n)$ | $\Theta(n \log n)$ | $\Theta(n \log n)$ | $\Theta(1)$ | no |
+
+[Heap sort's best case is for distinct keys. If all the keys are equal, `sift_down` never swaps: $\Theta(n)$.]{.small}
+
+# Sorting: a lower bound
+
+## Can we sort faster?
+
+- Merge sort and heap sort: $\Theta(n \log n)$ in the worst case. Can any sort do better?
+- **Not by comparing items**, `key(x) <= key(y)`, like all our sorts and Python's `sorted`:
+  every comparison sort needs at least $\log_2 n!$ comparisons, and $\log_2 n! = \Theta(n \log n)$.
+
+## Guess the number {.fast-forward}
+
+::: {.r-stack}
+![](media/lower_bound_guess/guess_00.svg){width=100%}
+
+![](media/lower_bound_guess/guess_01.svg){.fragment width=100%}
+:::
+
+[1,000,000 numbers: 19 questions give at most $2^{19} = 524{,}288$ different answers. Not enough: 20 are needed.]{.fragment}
+
+## Sorting is guessing the order
+
+![](media/lower_bound_orders/orders_00.svg){width=100%}
+
+Each comparison is a yes/no question. Different orders need different moves, so they must get different answers.
+
+## A decision tree
+
+![](media/decision_tree/insertion_sort_3_00.svg){width=95%}
+
+Insertion sort on $[a, b, c]$: 6 leaves, height 3. $\;\log_2 6 \approx 2.58$: 2 comparisons can never be enough.
+
+## The proof
+
+![](media/lower_bound_leaves/leaves_00.svg){width=85%}
+
+$$
+n! \;\le\; \text{leaves} \;\le\; 2^h \qquad\Longrightarrow\qquad h \;\ge\; \log_2 n!
+$$
+
+$h$: the comparisons on the longest path, the worst case.
+
+## How big is $\log_2 n!$?
+
+![](media/lower_bound_factors/factors_00.svg){width=70%}
+
+$$
+n! \ge \left(\tfrac{n}{2}\right)^{n/2} \;\Longrightarrow\; \log_2 n! \;\ge\; \tfrac{n}{2} \log_2 \tfrac{n}{2} \;=\; \tfrac{n}{2} \left(\log_2 n - 1\right) \;\ge\; \tfrac{n}{4} \log_2 n
+$$
+
+(the last step for $n \ge 4$, where $\log_2 n \ge 2$).
+
+And $n! \le n^n$, so $\log_2 n! \le n \log_2 n$. Together: $\log_2 n! = \Theta(n \log n)$.
+
+## What it means
+
+- Merge sort and heap sort are **optimal**: no comparison sort beats $\Theta(n \log n)$ in the worst case.
+  (Nor on average, so quicksort is optimal on average; without proof.)
+- To sort faster, do more than compare. Grades from 0 to 100: count how many times each grade appears,
+  then write them out in order, $\Theta(n)$ (**counting sort**, not in this course).
+
+# Priority queues
+
+## The largest item, again and again
+
+Again and again: take the item with the **highest priority**, while new items keep arriving
+(the most urgent patient, the next job of a printer, the earliest event of a simulation).
+
+| | insert | remove the largest |
+|---|---|---|
+| unsorted list | $\Theta(1)$: `append` | $\Theta(n)$: search all the items |
+| sorted list | $\Theta(n)$: shift items to make room | $\Theta(1)$: `pop()` the last item |
+| **heap** | $O(\log n)$ | $O(\log n)$ |
+
+## Priority queue
+
+**push** an item, **pop** the largest. With a max-heap in a list, both are $O(\log n)$:
+one path between a leaf and the root.
+
+## Push: sift up {.fast-forward}
+
+::: {.r-stack}
+![](media/heap_sift_up/sift_up_00.svg){width=100%}
+
+![](media/heap_sift_up/sift_up_01.svg){.fragment width=100%}
+
+![](media/heap_sift_up/sift_up_02.svg){.fragment width=100%}
+
+![](media/heap_sift_up/sift_up_03.svg){.fragment width=100%}
+
+![](media/heap_sift_up/sift_up_04.svg){.fragment width=100%}
+:::
+
+## Pop {.fast-forward}
+
+::: {.r-stack}
+![](media/heap_pop/pop_00.svg){width=100%}
+
+![](media/heap_pop/pop_01.svg){.fragment width=100%}
+
+![](media/heap_pop/pop_02.svg){.fragment width=100%}
+
+![](media/heap_pop/pop_03.svg){.fragment width=100%}
+
+![](media/heap_pop/pop_04.svg){.fragment width=100%}
+
+![](media/heap_pop/pop_05.svg){.fragment width=100%}
+:::
+
+## Push and pop: the code
+
+```python
+def sift_up(a, i, key=lambda x: x):
+    """a is a max-heap, except that a[i] may be larger than its parent."""
+    while i > 0 and key(a[i]) > key(a[parent(i)]):
+        a[i], a[parent(i)] = a[parent(i)], a[i]
+        i = parent(i)
+
+def heap_push(a, item, key=lambda x: x):
+    a.append(item)
+    sift_up(a, len(a) - 1, key)
+
+def heap_pop(a, key=lambda x: x):
+    a[0], a[-1] = a[-1], a[0]        # the largest goes to the end
+    largest = a.pop()
+    sift_down(a, 0, len(a), key)
+    return largest
+```
+
+## Heaps: summary
+
+| operation | running time |
+|---|---|
+| the largest item, `a[0]` | $\Theta(1)$ |
+| push (`sift_up`) | $O(\log n)$ |
+| pop (`sift_down`) | $O(\log n)$ |
+| `build_heap` | $\Theta(n)$ |
+| heap sort | $O(n \log n)$ |
+| search for any other item | $\Theta(n)$: a heap is not sorted |
+
+## In Python: `heapq`
+
+`heapq` uses a **min-heap** in a list: `h[0]` is the **smallest** item.
+
+```python
+import heapq
+
+h = []
+for x in [5, 12, 3, 8, 20, 1]:
+    heapq.heappush(h, x)
+print(h, h[0])                                # [1, 8, 3, 12, 20, 5] 1
+print([heapq.heappop(h) for _ in range(6)])   # [1, 3, 5, 8, 12, 20]
+
+a = [6, 3, 9, 1, 8, 2, 7, 5, 4, 10]
+heapq.heapify(a)            # build_heap, in place: Theta(n)
+```
+
+For a max-heap, push `-x`, and take the minus back off after the pop.
+
+## `heapq`: priorities
+
+`heapq` has no `key` parameter: push tuples, `(priority, item)`. Tuples compare by their first item, then the next.
+
+```python
+tasks = []
+heapq.heappush(tasks, (2, "write the report"))
+heapq.heappush(tasks, (1, "fix the server"))
+heapq.heappush(tasks, (3, "answer emails"))
+while tasks:
+    priority, name = heapq.heappop(tasks)
+    print(priority, name)
+```
+
+```
+1 fix the server
+2 write the report
+3 answer emails
+```
+
+## `heapq`: the $k$ smallest
+
+```python
+heapq.nsmallest(3, scientists, key=lambda s: s[2])   # Galilei, Newton, Faraday
+heapq.nlargest(3, scientists, key=lambda s: s[2])    # Sagan, Hawking, Franklin
+```
+
+The 3 earliest scientists, without sorting the whole list. These do take a `key`.
+
+## Merging $k$ sorted lists {.fast-forward}
+
+$k$ sorted lists, $n$ items in all: for example, the log files of $k$ servers, each sorted by time.
+
+::: {.r-stack}
+![](media/heap_merge/merge_00.svg){width=100%}
+
+![](media/heap_merge/merge_01.svg){.fragment width=100%}
+
+![](media/heap_merge/merge_02.svg){.fragment width=100%}
+
+![](media/heap_merge/merge_03.svg){.fragment width=100%}
+
+![](media/heap_merge/merge_04.svg){.fragment width=100%}
+
+![](media/heap_merge/merge_05.svg){.fragment width=100%}
+
+![](media/heap_merge/merge_06.svg){.fragment width=100%}
+
+![](media/heap_merge/merge_07.svg){.fragment width=100%}
+
+![](media/heap_merge/merge_08.svg){.fragment width=100%}
+
+![](media/heap_merge/merge_09.svg){.fragment width=100%}
+
+![](media/heap_merge/merge_10.svg){.fragment width=100%}
+:::
+
+## Merging $k$ sorted lists: the code
+
+```python
+def merge_k(lists, key=lambda x: x):
+    heap = []                  # (key, list number, index in the list)
+    for j, lst in enumerate(lists):
+        if lst:
+            heapq.heappush(heap, (key(lst[0]), j, 0))
+    result = []
+    while heap:
+        _, j, i = heapq.heappop(heap)   # the smallest first item
+        result.append(lists[j][i])
+        if i + 1 < len(lists[j]):       # its list's next item joins
+            heapq.heappush(heap, (key(lists[j][i + 1]), j, i + 1))
+    return result
+```
+
+The list number `j` breaks ties, so two items are never compared themselves.
+
+## Merging $k$ lists: the cost
+
+- `merge_k` and `heapq.merge`: each item is pushed once and popped once, on a heap of at most $k$ items: $\Theta(n \log k)$.
+- Merging two lists at a time: the result so far is copied again in each of the $k$ merges: $\Theta(n k)$.
+- `sorted` on all the items, $O(n \log n)$, is still the fastest in practice: it is written in C, and it finds the sorted runs.
+  `heapq.merge` returns the items one at a time, for lists too large for memory.
