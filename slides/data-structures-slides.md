@@ -8,7 +8,7 @@ lang: en
 dir: ltr
 format:
   revealjs:
-    embed-resources: true
+    embed-resources: false   # GitHub Pages: a small HTML + data-structures-slides_files/ (Quarto's libraries, rarely change); the figures stay in media/
     slide-number: true
     footer: "Data Structures · updated {{< meta date >}}"
     css: slides.css
