@@ -1,6 +1,6 @@
 # Generate the merge sort figures, one picture per click (the slides stack them with .r-stack + .fragment):
 #   media/merge_steps/merge_{k}.svg  merging [1, 3, 5, 6] and [2, 4, 7, 8], one item per picture
-#   media/merge_sort_tree/tree_{k}.svg  merge sort of [6, 5, 3, 1, 8, 7, 2, 4], one level per picture (used in slides/leftover-slides.md)
+#   media/merge_sort_tree/tree_{k}.svg  merge sort of [6, 5, 3, 1, 8, 7, 2, 4], one level per picture (used in slides/private/leftover-slides.md)
 #   media/merge_sort_calls/calls_{k}.svg  the same, one call / merge / return per picture, in the order they run;
 #       on return the two halves disappear and the sorted result replaces the call above them
 #   media/merge_sort_cost/cost_{k}.svg  the copies of each merge level (n per level), merging the tree upwards level by level

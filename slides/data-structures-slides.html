@@ -205,7 +205,7 @@ Nadav Aharoni
 </div>
 </div>
 
-  <p class="date">2026-12-02 18:01</p>
+  <p class="date">2026-12-03 13:48</p>
 </section>
 <section>
 <section id="introduction" class="title-slide slide level1 center">
@@ -2796,17 +2796,104 @@ T(n) \le \underbrace{n}_{\text{each level}} \cdot \underbrace{\log_{4/3} n}_{\te
 <li>Afterwards <code>a[:k]</code> holds the <span class="math inline">\(k\)</span> smallest items, and <code>a[k + 1:]</code> the larger ones (not sorted).</li>
 </ul>
 </section>
-<section id="quickselect-good-and-bad-pivots" class="slide level2">
-<h2>Quickselect: good and bad pivots</h2>
-<ul>
-<li><strong>The pivot in the middle</strong> every time: <span class="math inline">\(\;T(n) = n + T(n/2) \le 2n\)</span>, so <span class="math inline">\(\Theta(n)\)</span>.</li>
-<li><strong>The pivot at an end</strong> every time, with the answer on the other side: <span class="math inline">\(\;T(n) = n + T(n - 1)\)</span>, so <span class="math inline">\(\Theta(n^2)\)</span>. For example: an already sorted list, <span class="math inline">\(k = 0\)</span>, the last item as the pivot.</li>
-<li>A <strong>random pivot</strong> makes the bad case very unlikely: swap a random item of <code>a[lo:hi]</code> to the end, then partition.</li>
-</ul>
+<section id="quickselect-running-time" class="slide level2 fast-forward">
+<h2>Quickselect: running time</h2>
+<p><strong>The worst case</strong>: the pivot lands at an end every time, and <span class="math inline">\(k\)</span> is always on the other side.</p>
+<p>This happens, for example, when the array is sorted and <span class="math inline">\(k = 0\)</span> (with Lomuto partition).</p>
+<div class="r-stack">
+<p><img data-src="media/quickselect_worst/worst_00.svg" style="width:100.0%"></p>
+<p><img data-src="media/quickselect_worst/worst_01.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/quickselect_worst/worst_02.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/quickselect_worst/worst_03.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/quickselect_worst/worst_04.svg" class="fragment" style="width:100.0%"></p>
+</div>
+</section>
+<section id="quickselect-running-time---worst-case" class="slide level2">
+<h2>Quickselect: running time - worst case</h2>
+<p>In each recursion step, we call partition with one item less.</p>
+<p>The total will be:</p>
+<p><span class="math display">\[
+(n - 1) + (n - 2) + \dots + 1 = \frac{n(n - 1)}{2} = \Theta(n^2)
+\]</span></p>
+<p>Note: the worst case can be expressed as the following recurrence formula:</p>
+<p><span class="math display">\[
+T(n) = \underbrace{n - 1}_{\text{partition}} + \underbrace{T(n - 1)}_{\text{the items before the pivot}}
+\]</span></p>
+</section>
+<section id="quickselect-running-time-1" class="slide level2 fast-forward">
+<h2>Quickselect: running time</h2>
+<p><strong>The best case</strong>: the pivot in the middle every time.</p>
+<div class="r-stack">
+<p><img data-src="media/quickselect_best/best_00.svg" style="width:100.0%"></p>
+<p><img data-src="media/quickselect_best/best_01.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/quickselect_best/best_02.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/quickselect_best/best_03.svg" class="fragment" style="width:100.0%"></p>
+</div>
+</section>
+<section id="quickselect-running-time---best-case" class="slide level2">
+<h2>Quickselect: running time - best case</h2>
+<p>In each recursion step, we call partition with half of the items.</p>
+<p>The total will be (less than):</p>
+<p><span class="math display">\[
+n + \frac{n}{2} + \frac{n}{4} + \dots + 1 = n \left(1 + \frac{1}{2} + \frac{1}{4} + \dots\right) &lt; 2n = \Theta(n)
+\]</span></p>
+<p><span class="note">Less than, since partition on an array of length <span class="math inline">\(n\)</span> requires <span class="math inline">\(n - 1\)</span> comparisons.</span></p>
+<p>Note: the best case can be expressed as the following recurrence formula:</p>
+<p><span class="math display">\[
+T(n) = \underbrace{n - 1}_{\text{partition}} + \underbrace{T\big(\tfrac{n}{2}\big)}_{\text{one half}}
+\]</span></p>
+</section>
+<section id="quickselect-the-average-case" class="slide level2">
+<h2>Quickselect: the average case</h2>
+<p><strong>An intuitive approach</strong>: two assumptions.</p>
+<ol type="1">
+<li>The bigger part has about <span class="math inline">\(\frac{3}{4}n\)</span> items. <span class="note">The average case, as in quicksort.</span></li>
+<li>The answer is always in the bigger part. <span class="note">Like the worst case.</span></li>
+</ol>
+</section>
+<section id="quickselect-the-average-case-1" class="slide level2">
+<h2>Quickselect: the average case</h2>
+<p><strong>Assumption 1</strong>: the bigger part (green), for <span class="math inline">\(n = 8\)</span>, as in quicksort.</p>
+<p><img data-src="media/quicksort_bigger/bigger_04.svg" height="480"></p>
+</section>
+<section id="quickselect-the-average-case-2" class="slide level2 fast-forward">
+<h2>Quickselect: the average case</h2>
+<p><strong>Both assumptions</strong>: the bigger part has about <span class="math inline">\(\frac{3}{4}\)</span> of the items, and the answer is always in it:</p>
+<div class="r-stack">
+<p><img data-src="media/quickselect_average/average_00.svg" style="width:100.0%"></p>
+<p><img data-src="media/quickselect_average/average_01.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/quickselect_average/average_02.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/quickselect_average/average_03.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/quickselect_average/average_04.svg" class="fragment" style="width:100.0%"></p>
+</div>
+</section>
+<section id="quickselect-running-time---average-case" class="slide level2">
+<h2>Quickselect: running time - average case</h2>
+<p>In each recursion step, we call partition with about <span class="math inline">\(\frac{3}{4}\)</span> of the items.</p>
+<p>A reminder, the geometric series: for <span class="math inline">\(|q| &lt; 1\)</span>,</p>
+<p><span class="math display">\[
+1 + q + q^2 + q^3 + \dots = \frac{1}{1 - q}
+\]</span></p>
+<p>With <span class="math inline">\(q = \frac{3}{4}\)</span>, the total will be (about):</p>
+<p><span class="math display">\[
+\begin{aligned}
+n + \frac{3}{4}n + \left(\frac{3}{4}\right)^2 n + \dots
+&amp;= n \left(1 + \frac{3}{4} + \left(\frac{3}{4}\right)^2 + \dots\right) \\
+&amp;= n \cdot \frac{1}{1 - \frac{3}{4}} = 4n = \Theta(n)
+\end{aligned}
+\]</span></p>
+<p><span class="note">Not a proof: we assumed the answer is always in the bigger part.</span></p>
+</section>
+<section id="quickselect-running-time---average-case-1" class="slide level2">
+<h2>Quickselect: running time - average case</h2>
+<p>Note: the average case can be expressed as the following recurrence formula:</p>
+<p><span class="math display">\[
+T(n) \approx \underbrace{n}_{\text{partition}} + \underbrace{T\big(\tfrac{3}{4}n\big)}_{\text{the bigger part}}
+\]</span></p>
 </section>
 <section id="why-linear-on-average" class="slide level2">
 <h2>Why linear on average?</h2>
-<p>The idea of the proof, with a random pivot:</p>
+<p>The idea of the proof:</p>
 <ul>
 <li>Call a pivot <strong>good</strong> if it lands in the middle half: between <span class="math inline">\(\frac{n}{4}\)</span> and <span class="math inline">\(\frac{3n}{4}\)</span> in the sorted order. Half of the items are good pivots.</li>
 <li>After a good pivot, at most <span class="math inline">\(\frac{3}{4}\,n\)</span> items are left.</li>
@@ -2865,8 +2952,9 @@ T(n) \;\le\; 2n + T\!\left(\tfrac{3}{4}\,n\right) \;\le\; 2n \left(1 + \tfrac{3}
 <h1>Heaps</h1>
 
 </section>
-<section id="a-heap-is-a-list" class="slide level2 fast-forward">
-<h2>A heap is a list</h2>
+<section id="a-heap" class="slide level2 fast-forward">
+<h2>A heap</h2>
+<p>A heap is a regular array, in which we define a "parent-children" relationship between the items as follows:</p>
 <div class="r-stack">
 <p><img data-src="media/heap_list/list_00.svg" style="width:100.0%"></p>
 <p><img data-src="media/heap_list/list_01.svg" class="fragment" style="width:100.0%"></p>
@@ -2875,8 +2963,8 @@ T(n) \;\le\; 2n + T\!\left(\tfrac{3}{4}\,n\right) \;\le\; 2n \left(1 + \tfrac{3}
 <p><img data-src="media/heap_list/list_04.svg" class="fragment" style="width:100.0%"></p>
 </div>
 </section>
-<section id="binary-trees-the-words" class="slide level2">
-<h2>Binary trees: the words</h2>
+<section id="binary-trees-terminology" class="slide level2">
+<h2>Binary trees: terminology</h2>
 
 <img data-src="media/heap_words/words_00.svg" style="width:100.0%" class="r-stretch"><p>A <strong>complete</strong> binary tree: every level is full, except maybe the last, which is filled from the left.</p>
 </section>
@@ -3408,7 +3496,7 @@ n! \ge \left(\tfrac{n}{2}\right)^{n/2} \;\Longrightarrow\; \log_2 n! \;\ge\; \tf
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>Data Structures · updated 2026-12-02 18:01</p>
+<p>Data Structures · updated 2026-12-03 13:48</p>
 </div>
 </div></div>
 

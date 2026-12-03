@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1166" height="460" viewBox="0 0 1166 460" font-family="Consolas, monospace" font-size="24">
+<rect width="1166" height="460" fill="#ffffff"/>
+<text x="24" y="40" font-size="22" fill="#1f3a68" font-weight="bold">depth</text>
+<text x="270" y="40" font-size="22" fill="#1f3a68" font-weight="bold">the calls (their sizes)</text>
+<text x="866" y="40" font-size="22" fill="#1f3a68" font-weight="bold">partition steps</text>
+<text x="24" y="94.0" font-size="24" fill="#1f3a68">depth 0</text>
+<rect x="270" y="64" width="560.0" height="44" fill="#ffffff" stroke="#2e8b57" stroke-width="3"/>
+<rect x="795.0" y="64" width="35.0" height="44" fill="#ffd27f" stroke="#2e8b57" stroke-width="3"/>
+<text x="532.5" y="94.0" text-anchor="middle" font-size="24" fill="#000000">n</text>
+<text x="866" y="94.0" font-size="24" fill="#2e8b57">n − 1</text>
+</svg>

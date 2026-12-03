@@ -32,6 +32,12 @@
   color: #666;
 }
 
+/* A note under a formula, a little smaller than the text. Wrap as [text]{.note} */
+.reveal .note {
+  font-size: 0.75em;
+  color: #555;
+}
+
 /* The date (render time) is shown in the footer; hide it on the title slide */
 #title-slide .date {
   display: none;

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1166" height="396" viewBox="0 0 1166 396" font-family="Consolas, monospace" font-size="24">
+<rect width="1166" height="396" fill="#ffffff"/>
+<text x="24" y="40" font-size="22" fill="#1f3a68" font-weight="bold">depth</text>
+<text x="270" y="40" font-size="22" fill="#1f3a68" font-weight="bold">the calls (their sizes)</text>
+<text x="866" y="40" font-size="22" fill="#1f3a68" font-weight="bold">partition steps</text>
+<text x="24" y="94.0" font-size="24" fill="#1f3a68">depth 0</text>
+<rect x="270.0" y="64" width="560.0" height="44" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<rect x="536.0" y="64" width="28" height="44" fill="#ffd27f" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="403.0" y="94.0" text-anchor="middle" font-size="24" fill="#000000">n</text>
+<text x="866" y="94.0" font-size="24" fill="#2e8b57">n</text>
+<text x="24" y="158.0" font-size="24" fill="#1f3a68">depth 1</text>
+<rect x="564.0" y="128" width="266.0" height="44" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<rect x="683.0" y="128" width="28" height="44" fill="#ffd27f" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="623.5" y="158.0" text-anchor="middle" font-size="24" fill="#000000">n/2</text>
+<text x="866" y="158.0" font-size="24" fill="#2e8b57">n/2</text>
+<text x="24" y="222.0" font-size="24" fill="#1f3a68">depth 2</text>
+<rect x="711.0" y="192" width="119.0" height="44" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<rect x="756.5" y="192" width="28" height="44" fill="#ffd27f" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="733.75" y="222.0" text-anchor="middle" font-size="24" fill="#000000"></text>
+<text x="866" y="222.0" font-size="24" fill="#2e8b57">n/4</text>
+<text x="24" y="286.0" font-size="24" fill="#1f3a68">⋮</text>
+<text x="550.0" y="286.0" text-anchor="middle" font-size="26" fill="#1f3a68">⋮</text>
+<text x="866" y="286.0" font-size="24" fill="#1f3a68">⋮</text>
+<text x="24" y="350.0" font-size="24" fill="#1f3a68">depth log₂ n</text>
+<rect x="784.5" y="320" width="20" height="44" fill="#c8ead5" stroke="#2e8b57" stroke-width="3"/>
+<text x="794.5" y="350.0" text-anchor="middle" font-size="24" fill="#000000"></text>
+<text x="866" y="350.0" font-size="24" fill="#2e8b57">1 item: nothing to do</text>
+</svg>

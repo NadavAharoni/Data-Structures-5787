@@ -15,6 +15,9 @@
 #   media/quicksort_bigger/bigger_{k}.svg  the average size of the bigger part (n = 8): about 3n/4
 #   media/quicksort_quarter/quarter_{k}.svg  the pivot always at a quarter, level by level
 #   media/quicksort_run/run_{k}.svg        a real run on 64 items in random order: one row per depth, good and bad pivots
+#   media/quickselect_worst/worst_{k}.svg  quickselect level by level (one call per depth): the worst case, a staircase
+#   media/quickselect_best/best_{k}.svg    the best case: the pivot in the middle, n, n/2, n/4, ...
+#   media/quickselect_average/average_{k}.svg  an intuition for the average case: always the bigger part, 3/4 of the items
 # The steps are computed by running the same code as code/quick_sort.py.
 # Run from any folder, e.g. from the repo root:  python slides/figure-scripts/make_partition_svg.py
 # It prints the Markdown for both stacks, to paste into slides/data-structures-slides.md.
@@ -568,11 +571,12 @@ LV_GAP = 6                                          # between the bars of one ro
 LV_DOTS = "⋮"
 
 
-def levels_frame(rows, shown, total):
+def levels_frame(rows, shown, total, room=96):
     """rows: (depth label, bars, steps label); bars: (x, width, label, fill, pivot_width) relative to LV_BX,
-    or None for a row of dots. The first `shown` rows are drawn, the last of them outlined in green;
-    total: lines of text under the rows, or None."""
-    h = LV_TOP + len(rows) * LV_ROW + 96
+    or None for a row of dots; a bar may have a 6th item, the pivot's offset in the bar (default: at its end;
+    the label is then centered left of the pivot). The first `shown` rows are drawn, the last of them outlined
+    in green; total: lines of text under the rows, or None; room: the height left under the rows for them."""
+    h = LV_TOP + len(rows) * LV_ROW + room
     body = [f'<text x="{LV_LX}" y="{LV_TOP - 24}" font-size="22" fill="{INK}" font-weight="bold">depth</text>',
             f'<text x="{LV_BX}" y="{LV_TOP - 24}" font-size="22" fill="{INK}" font-weight="bold">the calls (their sizes)</text>',
             f'<text x="{LV_RX}" y="{LV_TOP - 24}" font-size="22" fill="{INK}" font-weight="bold">partition steps</text>']
@@ -584,14 +588,15 @@ def levels_frame(rows, shown, total):
         if bars is None:
             body.append(f'<text x="{LV_BX + LV_BW / 2}" y="{mid}" text-anchor="middle" font-size="26" fill="{INK}">{LV_DOTS}</text>')
         else:
-            for x, w, label, fill, pivot_w in bars:
+            for x, w, label, fill, pivot_w, *pivot_at in bars:
                 x += LV_BX
+                px = pivot_at[0] if pivot_at else w - pivot_w
                 stroke, sw = (TAKE, 3) if newest else (INK, 1.5)
                 body.append(f'<rect x="{x}" y="{y}" width="{w}" height="{LV_BH}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>')
-                if pivot_w:                          # the pivot: the last item, in its final place after partition
-                    body.append(f'<rect x="{x + w - pivot_w}" y="{y}" width="{pivot_w}" height="{LV_BH}" fill="{PIVOT}" '
+                if pivot_w:                          # the pivot, in its final place after partition
+                    body.append(f'<rect x="{x + px}" y="{y}" width="{pivot_w}" height="{LV_BH}" fill="{PIVOT}" '
                                 f'stroke="{stroke}" stroke-width="{sw}"/>')
-                body.append(f'<text x="{x + (w - pivot_w) / 2}" y="{mid}" text-anchor="middle" font-size="24" '
+                body.append(f'<text x="{x + px / 2 if pivot_w else x + w / 2}" y="{mid}" text-anchor="middle" font-size="24" '
                             f'fill="#000000">{esc(label)}</text>')
         color = TAKE if bars is not None else INK
         body.append(f'<text x="{LV_RX}" y="{mid}" font-size="24" fill="{color}">{esc(steps)}</text>')
@@ -603,13 +608,15 @@ def levels_frame(rows, shown, total):
             + "\n".join(body) + "\n</svg>\n")
 
 
-def levels_frames(rows, total):
-    frames = [levels_frame(rows, 1, None)]
+def levels_frames(rows, total, room=96):
+    """One frame per row, then a frame with the total; total None: no total frame (the formulas are on the slide)."""
+    frames = [levels_frame(rows, 1, None, room)]
     r = 1
     while r < len(rows):
         r += 2 if rows[r][1] is None else 1         # the dots come with the row after them
-        frames.append(levels_frame(rows, r, None))
-    frames.append(levels_frame(rows, len(rows), total))
+        frames.append(levels_frame(rows, r, None, room))
+    if total is not None:
+        frames.append(levels_frame(rows, len(rows), total, room))
     return frames
 
 
@@ -628,19 +635,68 @@ def best_case_frames():
     return levels_frames(rows, total)
 
 
-def worst_case_frames():
+def worst_case_rows():
     cw = LV_BW / 16                                  # the staircase: one item less in every row
     def bar(size, label):
         return [(0, size * cw, label, DONE if size == 1 else UNSEEN, cw if size > 1 else 0)]
-    rows = [("depth 0", bar(16, "n"), "n − 1"),
+    return [("depth 0", bar(16, "n"), "n − 1"),
             ("depth 1", bar(15, "n − 1"), "n − 2"),
             ("depth 2", bar(14, "n − 2"), "n − 3"),
             (LV_DOTS, None, LV_DOTS),
             ("depth n − 2", bar(2, "2"), "1"),
             ("depth n − 1", bar(1, "1"), "1 item: nothing to do")]
+
+
+def worst_case_frames():
+    rows = worst_case_rows()
     total = ["(n − 1) + (n − 2) + ... + 1 = n(n − 1)/2 ≈ n²/2",
              "(the pivot, orange, is the last item; the right part is always empty)"]
     return levels_frames(rows, total)
+
+
+# ---------- Quickselect: running time, level by level (one call per depth) ----------
+# No total under the rows: the sums are on the next slide, in LaTeX.
+
+QS_ROOM = 12                                        # the height under the last row
+
+
+def quickselect_worst_frames():
+    """The same staircase as quicksort's worst case: quickselect continues into the only part there is."""
+    return levels_frames(worst_case_rows(), None, QS_ROOM)
+
+
+def shrinking_bars(fraction, count, pw=28):
+    """count bars, one per depth: each one is the part after the pivot of the bar above it.
+    fraction: where the pivot lands in each bar (1/2: the middle; 1/4: a quarter)."""
+    bars, x, w = [], 0.0, float(LV_BW)
+    for _ in range(count):
+        px = w * fraction - pw / 2
+        bars.append((x, w, px))
+        x, w = x + px + pw, w - px - pw
+    return bars
+
+
+def quickselect_best_frames():
+    """The pivot in the middle every time: n, n/2, n/4, ..."""
+    b = shrinking_bars(1 / 2, 3)
+    labels = ["n", "n/2", "n/4"]
+    rows = [(f"depth {d}", [(x, w, labels[d] if d < 2 else "", UNSEEN, 28, px)], labels[d])
+            for d, (x, w, px) in enumerate(b)]
+    x, w, px = b[-1]
+    rows += [(LV_DOTS, None, LV_DOTS),
+             ("depth log₂ n", [(x + px + 28, 20, "", DONE, 0)], "1 item: nothing to do")]
+    return levels_frames(rows, None, QS_ROOM)
+
+
+def quickselect_average_frames():
+    """An intuition: the answer always in the bigger part, 3/4 of the items: n, 3n/4, (3/4)²n, ..."""
+    b = shrinking_bars(1 / 4, 4)
+    labels = ["n", "3n/4", "(3/4)²·n", "(3/4)³·n"]
+    rows = [(f"depth {d}", [(x, w, labels[d] if d < 2 else "", UNSEEN, 28, px)], labels[d])
+            for d, (x, w, px) in enumerate(b)]
+    rows += [(LV_DOTS, None, LV_DOTS),
+             ("depth log₄/₃ n", [(LV_BW - 20, 20, "", DONE, 0)], "1 item: nothing to do")]
+    return levels_frames(rows, None, QS_ROOM)
 
 
 # ---------- Quicksort: the average case, why n log n ----------
@@ -1048,6 +1104,9 @@ def main():
     write("media/quicksort_twice", "twice", twice_frames(), "height=370px")
     write("media/quicksort_bigger", "bigger", bigger_frames(), "height=480px")
     write("media/quicksort_quarter", "quarter", quarter_frames(), "width=100%")
+    write("media/quickselect_worst", "worst", quickselect_worst_frames(), "width=100%")
+    write("media/quickselect_best", "best", quickselect_best_frames(), "width=100%")
+    write("media/quickselect_average", "average", quickselect_average_frames(), "width=100%")
 
 
 if __name__ == "__main__":

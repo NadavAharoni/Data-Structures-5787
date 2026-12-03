@@ -2347,16 +2347,135 @@ quick_select(scientists[:], len(scientists) // 2, key=lambda s: s[2])
 
 - Afterwards `a[:k]` holds the $k$ smallest items, and `a[k + 1:]` the larger ones (not sorted).
 
-## Quickselect: good and bad pivots
+## Quickselect: running time {.fast-forward}
 
-- **The pivot in the middle** every time: $\;T(n) = n + T(n/2) \le 2n$, so $\Theta(n)$.
-- **The pivot at an end** every time, with the answer on the other side: $\;T(n) = n + T(n - 1)$, so $\Theta(n^2)$.
-  For example: an already sorted list, $k = 0$, the last item as the pivot.
-- A **random pivot** makes the bad case very unlikely: swap a random item of `a[lo:hi]` to the end, then partition.
+**The worst case**: the pivot lands at an end every time,
+and $k$ is always on the other side.
+
+This happens, for example, when the array is sorted and $k = 0$ (with Lomuto partition).
+
+::: {.r-stack}
+![](media/quickselect_worst/worst_00.svg){width=100%}
+
+![](media/quickselect_worst/worst_01.svg){.fragment width=100%}
+
+![](media/quickselect_worst/worst_02.svg){.fragment width=100%}
+
+![](media/quickselect_worst/worst_03.svg){.fragment width=100%}
+
+![](media/quickselect_worst/worst_04.svg){.fragment width=100%}
+:::
+
+## Quickselect: running time - worst case
+
+In each recursion step, we call partition with one item less.
+
+The total will be:
+
+$$
+(n - 1) + (n - 2) + \dots + 1 = \frac{n(n - 1)}{2} = \Theta(n^2)
+$$
+
+Note: the worst case can be expressed as the following recurrence formula:
+
+$$
+T(n) = \underbrace{n - 1}_{\text{partition}} + \underbrace{T(n - 1)}_{\text{the items before the pivot}}
+$$
+
+## Quickselect: running time {.fast-forward}
+
+**The best case**: the pivot in the middle every time.
+
+::: {.r-stack}
+![](media/quickselect_best/best_00.svg){width=100%}
+
+![](media/quickselect_best/best_01.svg){.fragment width=100%}
+
+![](media/quickselect_best/best_02.svg){.fragment width=100%}
+
+![](media/quickselect_best/best_03.svg){.fragment width=100%}
+:::
+
+## Quickselect: running time - best case
+
+In each recursion step, we call partition with half of the items.
+
+The total will be (less than):
+
+$$
+n + \frac{n}{2} + \frac{n}{4} + \dots + 1 = n \left(1 + \frac{1}{2} + \frac{1}{4} + \dots\right) < 2n = \Theta(n)
+$$
+
+[Less than, since partition on an array of length $n$ requires $n - 1$ comparisons.]{.note}
+
+Note: the best case can be expressed as the following recurrence formula:
+
+$$
+T(n) = \underbrace{n - 1}_{\text{partition}} + \underbrace{T\big(\tfrac{n}{2}\big)}_{\text{one half}}
+$$
+
+## Quickselect: the average case
+
+**An intuitive approach**: two assumptions.
+
+1. The bigger part has about $\frac{3}{4}n$ items. [The average case, as in quicksort.]{.note}
+2. The answer is always in the bigger part. [Like the worst case.]{.note}
+
+## Quickselect: the average case
+
+**Assumption 1**: the bigger part (green), for $n = 8$, as in quicksort.
+
+![](media/quicksort_bigger/bigger_04.svg){height=480px}
+
+## Quickselect: the average case {.fast-forward}
+
+**Both assumptions**: the bigger part has about $\frac{3}{4}$ of the items, and the answer is always in it:
+
+::: {.r-stack}
+![](media/quickselect_average/average_00.svg){width=100%}
+
+![](media/quickselect_average/average_01.svg){.fragment width=100%}
+
+![](media/quickselect_average/average_02.svg){.fragment width=100%}
+
+![](media/quickselect_average/average_03.svg){.fragment width=100%}
+
+![](media/quickselect_average/average_04.svg){.fragment width=100%}
+:::
+
+## Quickselect: running time - average case
+
+In each recursion step, we call partition with about $\frac{3}{4}$ of the items.
+
+A reminder, the geometric series: for $|q| < 1$,
+
+$$
+1 + q + q^2 + q^3 + \dots = \frac{1}{1 - q}
+$$
+
+With $q = \frac{3}{4}$, the total will be (about):
+
+$$
+\begin{aligned}
+n + \frac{3}{4}n + \left(\frac{3}{4}\right)^2 n + \dots
+&= n \left(1 + \frac{3}{4} + \left(\frac{3}{4}\right)^2 + \dots\right) \\
+&= n \cdot \frac{1}{1 - \frac{3}{4}} = 4n = \Theta(n)
+\end{aligned}
+$$
+
+[Not a proof: we assumed the answer is always in the bigger part.]{.note}
+
+## Quickselect: running time - average case
+
+Note: the average case can be expressed as the following recurrence formula:
+
+$$
+T(n) \approx \underbrace{n}_{\text{partition}} + \underbrace{T\big(\tfrac{3}{4}n\big)}_{\text{the bigger part}}
+$$
 
 ## Why linear on average?
 
-The idea of the proof, with a random pivot:
+The idea of the proof:
 
 - Call a pivot **good** if it lands in the middle half: between $\frac{n}{4}$ and $\frac{3n}{4}$ in the sorted order.
   Half of the items are good pivots.
@@ -2385,7 +2504,9 @@ Less is impossible: every item has to be looked at.
 
 # Heaps
 
-## A heap is a list {.fast-forward}
+## A heap {.fast-forward}
+
+A heap is a regular array, in which we define a "parent-children" relationship between the items as follows:
 
 ::: {.r-stack}
 ![](media/heap_list/list_00.svg){width=100%}
@@ -2399,7 +2520,7 @@ Less is impossible: every item has to be looked at.
 ![](media/heap_list/list_04.svg){.fragment width=100%}
 :::
 
-## Binary trees: the words
+## Binary trees: terminology
 
 ![](media/heap_words/words_00.svg){width=100%}
 
