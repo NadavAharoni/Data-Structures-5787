@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" font-family="Consolas, monospace" font-size="24">
+<rect width="1000" height="430" fill="#ffffff"/>
+<line x1="500" y1="84.0" x2="250" y2="132" stroke="#1f3a68" stroke-width="2"/>
+<text x="361.0" y="104.0" text-anchor="end" font-size="18" fill="#999999">yes</text>
+<line x1="500" y1="84.0" x2="750" y2="132" stroke="#1f3a68" stroke-width="2"/>
+<text x="639.0" y="104.0" text-anchor="start" font-size="18" fill="#999999">no</text>
+<line x1="250" y1="204.0" x2="90" y2="266" stroke="#1f3a68" stroke-width="2"/>
+<text x="156.0" y="231.0" text-anchor="end" font-size="18" fill="#999999">yes</text>
+<line x1="250" y1="204.0" x2="375" y2="252" stroke="#1f3a68" stroke-width="2"/>
+<text x="326.5" y="224.0" text-anchor="start" font-size="18" fill="#999999">no</text>
+<line x1="750" y1="204.0" x2="625" y2="266" stroke="#1f3a68" stroke-width="2"/>
+<text x="673.5" y="231.0" text-anchor="end" font-size="18" fill="#999999">yes</text>
+<line x1="750" y1="204.0" x2="870" y2="252" stroke="#1f3a68" stroke-width="2"/>
+<text x="824.0" y="224.0" text-anchor="start" font-size="18" fill="#999999">no</text>
+<rect x="320.0" y="12.0" width="360" height="72" rx="10" fill="#dbe6f6" stroke="#1f3a68" stroke-width="2"/>
+<text x="500" y="42" text-anchor="middle">a ≤ b ?</text>
+<text x="500" y="72" text-anchor="middle" font-size="20" fill="#2e8b57">abc  acb  bac  bca  cab  cba</text>
+<rect x="154.0" y="132.0" width="192" height="72" rx="10" fill="#dbe6f6" stroke="#1f3a68" stroke-width="2"/>
+<text x="250" y="162" text-anchor="middle">b ≤ c ?</text>
+<text x="250" y="192" text-anchor="middle" font-size="20" fill="#2e8b57">abc  acb  cab</text>
+<rect x="654.0" y="132.0" width="192" height="72" rx="10" fill="#dbe6f6" stroke="#1f3a68" stroke-width="2"/>
+<text x="750" y="162" text-anchor="middle">a ≤ c ?</text>
+<text x="750" y="192" text-anchor="middle" font-size="20" fill="#2e8b57">bac  bca  cba</text>
+<rect x="35.0" y="266.0" width="110" height="44" rx="10" fill="#c8ead5" stroke="#2e8b57" stroke-width="2"/>
+<text x="90" y="296" text-anchor="middle">a b c</text>
+<rect x="305.0" y="252.0" width="140" height="72" rx="10" fill="#dbe6f6" stroke="#1f3a68" stroke-width="2"/>
+<text x="375" y="282" text-anchor="middle">a ≤ c ?</text>
+<text x="375" y="312" text-anchor="middle" font-size="20" fill="#2e8b57">acb  cab</text>
+<rect x="570.0" y="266.0" width="110" height="44" rx="10" fill="#c8ead5" stroke="#2e8b57" stroke-width="2"/>
+<text x="625" y="296" text-anchor="middle">b a c</text>
+<rect x="800.0" y="252.0" width="140" height="72" rx="10" fill="#dbe6f6" stroke="#1f3a68" stroke-width="2"/>
+<text x="870" y="282" text-anchor="middle">b ≤ c ?</text>
+<text x="870" y="312" text-anchor="middle" font-size="20" fill="#2e8b57">bca  cba</text>
+</svg>

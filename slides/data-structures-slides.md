@@ -2926,31 +2926,67 @@ print(a)        # [(0, 'c'), (1, 'b'), (1, 'a')]: 'b' is now before 'a'
 
 ## Can we sort faster?
 
-- Merge sort and heap sort: $\Theta(n \log n)$ in the worst case. Can any sort do better?
-- **Not by comparing items**, `key(x) <= key(y)`, like all our sorts and Python's `sorted`:
-  every comparison sort needs at least $\log_2 n!$ comparisons, and $\log_2 n! = \Theta(n \log n)$.
+Merge sort and heap sort are both $\Theta(n \log n)$ in the worst case.
 
-## Guess the number {.fast-forward}
+Can any sort do better?
 
-::: {.r-stack}
-![](media/lower_bound_guess/guess_00.svg){width=100%}
+**Claim:**\
+Every sort that works by comparisons (`key(x) <= key(y)`) is $\Omega(n \log n)$ in the worst case.
 
-![](media/lower_bound_guess/guess_01.svg){.fragment width=100%}
-:::
+All the sorting algorithms we saw use comparisons.
 
-[1,000,000 numbers: 19 questions give at most $2^{19} = 524{,}288$ different answers. Not enough: 20 are needed.]{.fragment}
+There are also algorithms that sort without comparisons.
 
-## Sorting is guessing the order
+They usually make assumptions about the data. For example, counting sort.
+
+## Sorting is finding the right permutation
+
+The input can be in any order. To sort it, we must find out which:
 
 ![](media/lower_bound_orders/orders_00.svg){width=100%}
 
-Each comparison is a yes/no question. Different orders need different moves, so they must get different answers.
+3 items: $3! = 6$ permutations. $\;n$ items: $n!$ permutations.
 
-## A decision tree
+## How many comparisons? {.fast-forward}
 
-![](media/decision_tree/insertion_sort_3_00.svg){width=95%}
+Each comparison splits the permutations that are still possible into two groups.
+In the **worst case** we stay with the larger group: at least half.
 
-Insertion sort on $[a, b, c]$: 6 leaves, height 3. $\;\log_2 6 \approx 2.58$: 2 comparisons can never be enough.
+::: {.r-stack}
+![](media/lower_bound_halving/halving_00.svg){width=100%}
+
+![](media/lower_bound_halving/halving_01.svg){.fragment width=100%}
+
+![](media/lower_bound_halving/halving_02.svg){.fragment width=100%}
+
+![](media/lower_bound_halving/halving_03.svg){.fragment width=100%}
+:::
+
+::: {.fragment}
+After $k$ comparisons, at least $\frac{n!}{2^k}$ are left. We can stop only when one is left:
+
+$$
+\frac{n!}{2^k} \le 1 \qquad\Longrightarrow\qquad k \ge \log_2 n!
+$$
+:::
+
+## A decision tree {.fast-forward}
+
+Every comparison sort has a decision tree. An example for 3 items:
+
+::: {.r-stack}
+![](media/decision_tree/tree_3_00.svg){width=95%}
+
+![](media/decision_tree/tree_3_01.svg){.fragment width=95%}
+
+![](media/decision_tree/tree_3_02.svg){.fragment width=95%}
+
+![](media/decision_tree/tree_3_03.svg){.fragment width=95%}
+:::
+
+::: {.fragment}
+Worst case: $6 \to 3 \to 2 \to 1$ permutations, 3 comparisons. $\;\log_2 6 \approx 2.58$, so 2 are never enough.
+:::
 
 ## The proof
 

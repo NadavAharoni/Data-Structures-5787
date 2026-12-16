@@ -1,12 +1,14 @@
 # Generate the figures of "Sorting: a lower bound":
-#   media/lower_bound_guess/   guessing a number from 1 to 8 with yes/no questions: 2 questions are not enough, 3 are
-#   media/lower_bound_orders/  the 3! = 6 orders of three items, as bars
-#   media/decision_tree/       the comparisons of insertion sort on 3 items, as a tree
+#   media/lower_bound_guess/   guessing a number from 1 to 8 with yes/no questions: 2 questions are not enough, 3 are (leftover slides)
+#   media/lower_bound_orders/  the 3! = 6 possible inputs [a, b, c], as bars, each with its sorted order
+#   media/lower_bound_halving/ each comparison splits the permutations still possible in two; the larger group is at least half
+#   media/decision_tree/       a decision tree for 3 items, with the permutations still possible at each node, level by level
 #   media/lower_bound_leaves/  a binary tree of height h has at most 2^h leaves
 #   media/lower_bound_factors/ the factors of 16!: the larger half are each >= 8
 # Run from any folder, e.g. from the repo root:  python slides/figure-scripts/make_lower_bound_svg.py
 
 import os
+from itertools import permutations
 from pathlib import Path
 
 os.chdir(Path(__file__).resolve().parent.parent)   # the slides folder: the media/... paths below are the deck's paths
@@ -74,51 +76,89 @@ def guess_frames():
         yield svg(body, W, h)
 
 
+ORDERS = ["".join(p) for p in permutations("abc")]      # "bca": the sorted order is b, c, a
+
+
 def orders_frames():
-    """The 6 orders of a < b < c, each drawn as three bars."""
-    h = 300
-    sizes = {"a": 1, "b": 2, "c": 3}
-    orders = ["abc", "acb", "bac", "bca", "cab", "cba"]
+    """The 6 possible inputs [a, b, c]: the bars in the order of the array, and under them the sorted order."""
+    h = 260
     body = []
     gw = W / 6
-    base = 200
-    for k, order in enumerate(orders):
-        x0 = k * gw + gw / 2 - 3 * 34 / 2
-        for i, item in enumerate(order):
-            bh = 40 * sizes[item]
+    base = 150
+    for k, order in enumerate(ORDERS):
+        x0 = k * gw + gw / 2 - (3 * 34 - 6) / 2
+        for i, item in enumerate("abc"):
+            bh = 40 * (order.index(item) + 1)
             x = x0 + i * 34
             body.append(f'<rect x="{x}" y="{base - bh}" width="28" height="{bh}" fill="{PLAIN}" stroke="{INK}" stroke-width="1.5"/>')
             body.append(f'<text x="{x + 14}" y="{base + 26}" text-anchor="middle" font-size="22">{item}</text>')
-    body.append(caption("3 items, a < b < c, can come in 3! = 6 orders. A sort must tell all of them apart.", h))
+        body.extend(box(k * gw + gw / 2, base + 70, " < ".join(order), NEW, TAKE, bw=140, bh=40))
     yield svg(body, W, h)
+
+
+def halving_frames():
+    """A bar of n! permutations; each comparison splits what is left into "yes" and "no", and we stay with the larger group."""
+    rows = 4
+    x0, width, bh, dy = 20, 600, 46, 84
+    h = 20 + (rows - 1) * dy + bh + 14
+    labels = ["n! permutations", "1 comparison: at least n!/2", "2 comparisons: at least n!/4", "3 comparisons: at least n!/8"]
+    shares = [(0.55, True), (0.42, False), (0.58, True)]        # the share of "yes", and whether "yes" is the larger group
+    body = [f'<rect x="{x0}" y="20" width="{width}" height="{bh}" fill="{CURRENT}" stroke="{INK}" stroke-width="1.5"/>',
+            f'<text x="{x0 + width + 24}" y="{20 + bh / 2 + 7}" font-size="21" fill="{INK}">{labels[0]}</text>']
+    yield svg(body, W, h)
+    lo, hi = x0, x0 + width
+    for k, (share, yes_larger) in enumerate(shares, start=1):
+        y = 20 + k * dy
+        cut = lo + share * (hi - lo)
+        body.append(f'<path d="M {lo} {y - dy + bh} L {lo} {y} M {hi} {y - dy + bh} L {hi} {y}" stroke="{GREY}" '
+                    f'stroke-width="1.5" stroke-dasharray="5 5"/>')
+        for x1, x2, word, larger in [(lo, cut, "yes", yes_larger), (cut, hi, "no", not yes_larger)]:
+            fill, color = (CURRENT, "#000000") if larger else (SORTED, GREY)
+            body.append(f'<rect x="{x1:.1f}" y="{y}" width="{x2 - x1:.1f}" height="{bh}" fill="{fill}" stroke="{INK}" stroke-width="1.5"/>')
+            body.append(f'<text x="{(x1 + x2) / 2:.1f}" y="{y + bh / 2 + 8}" text-anchor="middle" font-size="22" fill="{color}">{word}</text>')
+        body.append(f'<text x="{x0 + width + 24}" y="{y + bh / 2 + 7}" font-size="21" fill="{INK}">{labels[k]}</text>')
+        lo, hi = (lo, cut) if yes_larger else (cut, hi)
+        assert (hi - lo) >= width / 2 ** k                      # the larger group: at least half each time
+        yield svg(body, W, h)
 
 
 def decision_tree_frames():
-    """Insertion sort on [a, b, c]: each inner node is a comparison, each leaf an order."""
+    """A decision tree for [a, b, c] (the comparisons of insertion sort), one more level in each frame.
+    Every node shows the permutations that are still possible there; a leaf has only one."""
+    ys = [48, 168, 288, 396]
     h = 430
-    body = []
-    nodes = {                       # name: (x, y, text, is_leaf)
-        "r": (500, 50, "a ≤ b ?", False),
-        "L": (250, 160, "b ≤ c ?", False),
-        "R": (750, 160, "a ≤ c ?", False),
-        "L1": (110, 280, "a b c", True),
-        "L2": (390, 280, "a ≤ c ?", False),
-        "R1": (610, 280, "b a c", True),
-        "R2": (890, 280, "b ≤ c ?", False),
-        "L21": (290, 380, "a c b", True),
-        "L22": (490, 380, "c a b", True),
-        "R21": (790, 380, "b c a", True),
-        "R22": (930, 380, "c b a", True),
-    }
-    edges = [("r", "L", "yes"), ("r", "R", "no"), ("L", "L1", "yes"), ("L", "L2", "no"),
-             ("R", "R1", "yes"), ("R", "R2", "no"), ("L2", "L21", "yes"), ("L2", "L22", "no"),
-             ("R2", "R21", "yes"), ("R2", "R22", "no")]
-    for p, c, label in edges:
-        (x1, y1, *_), (x2, y2, *_) = nodes[p], nodes[c]
-        body.extend(edge(x1, y1, x2, y2, label))
-    for x, y, text, leaf in nodes.values():
-        body.extend(box(x, y, text, NEW if leaf else PLAIN, TAKE if leaf else INK, bw=120 if leaf else 140))
-    yield svg(body, W, h)
+    xs = {"": 500, "y": 250, "n": 750, "yy": 90, "yn": 375, "ny": 625, "nn": 870,
+          "yny": 305, "ynn": 445, "nny": 803, "nnn": 937}        # the path of answers: x
+    questions = {"": "ab", "y": "bc", "n": "ac", "yn": "ac", "nn": "bc"}
+    edges, boxes = [[] for _ in ys], [[] for _ in ys]
+
+    def node(path, left):
+        d, x = len(path), xs[path]
+        y = ys[d]
+        if path not in questions:
+            assert len(left) == 1, (path, left)
+            boxes[d].extend(box(x, y, " ".join(left[0]), NEW, TAKE, bw=110))
+            return
+        p, q = questions[path]
+        bw, bh = max(140, 56 * len(left) + 24), 72
+        boxes[d].append(f'<rect x="{x - bw / 2}" y="{y - bh / 2}" width="{bw}" height="{bh}" rx="10" fill="{PLAIN}" '
+                        f'stroke="{INK}" stroke-width="2"/>')
+        boxes[d].append(f'<text x="{x}" y="{y - 6}" text-anchor="middle">{p} ≤ {q} ?</text>')
+        boxes[d].append(f'<text x="{x}" y="{y + 24}" text-anchor="middle" font-size="20" fill="{TAKE}">{"  ".join(left)}</text>')
+        yes = [o for o in left if o.index(p) < o.index(q)]
+        for answer, group in [("y", yes), ("n", [o for o in left if o not in yes])]:
+            child = path + answer
+            x2, top = xs[child], ys[d + 1] - (36 if child in questions else 22)
+            edges[d + 1].append(f'<line x1="{x}" y1="{y + bh / 2}" x2="{x2}" y2="{top}" stroke="{INK}" stroke-width="2"/>')
+            mx, my = (x + x2) / 2, (y + bh / 2 + top) / 2
+            side = -1 if x2 < x else 1
+            edges[d + 1].append(f'<text x="{mx + side * 14}" y="{my - 4}" text-anchor="{"end" if side < 0 else "start"}" '
+                                f'font-size="18" fill="{GREY}">{"yes" if answer == "y" else "no"}</text>')
+            node(child, group)
+
+    node("", ORDERS)
+    for d in range(len(ys)):
+        yield svg(sum(edges[:d + 1], []) + sum(boxes[:d + 1], []), W, h)
 
 
 def leaves_frames():
@@ -186,7 +226,8 @@ def write(out_dir, name, frames):
 def main():
     write("media/lower_bound_guess", "guess", guess_frames())
     write("media/lower_bound_orders", "orders", orders_frames())
-    write("media/decision_tree", "insertion_sort_3", decision_tree_frames())
+    write("media/lower_bound_halving", "halving", halving_frames())
+    write("media/decision_tree", "tree_3", decision_tree_frames())
     write("media/lower_bound_leaves", "leaves", leaves_frames())
     write("media/lower_bound_factors", "factors", factors_frames())
 

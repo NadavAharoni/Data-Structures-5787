@@ -1,40 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" font-family="Consolas, monospace" font-size="24">
-<rect width="1000" height="300" fill="#ffffff"/>
-<rect x="32.33333333333333" y="160" width="28" height="40" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
-<text x="46.33333333333333" y="226" text-anchor="middle" font-size="22">a</text>
-<rect x="66.33333333333333" y="120" width="28" height="80" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
-<text x="80.33333333333333" y="226" text-anchor="middle" font-size="22">b</text>
-<rect x="100.33333333333333" y="80" width="28" height="120" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
-<text x="114.33333333333333" y="226" text-anchor="middle" font-size="22">c</text>
-<rect x="199.0" y="160" width="28" height="40" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
-<text x="213.0" y="226" text-anchor="middle" font-size="22">a</text>
-<rect x="233.0" y="80" width="28" height="120" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
-<text x="247.0" y="226" text-anchor="middle" font-size="22">c</text>
-<rect x="267.0" y="120" width="28" height="80" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
-<text x="281.0" y="226" text-anchor="middle" font-size="22">b</text>
-<rect x="365.66666666666663" y="120" width="28" height="80" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
-<text x="379.66666666666663" y="226" text-anchor="middle" font-size="22">b</text>
-<rect x="399.66666666666663" y="160" width="28" height="40" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
-<text x="413.66666666666663" y="226" text-anchor="middle" font-size="22">a</text>
-<rect x="433.66666666666663" y="80" width="28" height="120" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
-<text x="447.66666666666663" y="226" text-anchor="middle" font-size="22">c</text>
-<rect x="532.3333333333334" y="120" width="28" height="80" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
-<text x="546.3333333333334" y="226" text-anchor="middle" font-size="22">b</text>
-<rect x="566.3333333333334" y="80" width="28" height="120" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
-<text x="580.3333333333334" y="226" text-anchor="middle" font-size="22">c</text>
-<rect x="600.3333333333334" y="160" width="28" height="40" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
-<text x="614.3333333333334" y="226" text-anchor="middle" font-size="22">a</text>
-<rect x="699.0" y="80" width="28" height="120" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
-<text x="713.0" y="226" text-anchor="middle" font-size="22">c</text>
-<rect x="733.0" y="160" width="28" height="40" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
-<text x="747.0" y="226" text-anchor="middle" font-size="22">a</text>
-<rect x="767.0" y="120" width="28" height="80" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
-<text x="781.0" y="226" text-anchor="middle" font-size="22">b</text>
-<rect x="865.6666666666666" y="80" width="28" height="120" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
-<text x="879.6666666666666" y="226" text-anchor="middle" font-size="22">c</text>
-<rect x="899.6666666666666" y="120" width="28" height="80" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
-<text x="913.6666666666666" y="226" text-anchor="middle" font-size="22">b</text>
-<rect x="933.6666666666666" y="160" width="28" height="40" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
-<text x="947.6666666666666" y="226" text-anchor="middle" font-size="22">a</text>
-<text x="500.0" y="286" text-anchor="middle" font-size="22" fill="#1f3a68">3 items, a &lt; b &lt; c, can come in 3! = 6 orders. A sort must tell all of them apart.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" viewBox="0 0 1000 260" font-family="Consolas, monospace" font-size="24">
+<rect width="1000" height="260" fill="#ffffff"/>
+<rect x="35.33333333333333" y="110" width="28" height="40" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="49.33333333333333" y="176" text-anchor="middle" font-size="22">a</text>
+<rect x="69.33333333333333" y="70" width="28" height="80" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="83.33333333333333" y="176" text-anchor="middle" font-size="22">b</text>
+<rect x="103.33333333333333" y="30" width="28" height="120" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="117.33333333333333" y="176" text-anchor="middle" font-size="22">c</text>
+<rect x="13.333333333333329" y="200.0" width="140" height="40" rx="10" fill="#c8ead5" stroke="#2e8b57" stroke-width="2"/>
+<text x="83.33333333333333" y="228" text-anchor="middle">a &lt; b &lt; c</text>
+<rect x="202.0" y="110" width="28" height="40" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="216.0" y="176" text-anchor="middle" font-size="22">a</text>
+<rect x="236.0" y="30" width="28" height="120" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="250.0" y="176" text-anchor="middle" font-size="22">b</text>
+<rect x="270.0" y="70" width="28" height="80" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="284.0" y="176" text-anchor="middle" font-size="22">c</text>
+<rect x="180.0" y="200.0" width="140" height="40" rx="10" fill="#c8ead5" stroke="#2e8b57" stroke-width="2"/>
+<text x="250.0" y="228" text-anchor="middle">a &lt; c &lt; b</text>
+<rect x="368.66666666666663" y="70" width="28" height="80" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="382.66666666666663" y="176" text-anchor="middle" font-size="22">a</text>
+<rect x="402.66666666666663" y="110" width="28" height="40" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="416.66666666666663" y="176" text-anchor="middle" font-size="22">b</text>
+<rect x="436.66666666666663" y="30" width="28" height="120" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="450.66666666666663" y="176" text-anchor="middle" font-size="22">c</text>
+<rect x="346.66666666666663" y="200.0" width="140" height="40" rx="10" fill="#c8ead5" stroke="#2e8b57" stroke-width="2"/>
+<text x="416.66666666666663" y="228" text-anchor="middle">b &lt; a &lt; c</text>
+<rect x="535.3333333333334" y="30" width="28" height="120" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="549.3333333333334" y="176" text-anchor="middle" font-size="22">a</text>
+<rect x="569.3333333333334" y="110" width="28" height="40" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="583.3333333333334" y="176" text-anchor="middle" font-size="22">b</text>
+<rect x="603.3333333333334" y="70" width="28" height="80" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="617.3333333333334" y="176" text-anchor="middle" font-size="22">c</text>
+<rect x="513.3333333333334" y="200.0" width="140" height="40" rx="10" fill="#c8ead5" stroke="#2e8b57" stroke-width="2"/>
+<text x="583.3333333333334" y="228" text-anchor="middle">b &lt; c &lt; a</text>
+<rect x="702.0" y="70" width="28" height="80" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="716.0" y="176" text-anchor="middle" font-size="22">a</text>
+<rect x="736.0" y="30" width="28" height="120" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="750.0" y="176" text-anchor="middle" font-size="22">b</text>
+<rect x="770.0" y="110" width="28" height="40" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="784.0" y="176" text-anchor="middle" font-size="22">c</text>
+<rect x="680.0" y="200.0" width="140" height="40" rx="10" fill="#c8ead5" stroke="#2e8b57" stroke-width="2"/>
+<text x="750.0" y="228" text-anchor="middle">c &lt; a &lt; b</text>
+<rect x="868.6666666666666" y="30" width="28" height="120" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="882.6666666666666" y="176" text-anchor="middle" font-size="22">a</text>
+<rect x="902.6666666666666" y="70" width="28" height="80" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="916.6666666666666" y="176" text-anchor="middle" font-size="22">b</text>
+<rect x="936.6666666666666" y="110" width="28" height="40" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="950.6666666666666" y="176" text-anchor="middle" font-size="22">c</text>
+<rect x="846.6666666666666" y="200.0" width="140" height="40" rx="10" fill="#c8ead5" stroke="#2e8b57" stroke-width="2"/>
+<text x="916.6666666666666" y="228" text-anchor="middle">c &lt; b &lt; a</text>
 </svg>

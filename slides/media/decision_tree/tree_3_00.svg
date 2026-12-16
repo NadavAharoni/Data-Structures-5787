@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" font-family="Consolas, monospace" font-size="24">
+<rect width="1000" height="430" fill="#ffffff"/>
+<rect x="320.0" y="12.0" width="360" height="72" rx="10" fill="#dbe6f6" stroke="#1f3a68" stroke-width="2"/>
+<text x="500" y="42" text-anchor="middle">a ≤ b ?</text>
+<text x="500" y="72" text-anchor="middle" font-size="20" fill="#2e8b57">abc  acb  bac  bca  cab  cba</text>
+</svg>
