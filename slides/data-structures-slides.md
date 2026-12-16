@@ -2511,13 +2511,17 @@ A heap is a regular array, in which we define a "parent-children" relationship b
 ::: {.r-stack}
 ![](media/heap_list/list_00.svg){width=100%}
 
-![](media/heap_list/list_01.svg){.fragment width=100%}
+![](media/heap_list/list_01.svg){.fragment fragment-index=1 width=100%}
 
-![](media/heap_list/list_02.svg){.fragment width=100%}
+![](media/heap_list/list_02.svg){.fragment fragment-index=2 width=100%}
 
-![](media/heap_list/list_03.svg){.fragment width=100%}
+![](media/heap_list/list_03.svg){.fragment fragment-index=3 width=100%}
 
-![](media/heap_list/list_04.svg){.fragment width=100%}
+![](media/heap_list/list_04.svg){.fragment fragment-index=4 width=100%}
+
+::: {.fragment .stack-caption fragment-index=4 style="padding-top: 10.5%"}
+Another way to look at it: a tree.
+:::
 :::
 
 ## Binary trees: terminology
@@ -2536,7 +2540,7 @@ A **complete** binary tree: every level is full, except maybe the last, which is
 ![](media/heap_array/array_02.svg){.fragment width=100%}
 :::
 
-## A tree in a list: the formulas
+## Parent and child indexes
 
 ```python
 def parent(i):
@@ -2551,20 +2555,21 @@ def right(i):
 
 No links between the nodes, no extra memory: the tree is only a way of **looking at** the list.
 
-## Why $2i + 1$? {.fast-forward}
+## Why are these formulas correct? {.fast-forward}
 
 ::: {.r-stack}
-![](media/heap_why/why_00.svg){width=90%}
+![](media/heap_children/children_00.svg){width=100%}
 
-![](media/heap_why/why_01.svg){.fragment fragment-index=1 width=90%}
+![](media/heap_children/children_01.svg){.fragment fragment-index=1 width=100%}
 
-![](media/heap_why/why_02.svg){.fragment fragment-index=2 width=90%}
+![](media/heap_children/children_02.svg){.fragment fragment-index=2 width=100%}
+
+![](media/heap_children/children_03.svg){.fragment fragment-index=3 width=100%}
 :::
 
-::: {.fragment fragment-index=2}
-$$
-\text{left}(i) \;=\; \underbrace{2^{d+1} - 1}_{\text{level } d + 1 \text{ starts}} + \; 2p \;=\; 2\,(\underbrace{2^d - 1 + p}_{i}) + 1 \;=\; 2i + 1
-$$
+::: {.fragment fragment-index=3}
+- The $i$ items before `a[i]` have $2i$ children, `a[1]` ... `a[2i]`. Next come the children of `a[i]`: `a[2i + 1]` and `a[2i + 2]`.
+- `parent` goes back: `(2i + 1 - 1) // 2` and `(2i + 2 - 1) // 2` are both `i`.
 :::
 
 ## The height of the tree {.fast-forward}
@@ -2606,6 +2611,41 @@ def is_max_heap(a, key=lambda x: x):
 
 A **min-heap** is the same, upside down: every item is $\le$ its children, and `a[0]` is the smallest.
 
+## Build a heap from any array
+
+Assume for now that we have `sift_down(a, i, n)`: it fixes `a[i]`, if both of its subtrees are max-heaps.
+
+```python
+def build_heap(a):
+    n = len(a)
+    for i in range(n // 2 - 1, -1, -1):   # from the last parent back
+        sift_down(a, i, n)
+```
+
+![](media/heap_build_order/build_order_00.svg){width=68%}
+
+## Sift down: what it does {.fast-forward}
+
+::: {.r-stack}
+![](media/heap_sift_contract/sift_contract_00.svg){width=100%}
+
+![](media/heap_sift_contract/sift_contract_01.svg){.fragment width=100%}
+:::
+
+`sift_down(a, i, n)` assumes that both subtrees of `a[i]` are max-heaps, and fixes the root, `a[i]`.
+
+## Same functions, other names
+
+| | moves one item down | builds a heap |
+|---|---|---|
+| this course | `sift_down` | `build_heap` |
+| Cormen et al., *Introduction to Algorithms* | MAX-HEAPIFY | BUILD-MAX-HEAP |
+| Wikipedia, "Heapsort" | `siftDown` | `heapify` |
+| Python's `heapq` (a min-heap) | `_siftup` (internal) | `heapify` |
+| Nadav Aharoni | `fix_heap_root` | `build_heap` |
+
+[Careful: `heapq._siftup` moves the item **down**, toward the leaves.]{.small}
+
 ## Sift down: step by step {.fast-forward}
 
 ::: {.r-stack}
@@ -2620,7 +2660,7 @@ A **min-heap** is the same, upside down: every item is $\le$ its children, and `
 ![](media/heap_sift_down/sift_down_04.svg){.fragment width=100%}
 :::
 
-## Sift down: the code
+## Sift down: code
 
 ```python
 def sift_down(a, i, n, key=lambda x: x):
@@ -2645,13 +2685,13 @@ Why the **larger** child? It becomes the parent of the other child.
 
 ![](media/heap_sift_path/sift_path_00.svg){width=100%}
 
-$O(\log n)$. [Textbooks call it **heapify**. Python's `heapq.heapify` is something else: it builds a whole heap.]{.small}
+$O(\log n)$. [\* Textbooks call it **heapify**. Python's `heapq.heapify` is something else: it builds a whole heap.]{.small}
 
-## Build a heap
+## Build a heap \*
 
 ![](media/heap_build_order/build_order_00.svg){width=100%}
 
-## Build a heap: the code
+## Build a heap: code
 
 ```python
 def build_heap(a, key=lambda x: x):
@@ -2719,7 +2759,7 @@ So `build_heap` makes fewer than $n$ swaps: $\Theta(n)$.
 
 # Heap sort
 
-## Heap sort: the idea {.fast-forward}
+## Heap sort: idea {.fast-forward}
 
 ::: {.r-stack}
 ![](media/heap_sort_idea/sort_idea_00.svg){width=100%}
@@ -2731,6 +2771,8 @@ So `build_heap` makes fewer than $n$ swaps: $\Theta(n)$.
 ![](media/heap_sort_idea/sort_idea_03.svg){.fragment width=100%}
 
 ![](media/heap_sort_idea/sort_idea_04.svg){.fragment width=100%}
+
+![](media/heap_sort_idea/sort_idea_05.svg){.fragment width=100%}
 :::
 
 ## Heap sort: step by step {.fast-forward}
@@ -2773,9 +2815,69 @@ So `build_heap` makes fewer than $n$ swaps: $\Theta(n)$.
 ![](media/heap_sort/sort_17.svg){.fragment width=100%}
 
 ![](media/heap_sort/sort_18.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_19.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_20.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_21.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_22.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_23.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_24.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_25.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_26.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_27.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_28.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_29.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_30.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_31.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_32.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_33.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_34.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_35.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_36.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_37.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_38.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_39.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_40.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_41.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_42.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_43.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_44.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_45.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_46.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_47.svg){.fragment width=100%}
+
+![](media/heap_sort/sort_48.svg){.fragment width=100%}
 :::
 
-## Heap sort: the code
+## Heap sort: code
 
 ```python
 def heap_sort(a, key=lambda x: x):

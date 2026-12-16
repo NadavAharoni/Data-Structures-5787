@@ -52,6 +52,14 @@
   background: #ffffff;
 }
 
+/* Slide text inside an .r-stack of figures, e.g. a line between two parts of a figure: top aligned, full width,
+   moved down with padding-top in % (of the stack's width, so it scales with the figures, which are as wide as the stack) */
+.reveal .r-stack > .stack-caption {
+  margin: 0 0 auto 0;
+  width: 100%;
+  text-align: center;
+}
+
 /* The button on slides with the class .fast-forward: jump to the last step of the animation */
 .reveal .fast-forward-button {
   position: absolute;

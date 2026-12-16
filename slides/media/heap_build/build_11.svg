@@ -9,7 +9,7 @@
 <line x1="125.0" y1="198" x2="62.5" y2="274" stroke="#1f3a68" stroke-width="2"/>
 <line x1="125.0" y1="198" x2="187.5" y2="274" stroke="#1f3a68" stroke-width="2"/>
 <line x1="375.0" y1="198" x2="312.5" y2="274" stroke="#1f3a68" stroke-width="2"/>
-<circle cx="500.0" cy="46" r="25" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<circle cx="500.0" cy="46" r="25" fill="#c8ead5" stroke="#1f3a68" stroke-width="1.5"/>
 <text x="500.0" y="54" text-anchor="middle" fill="#000000">10</text>
 <text x="529.0" y="27" font-size="16" fill="#999999">0</text>
 <circle cx="250.0" cy="122" r="25" fill="#c8ead5" stroke="#1f3a68" stroke-width="1.5"/>
@@ -40,7 +40,7 @@
 <text x="312.5" y="282" text-anchor="middle" fill="#000000">3</text>
 <text x="283.5" y="255" text-anchor="end" font-size="16" fill="#999999">9</text>
 <text x="230.0" y="364" text-anchor="middle" font-size="16" fill="#999999">0</text>
-<rect x="200.0" y="374" width="60" height="52" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<rect x="200.0" y="374" width="60" height="52" fill="#c8ead5" stroke="#1f3a68" stroke-width="1.5"/>
 <text x="230.0" y="408.0" text-anchor="middle" fill="#000000">10</text>
 <text x="290.0" y="364" text-anchor="middle" font-size="16" fill="#999999">1</text>
 <rect x="260.0" y="374" width="60" height="52" fill="#c8ead5" stroke="#1f3a68" stroke-width="1.5"/>

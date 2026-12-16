@@ -205,7 +205,7 @@ Nadav Aharoni
 </div>
 </div>
 
-  <p class="date">2026-12-03 13:48</p>
+  <p class="date">2026-12-16 13:59</p>
 </section>
 <section>
 <section id="introduction" class="title-slide slide level1 center">
@@ -2957,10 +2957,13 @@ T(n) \;\le\; 2n + T\!\left(\tfrac{3}{4}\,n\right) \;\le\; 2n \left(1 + \tfrac{3}
 <p>A heap is a regular array, in which we define a "parent-children" relationship between the items as follows:</p>
 <div class="r-stack">
 <p><img data-src="media/heap_list/list_00.svg" style="width:100.0%"></p>
-<p><img data-src="media/heap_list/list_01.svg" class="fragment" style="width:100.0%"></p>
-<p><img data-src="media/heap_list/list_02.svg" class="fragment" style="width:100.0%"></p>
-<p><img data-src="media/heap_list/list_03.svg" class="fragment" style="width:100.0%"></p>
-<p><img data-src="media/heap_list/list_04.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_list/list_01.svg" class="fragment" style="width:100.0%" data-fragment-index="1"></p>
+<p><img data-src="media/heap_list/list_02.svg" class="fragment" style="width:100.0%" data-fragment-index="2"></p>
+<p><img data-src="media/heap_list/list_03.svg" class="fragment" style="width:100.0%" data-fragment-index="3"></p>
+<p><img data-src="media/heap_list/list_04.svg" class="fragment" style="width:100.0%" data-fragment-index="4"></p>
+<div class="fragment stack-caption" data-fragment-index="4" style="padding-top: 10.5%">
+<p>Another way to look at it: a tree.</p>
+</div>
 </div>
 </section>
 <section id="binary-trees-terminology" class="slide level2">
@@ -2976,8 +2979,8 @@ T(n) \;\le\; 2n + T\!\left(\tfrac{3}{4}\,n\right) \;\le\; 2n \left(1 + \tfrac{3}
 <p><img data-src="media/heap_array/array_02.svg" class="fragment" style="width:100.0%"></p>
 </div>
 </section>
-<section id="a-tree-in-a-list-the-formulas" class="slide level2">
-<h2>A tree in a list: the formulas</h2>
+<section id="parent-and-child-indexes" class="slide level2">
+<h2>Parent and child indexes</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> parent(i):</span>
 <span id="cb31-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (i <span class="op">-</span> <span class="dv">1</span>) <span class="op">//</span> <span class="dv">2</span></span>
 <span id="cb31-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
@@ -2988,17 +2991,19 @@ T(n) \;\le\; 2n + T\!\left(\tfrac{3}{4}\,n\right) \;\le\; 2n \left(1 + \tfrac{3}
 <span id="cb31-8"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">2</span> <span class="op">*</span> i <span class="op">+</span> <span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>No links between the nodes, no extra memory: the tree is only a way of <strong>looking at</strong> the list.</p>
 </section>
-<section id="why-2i-1" class="slide level2 fast-forward">
-<h2>Why <span class="math inline">\(2i + 1\)</span>?</h2>
+<section id="why-are-these-formulas-correct" class="slide level2 fast-forward">
+<h2>Why are these formulas correct?</h2>
 <div class="r-stack">
-<p><img data-src="media/heap_why/why_00.svg" style="width:90.0%"></p>
-<p><img data-src="media/heap_why/why_01.svg" class="fragment" style="width:90.0%" data-fragment-index="1"></p>
-<p><img data-src="media/heap_why/why_02.svg" class="fragment" style="width:90.0%" data-fragment-index="2"></p>
+<p><img data-src="media/heap_children/children_00.svg" style="width:100.0%"></p>
+<p><img data-src="media/heap_children/children_01.svg" class="fragment" style="width:100.0%" data-fragment-index="1"></p>
+<p><img data-src="media/heap_children/children_02.svg" class="fragment" style="width:100.0%" data-fragment-index="2"></p>
+<p><img data-src="media/heap_children/children_03.svg" class="fragment" style="width:100.0%" data-fragment-index="3"></p>
 </div>
-<div class="fragment" data-fragment-index="2">
-<p><span class="math display">\[
-\text{left}(i) \;=\; \underbrace{2^{d+1} - 1}_{\text{level } d + 1 \text{ starts}} + \; 2p \;=\; 2\,(\underbrace{2^d - 1 + p}_{i}) + 1 \;=\; 2i + 1
-\]</span></p>
+<div class="fragment" data-fragment-index="3">
+<ul>
+<li>The <span class="math inline">\(i\)</span> items before <code>a[i]</code> have <span class="math inline">\(2i\)</span> children, <code>a[1]</code> ... <code>a[2i]</code>. Next come the children of <code>a[i]</code>: <code>a[2i + 1]</code> and <code>a[2i + 2]</code>.</li>
+<li><code>parent</code> goes back: <code>(2i + 1 - 1) // 2</code> and <code>(2i + 2 - 1) // 2</code> are both <code>i</code>.</li>
+</ul>
 </div>
 </section>
 <section id="the-height-of-the-tree" class="slide level2 fast-forward">
@@ -3031,6 +3036,68 @@ T(n) \;\le\; 2n + T\!\left(\tfrac{3}{4}\,n\right) \;\le\; 2n \left(1 + \tfrac{3}
 <span id="cb32-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">True</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>A <strong>min-heap</strong> is the same, upside down: every item is <span class="math inline">\(\le\)</span> its children, and <code>a[0]</code> is the smallest.</p>
 </section>
+<section id="build-a-heap-from-any-array" class="slide level2">
+<h2>Build a heap from any array</h2>
+<p>Assume for now that we have <code>sift_down(a, i, n)</code>: it fixes <code>a[i]</code>, if both of its subtrees are max-heaps.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> build_heap(a):</span>
+<span id="cb33-2"><a href="" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="bu">len</span>(a)</span>
+<span id="cb33-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n <span class="op">//</span> <span class="dv">2</span> <span class="op">-</span> <span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>):   <span class="co"># from the last parent back</span></span>
+<span id="cb33-4"><a href="" aria-hidden="true" tabindex="-1"></a>        sift_down(a, i, n)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
+<img data-src="media/heap_build_order/build_order_00.svg" style="width:68.0%" class="r-stretch"></section>
+<section id="sift-down-what-it-does" class="slide level2 fast-forward">
+<h2>Sift down: what it does</h2>
+<div class="r-stack">
+<p><img data-src="media/heap_sift_contract/sift_contract_00.svg" style="width:100.0%"></p>
+<p><img data-src="media/heap_sift_contract/sift_contract_01.svg" class="fragment" style="width:100.0%"></p>
+</div>
+<p><code>sift_down(a, i, n)</code> assumes that both subtrees of <code>a[i]</code> are max-heaps, and fixes the root, <code>a[i]</code>.</p>
+</section>
+<section id="same-functions-other-names" class="slide level2">
+<h2>Same functions, other names</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>moves one item down</th>
+<th>builds a heap</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>this course</td>
+<td><code>sift_down</code></td>
+<td><code>build_heap</code></td>
+</tr>
+<tr class="even">
+<td>Cormen et al., <em>Introduction to Algorithms</em></td>
+<td>MAX-HEAPIFY</td>
+<td>BUILD-MAX-HEAP</td>
+</tr>
+<tr class="odd">
+<td>Wikipedia, "Heapsort"</td>
+<td><code>siftDown</code></td>
+<td><code>heapify</code></td>
+</tr>
+<tr class="even">
+<td>Python's <code>heapq</code> (a min-heap)</td>
+<td><code>_siftup</code> (internal)</td>
+<td><code>heapify</code></td>
+</tr>
+<tr class="odd">
+<td>Nadav Aharoni</td>
+<td><code>fix_heap_root</code></td>
+<td><code>build_heap</code></td>
+</tr>
+</tbody>
+</table>
+<p><span class="small">Careful: <code>heapq._siftup</code> moves the item <strong>down</strong>, toward the leaves.</span></p>
+</section>
 <section id="sift-down-step-by-step" class="slide level2 fast-forward">
 <h2>Sift down: step by step</h2>
 <div class="r-stack">
@@ -3041,40 +3108,40 @@ T(n) \;\le\; 2n + T\!\left(\tfrac{3}{4}\,n\right) \;\le\; 2n \left(1 + \tfrac{3}
 <p><img data-src="media/heap_sift_down/sift_down_04.svg" class="fragment" style="width:100.0%"></p>
 </div>
 </section>
-<section id="sift-down-the-code" class="slide level2">
-<h2>Sift down: the code</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sift_down(a, i, n, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span>
-<span id="cb33-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""a[0:n] is a max-heap, except that a[i] may be too small.</span></span>
-<span id="cb33-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co">    Swap a[i] with its larger child until a[0:n] is a max-heap."""</span></span>
-<span id="cb33-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="va">True</span>:</span>
-<span id="cb33-5"><a href="" aria-hidden="true" tabindex="-1"></a>        largest <span class="op">=</span> i</span>
-<span id="cb33-6"><a href="" aria-hidden="true" tabindex="-1"></a>        l, r <span class="op">=</span> left(i), right(i)</span>
-<span id="cb33-7"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> l <span class="op">&lt;</span> n <span class="kw">and</span> key(a[l]) <span class="op">&gt;</span> key(a[largest]):</span>
-<span id="cb33-8"><a href="" aria-hidden="true" tabindex="-1"></a>            largest <span class="op">=</span> l</span>
-<span id="cb33-9"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> r <span class="op">&lt;</span> n <span class="kw">and</span> key(a[r]) <span class="op">&gt;</span> key(a[largest]):</span>
-<span id="cb33-10"><a href="" aria-hidden="true" tabindex="-1"></a>            largest <span class="op">=</span> r</span>
-<span id="cb33-11"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> largest <span class="op">==</span> i:             <span class="co"># a[i] &gt;= its children: done</span></span>
-<span id="cb33-12"><a href="" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span></span>
-<span id="cb33-13"><a href="" aria-hidden="true" tabindex="-1"></a>        a[i], a[largest] <span class="op">=</span> a[largest], a[i]</span>
-<span id="cb33-14"><a href="" aria-hidden="true" tabindex="-1"></a>        i <span class="op">=</span> largest</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="sift-down-code" class="slide level2">
+<h2>Sift down: code</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sift_down(a, i, n, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span>
+<span id="cb34-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""a[0:n] is a max-heap, except that a[i] may be too small.</span></span>
+<span id="cb34-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co">    Swap a[i] with its larger child until a[0:n] is a max-heap."""</span></span>
+<span id="cb34-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="va">True</span>:</span>
+<span id="cb34-5"><a href="" aria-hidden="true" tabindex="-1"></a>        largest <span class="op">=</span> i</span>
+<span id="cb34-6"><a href="" aria-hidden="true" tabindex="-1"></a>        l, r <span class="op">=</span> left(i), right(i)</span>
+<span id="cb34-7"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> l <span class="op">&lt;</span> n <span class="kw">and</span> key(a[l]) <span class="op">&gt;</span> key(a[largest]):</span>
+<span id="cb34-8"><a href="" aria-hidden="true" tabindex="-1"></a>            largest <span class="op">=</span> l</span>
+<span id="cb34-9"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> r <span class="op">&lt;</span> n <span class="kw">and</span> key(a[r]) <span class="op">&gt;</span> key(a[largest]):</span>
+<span id="cb34-10"><a href="" aria-hidden="true" tabindex="-1"></a>            largest <span class="op">=</span> r</span>
+<span id="cb34-11"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> largest <span class="op">==</span> i:             <span class="co"># a[i] &gt;= its children: done</span></span>
+<span id="cb34-12"><a href="" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span></span>
+<span id="cb34-13"><a href="" aria-hidden="true" tabindex="-1"></a>        a[i], a[largest] <span class="op">=</span> a[largest], a[i]</span>
+<span id="cb34-14"><a href="" aria-hidden="true" tabindex="-1"></a>        i <span class="op">=</span> largest</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Why the <strong>larger</strong> child? It becomes the parent of the other child.</p>
 </section>
 <section id="sift-down-how-many-steps" class="slide level2">
 <h2>Sift down: how many steps?</h2>
 
-<img data-src="media/heap_sift_path/sift_path_00.svg" style="width:100.0%" class="r-stretch"><p><span class="math inline">\(O(\log n)\)</span>. <span class="small">Textbooks call it <strong>heapify</strong>. Python's <code>heapq.heapify</code> is something else: it builds a whole heap.</span></p>
+<img data-src="media/heap_sift_path/sift_path_00.svg" style="width:100.0%" class="r-stretch"><p><span class="math inline">\(O(\log n)\)</span>. <span class="small">* Textbooks call it <strong>heapify</strong>. Python's <code>heapq.heapify</code> is something else: it builds a whole heap.</span></p>
 </section>
 <section id="build-a-heap" class="slide level2">
-<h2>Build a heap</h2>
+<h2>Build a heap *</h2>
 
 <img data-src="media/heap_build_order/build_order_00.svg" style="width:100.0%" class="r-stretch"></section>
-<section id="build-a-heap-the-code" class="slide level2">
-<h2>Build a heap: the code</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> build_heap(a, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span>
-<span id="cb34-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Turn the list a into a max-heap, in place."""</span></span>
-<span id="cb34-3"><a href="" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="bu">len</span>(a)</span>
-<span id="cb34-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n <span class="op">//</span> <span class="dv">2</span> <span class="op">-</span> <span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>):   <span class="co"># from the last parent</span></span>
-<span id="cb34-5"><a href="" aria-hidden="true" tabindex="-1"></a>        sift_down(a, i, n, key)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="build-a-heap-code" class="slide level2">
+<h2>Build a heap: code</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> build_heap(a, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span>
+<span id="cb35-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Turn the list a into a max-heap, in place."""</span></span>
+<span id="cb35-3"><a href="" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="bu">len</span>(a)</span>
+<span id="cb35-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n <span class="op">//</span> <span class="dv">2</span> <span class="op">-</span> <span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>):   <span class="co"># from the last parent</span></span>
+<span id="cb35-5"><a href="" aria-hidden="true" tabindex="-1"></a>        sift_down(a, i, n, key)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>When we reach <code>a[i]</code>, both of its subtrees are already max-heaps: just what <code>sift_down</code> needs.</p>
 </section>
 <section id="build-a-heap-step-by-step" class="slide level2 fast-forward">
@@ -3120,14 +3187,15 @@ T(n) \;\le\; 2n + T\!\left(\tfrac{3}{4}\,n\right) \;\le\; 2n \left(1 + \tfrac{3}
 <h1>Heap sort</h1>
 
 </section>
-<section id="heap-sort-the-idea" class="slide level2 fast-forward">
-<h2>Heap sort: the idea</h2>
+<section id="heap-sort-idea" class="slide level2 fast-forward">
+<h2>Heap sort: idea</h2>
 <div class="r-stack">
 <p><img data-src="media/heap_sort_idea/sort_idea_00.svg" style="width:100.0%"></p>
 <p><img data-src="media/heap_sort_idea/sort_idea_01.svg" class="fragment" style="width:100.0%"></p>
 <p><img data-src="media/heap_sort_idea/sort_idea_02.svg" class="fragment" style="width:100.0%"></p>
 <p><img data-src="media/heap_sort_idea/sort_idea_03.svg" class="fragment" style="width:100.0%"></p>
 <p><img data-src="media/heap_sort_idea/sort_idea_04.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort_idea/sort_idea_05.svg" class="fragment" style="width:100.0%"></p>
 </div>
 </section>
 <section id="heap-sort-step-by-step" class="slide level2 fast-forward">
@@ -3152,16 +3220,46 @@ T(n) \;\le\; 2n + T\!\left(\tfrac{3}{4}\,n\right) \;\le\; 2n \left(1 + \tfrac{3}
 <p><img data-src="media/heap_sort/sort_16.svg" class="fragment" style="width:100.0%"></p>
 <p><img data-src="media/heap_sort/sort_17.svg" class="fragment" style="width:100.0%"></p>
 <p><img data-src="media/heap_sort/sort_18.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_19.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_20.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_21.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_22.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_23.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_24.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_25.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_26.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_27.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_28.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_29.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_30.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_31.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_32.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_33.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_34.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_35.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_36.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_37.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_38.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_39.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_40.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_41.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_42.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_43.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_44.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_45.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_46.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_47.svg" class="fragment" style="width:100.0%"></p>
+<p><img data-src="media/heap_sort/sort_48.svg" class="fragment" style="width:100.0%"></p>
 </div>
 </section>
-<section id="heap-sort-the-code" class="slide level2">
-<h2>Heap sort: the code</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> heap_sort(a, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span>
-<span id="cb35-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Sort a in place."""</span></span>
-<span id="cb35-3"><a href="" aria-hidden="true" tabindex="-1"></a>    build_heap(a, key)</span>
-<span id="cb35-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> end <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(a) <span class="op">-</span> <span class="dv">1</span>, <span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>):</span>
-<span id="cb35-5"><a href="" aria-hidden="true" tabindex="-1"></a>        a[<span class="dv">0</span>], a[end] <span class="op">=</span> a[end], a[<span class="dv">0</span>]   <span class="co"># the largest: to its final place</span></span>
-<span id="cb35-6"><a href="" aria-hidden="true" tabindex="-1"></a>        sift_down(a, <span class="dv">0</span>, end, key)     <span class="co"># the heap is now a[0:end]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="heap-sort-code" class="slide level2">
+<h2>Heap sort: code</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> heap_sort(a, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span>
+<span id="cb36-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Sort a in place."""</span></span>
+<span id="cb36-3"><a href="" aria-hidden="true" tabindex="-1"></a>    build_heap(a, key)</span>
+<span id="cb36-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> end <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(a) <span class="op">-</span> <span class="dv">1</span>, <span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>):</span>
+<span id="cb36-5"><a href="" aria-hidden="true" tabindex="-1"></a>        a[<span class="dv">0</span>], a[end] <span class="op">=</span> a[end], a[<span class="dv">0</span>]   <span class="co"># the largest: to its final place</span></span>
+<span id="cb36-6"><a href="" aria-hidden="true" tabindex="-1"></a>        sift_down(a, <span class="dv">0</span>, end, key)     <span class="co"># the heap is now a[0:end]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>sift_down(a, 0, end, key)</code>: the heap is <code>a[0:end]</code>; the sorted part <code>a[end:]</code> is not touched.</p>
 </section>
 <section id="heap-sort-running-time" class="slide level2">
@@ -3180,9 +3278,9 @@ T(n) \;\le\; 2n + T\!\left(\tfrac{3}{4}\,n\right) \;\le\; 2n \left(1 + \tfrac{3}
 <li><strong>Memory</strong>: in place, no recursion: <span class="math inline">\(\Theta(1)\)</span> extra memory.</li>
 <li><strong>Not stable</strong>: the swaps move items over long distances.</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> [(<span class="dv">1</span>, <span class="st">"a"</span>), (<span class="dv">1</span>, <span class="st">"b"</span>), (<span class="dv">0</span>, <span class="st">"c"</span>)]</span>
-<span id="cb36-2"><a href="" aria-hidden="true" tabindex="-1"></a>heap_sort(a, key<span class="op">=</span><span class="kw">lambda</span> r: r[<span class="dv">0</span>])</span>
-<span id="cb36-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a)        <span class="co"># [(0, 'c'), (1, 'b'), (1, 'a')]: 'b' is now before 'a'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> [(<span class="dv">1</span>, <span class="st">"a"</span>), (<span class="dv">1</span>, <span class="st">"b"</span>), (<span class="dv">0</span>, <span class="st">"c"</span>)]</span>
+<span id="cb37-2"><a href="" aria-hidden="true" tabindex="-1"></a>heap_sort(a, key<span class="op">=</span><span class="kw">lambda</span> r: r[<span class="dv">0</span>])</span>
+<span id="cb37-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a)        <span class="co"># [(0, 'c'), (1, 'b'), (1, 'a')]: 'b' is now before 'a'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="sorting-summary" class="slide level2">
 <h2>Sorting: summary</h2>
@@ -3363,21 +3461,21 @@ n! \ge \left(\tfrac{n}{2}\right)^{n/2} \;\Longrightarrow\; \log_2 n! \;\ge\; \tf
 </section>
 <section id="push-and-pop-the-code" class="slide level2">
 <h2>Push and pop: the code</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sift_up(a, i, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span>
-<span id="cb37-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""a is a max-heap, except that a[i] may be larger than its parent."""</span></span>
-<span id="cb37-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> i <span class="op">&gt;</span> <span class="dv">0</span> <span class="kw">and</span> key(a[i]) <span class="op">&gt;</span> key(a[parent(i)]):</span>
-<span id="cb37-4"><a href="" aria-hidden="true" tabindex="-1"></a>        a[i], a[parent(i)] <span class="op">=</span> a[parent(i)], a[i]</span>
-<span id="cb37-5"><a href="" aria-hidden="true" tabindex="-1"></a>        i <span class="op">=</span> parent(i)</span>
-<span id="cb37-6"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> heap_push(a, item, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span>
-<span id="cb37-8"><a href="" aria-hidden="true" tabindex="-1"></a>    a.append(item)</span>
-<span id="cb37-9"><a href="" aria-hidden="true" tabindex="-1"></a>    sift_up(a, <span class="bu">len</span>(a) <span class="op">-</span> <span class="dv">1</span>, key)</span>
-<span id="cb37-10"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-11"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> heap_pop(a, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span>
-<span id="cb37-12"><a href="" aria-hidden="true" tabindex="-1"></a>    a[<span class="dv">0</span>], a[<span class="op">-</span><span class="dv">1</span>] <span class="op">=</span> a[<span class="op">-</span><span class="dv">1</span>], a[<span class="dv">0</span>]        <span class="co"># the largest goes to the end</span></span>
-<span id="cb37-13"><a href="" aria-hidden="true" tabindex="-1"></a>    largest <span class="op">=</span> a.pop()</span>
-<span id="cb37-14"><a href="" aria-hidden="true" tabindex="-1"></a>    sift_down(a, <span class="dv">0</span>, <span class="bu">len</span>(a), key)</span>
-<span id="cb37-15"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> largest</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sift_up(a, i, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span>
+<span id="cb38-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""a is a max-heap, except that a[i] may be larger than its parent."""</span></span>
+<span id="cb38-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> i <span class="op">&gt;</span> <span class="dv">0</span> <span class="kw">and</span> key(a[i]) <span class="op">&gt;</span> key(a[parent(i)]):</span>
+<span id="cb38-4"><a href="" aria-hidden="true" tabindex="-1"></a>        a[i], a[parent(i)] <span class="op">=</span> a[parent(i)], a[i]</span>
+<span id="cb38-5"><a href="" aria-hidden="true" tabindex="-1"></a>        i <span class="op">=</span> parent(i)</span>
+<span id="cb38-6"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> heap_push(a, item, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span>
+<span id="cb38-8"><a href="" aria-hidden="true" tabindex="-1"></a>    a.append(item)</span>
+<span id="cb38-9"><a href="" aria-hidden="true" tabindex="-1"></a>    sift_up(a, <span class="bu">len</span>(a) <span class="op">-</span> <span class="dv">1</span>, key)</span>
+<span id="cb38-10"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-11"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> heap_pop(a, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span>
+<span id="cb38-12"><a href="" aria-hidden="true" tabindex="-1"></a>    a[<span class="dv">0</span>], a[<span class="op">-</span><span class="dv">1</span>] <span class="op">=</span> a[<span class="op">-</span><span class="dv">1</span>], a[<span class="dv">0</span>]        <span class="co"># the largest goes to the end</span></span>
+<span id="cb38-13"><a href="" aria-hidden="true" tabindex="-1"></a>    largest <span class="op">=</span> a.pop()</span>
+<span id="cb38-14"><a href="" aria-hidden="true" tabindex="-1"></a>    sift_down(a, <span class="dv">0</span>, <span class="bu">len</span>(a), key)</span>
+<span id="cb38-15"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> largest</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="heaps-summary" class="slide level2">
 <h2>Heaps: summary</h2>
@@ -3419,36 +3517,36 @@ n! \ge \left(\tfrac{n}{2}\right)^{n/2} \;\Longrightarrow\; \log_2 n! \;\ge\; \tf
 <section id="in-python-heapq" class="slide level2">
 <h2>In Python: <code>heapq</code></h2>
 <p><code>heapq</code> uses a <strong>min-heap</strong> in a list: <code>h[0]</code> is the <strong>smallest</strong> item.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> heapq</span>
-<span id="cb38-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-3"><a href="" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> []</span>
-<span id="cb38-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x <span class="kw">in</span> [<span class="dv">5</span>, <span class="dv">12</span>, <span class="dv">3</span>, <span class="dv">8</span>, <span class="dv">20</span>, <span class="dv">1</span>]:</span>
-<span id="cb38-5"><a href="" aria-hidden="true" tabindex="-1"></a>    heapq.heappush(h, x)</span>
-<span id="cb38-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(h, h[<span class="dv">0</span>])                                <span class="co"># [1, 8, 3, 12, 20, 5] 1</span></span>
-<span id="cb38-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([heapq.heappop(h) <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">6</span>)])   <span class="co"># [1, 3, 5, 8, 12, 20]</span></span>
-<span id="cb38-8"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-9"><a href="" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> [<span class="dv">6</span>, <span class="dv">3</span>, <span class="dv">9</span>, <span class="dv">1</span>, <span class="dv">8</span>, <span class="dv">2</span>, <span class="dv">7</span>, <span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">10</span>]</span>
-<span id="cb38-10"><a href="" aria-hidden="true" tabindex="-1"></a>heapq.heapify(a)            <span class="co"># build_heap, in place: Theta(n)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> heapq</span>
+<span id="cb39-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-3"><a href="" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> []</span>
+<span id="cb39-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x <span class="kw">in</span> [<span class="dv">5</span>, <span class="dv">12</span>, <span class="dv">3</span>, <span class="dv">8</span>, <span class="dv">20</span>, <span class="dv">1</span>]:</span>
+<span id="cb39-5"><a href="" aria-hidden="true" tabindex="-1"></a>    heapq.heappush(h, x)</span>
+<span id="cb39-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(h, h[<span class="dv">0</span>])                                <span class="co"># [1, 8, 3, 12, 20, 5] 1</span></span>
+<span id="cb39-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([heapq.heappop(h) <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">6</span>)])   <span class="co"># [1, 3, 5, 8, 12, 20]</span></span>
+<span id="cb39-8"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-9"><a href="" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> [<span class="dv">6</span>, <span class="dv">3</span>, <span class="dv">9</span>, <span class="dv">1</span>, <span class="dv">8</span>, <span class="dv">2</span>, <span class="dv">7</span>, <span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">10</span>]</span>
+<span id="cb39-10"><a href="" aria-hidden="true" tabindex="-1"></a>heapq.heapify(a)            <span class="co"># build_heap, in place: Theta(n)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>For a max-heap, push <code>-x</code>, and take the minus back off after the pop.</p>
 </section>
 <section id="heapq-priorities" class="slide level2">
 <h2><code>heapq</code>: priorities</h2>
 <p><code>heapq</code> has no <code>key</code> parameter: push tuples, <code>(priority, item)</code>. Tuples compare by their first item, then the next.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="" aria-hidden="true" tabindex="-1"></a>tasks <span class="op">=</span> []</span>
-<span id="cb39-2"><a href="" aria-hidden="true" tabindex="-1"></a>heapq.heappush(tasks, (<span class="dv">2</span>, <span class="st">"write the report"</span>))</span>
-<span id="cb39-3"><a href="" aria-hidden="true" tabindex="-1"></a>heapq.heappush(tasks, (<span class="dv">1</span>, <span class="st">"fix the server"</span>))</span>
-<span id="cb39-4"><a href="" aria-hidden="true" tabindex="-1"></a>heapq.heappush(tasks, (<span class="dv">3</span>, <span class="st">"answer emails"</span>))</span>
-<span id="cb39-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> tasks:</span>
-<span id="cb39-6"><a href="" aria-hidden="true" tabindex="-1"></a>    priority, name <span class="op">=</span> heapq.heappop(tasks)</span>
-<span id="cb39-7"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(priority, name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="" aria-hidden="true" tabindex="-1"></a>tasks <span class="op">=</span> []</span>
+<span id="cb40-2"><a href="" aria-hidden="true" tabindex="-1"></a>heapq.heappush(tasks, (<span class="dv">2</span>, <span class="st">"write the report"</span>))</span>
+<span id="cb40-3"><a href="" aria-hidden="true" tabindex="-1"></a>heapq.heappush(tasks, (<span class="dv">1</span>, <span class="st">"fix the server"</span>))</span>
+<span id="cb40-4"><a href="" aria-hidden="true" tabindex="-1"></a>heapq.heappush(tasks, (<span class="dv">3</span>, <span class="st">"answer emails"</span>))</span>
+<span id="cb40-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> tasks:</span>
+<span id="cb40-6"><a href="" aria-hidden="true" tabindex="-1"></a>    priority, name <span class="op">=</span> heapq.heappop(tasks)</span>
+<span id="cb40-7"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(priority, name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <pre><code>1 fix the server
 2 write the report
 3 answer emails</code></pre>
 </section>
 <section id="heapq-the-k-smallest" class="slide level2">
 <h2><code>heapq</code>: the <span class="math inline">\(k\)</span> smallest</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="" aria-hidden="true" tabindex="-1"></a>heapq.nsmallest(<span class="dv">3</span>, scientists, key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">2</span>])   <span class="co"># Galilei, Newton, Faraday</span></span>
-<span id="cb41-2"><a href="" aria-hidden="true" tabindex="-1"></a>heapq.nlargest(<span class="dv">3</span>, scientists, key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">2</span>])    <span class="co"># Sagan, Hawking, Franklin</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="" aria-hidden="true" tabindex="-1"></a>heapq.nsmallest(<span class="dv">3</span>, scientists, key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">2</span>])   <span class="co"># Galilei, Newton, Faraday</span></span>
+<span id="cb42-2"><a href="" aria-hidden="true" tabindex="-1"></a>heapq.nlargest(<span class="dv">3</span>, scientists, key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">2</span>])    <span class="co"># Sagan, Hawking, Franklin</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The 3 earliest scientists, without sorting the whole list. These do take a <code>key</code>.</p>
 </section>
 <section id="merging-k-sorted-lists" class="slide level2 fast-forward">
@@ -3470,18 +3568,18 @@ n! \ge \left(\tfrac{n}{2}\right)^{n/2} \;\Longrightarrow\; \log_2 n! \;\ge\; \tf
 </section>
 <section id="merging-k-sorted-lists-the-code" class="slide level2">
 <h2>Merging <span class="math inline">\(k\)</span> sorted lists: the code</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> merge_k(lists, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span>
-<span id="cb42-2"><a href="" aria-hidden="true" tabindex="-1"></a>    heap <span class="op">=</span> []                  <span class="co"># (key, list number, index in the list)</span></span>
-<span id="cb42-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j, lst <span class="kw">in</span> <span class="bu">enumerate</span>(lists):</span>
-<span id="cb42-4"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> lst:</span>
-<span id="cb42-5"><a href="" aria-hidden="true" tabindex="-1"></a>            heapq.heappush(heap, (key(lst[<span class="dv">0</span>]), j, <span class="dv">0</span>))</span>
-<span id="cb42-6"><a href="" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> []</span>
-<span id="cb42-7"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> heap:</span>
-<span id="cb42-8"><a href="" aria-hidden="true" tabindex="-1"></a>        _, j, i <span class="op">=</span> heapq.heappop(heap)   <span class="co"># the smallest first item</span></span>
-<span id="cb42-9"><a href="" aria-hidden="true" tabindex="-1"></a>        result.append(lists[j][i])</span>
-<span id="cb42-10"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> i <span class="op">+</span> <span class="dv">1</span> <span class="op">&lt;</span> <span class="bu">len</span>(lists[j]):       <span class="co"># its list's next item joins</span></span>
-<span id="cb42-11"><a href="" aria-hidden="true" tabindex="-1"></a>            heapq.heappush(heap, (key(lists[j][i <span class="op">+</span> <span class="dv">1</span>]), j, i <span class="op">+</span> <span class="dv">1</span>))</span>
-<span id="cb42-12"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> result</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> merge_k(lists, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span>
+<span id="cb43-2"><a href="" aria-hidden="true" tabindex="-1"></a>    heap <span class="op">=</span> []                  <span class="co"># (key, list number, index in the list)</span></span>
+<span id="cb43-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j, lst <span class="kw">in</span> <span class="bu">enumerate</span>(lists):</span>
+<span id="cb43-4"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> lst:</span>
+<span id="cb43-5"><a href="" aria-hidden="true" tabindex="-1"></a>            heapq.heappush(heap, (key(lst[<span class="dv">0</span>]), j, <span class="dv">0</span>))</span>
+<span id="cb43-6"><a href="" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> []</span>
+<span id="cb43-7"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> heap:</span>
+<span id="cb43-8"><a href="" aria-hidden="true" tabindex="-1"></a>        _, j, i <span class="op">=</span> heapq.heappop(heap)   <span class="co"># the smallest first item</span></span>
+<span id="cb43-9"><a href="" aria-hidden="true" tabindex="-1"></a>        result.append(lists[j][i])</span>
+<span id="cb43-10"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> i <span class="op">+</span> <span class="dv">1</span> <span class="op">&lt;</span> <span class="bu">len</span>(lists[j]):       <span class="co"># its list's next item joins</span></span>
+<span id="cb43-11"><a href="" aria-hidden="true" tabindex="-1"></a>            heapq.heappush(heap, (key(lists[j][i <span class="op">+</span> <span class="dv">1</span>]), j, i <span class="op">+</span> <span class="dv">1</span>))</span>
+<span id="cb43-12"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> result</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The list number <code>j</code> breaks ties, so two items are never compared themselves.</p>
 </section>
 <section id="merging-k-lists-the-cost" class="slide level2">
@@ -3496,7 +3594,7 @@ n! \ge \left(\tfrac{n}{2}\right)^{n/2} \;\Longrightarrow\; \log_2 n! \;\ge\; \tf
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>Data Structures · updated 2026-12-03 13:48</p>
+<p>Data Structures · updated 2026-12-16 13:59</p>
 </div>
 </div></div>
 

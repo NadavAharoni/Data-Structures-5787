@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="396" viewBox="90 0 820 396" font-family="Consolas, monospace" font-size="24">
+<rect x="90" width="820" height="396" fill="#ffffff"/>
+<rect x="140.0" y="124" width="60" height="52" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="170.0" y="157.0" text-anchor="middle" font-size="20" fill="#000000">a[0]</text>
+<rect x="200.0" y="124" width="60" height="52" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="230.0" y="157.0" text-anchor="middle" font-size="20" fill="#000000">a[1]</text>
+<rect x="260.0" y="124" width="60" height="52" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="290.0" y="157.0" text-anchor="middle" font-size="20" fill="#000000">a[2]</text>
+<rect x="320.0" y="124" width="60" height="52" fill="#dbe6f6" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="350.0" y="157.0" text-anchor="middle" font-size="20" fill="#000000">a[3]</text>
+<rect x="380.0" y="124" width="60" height="52" fill="#ffd27f" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="410.0" y="157.0" text-anchor="middle" font-size="20" fill="#000000">a[4]</text>
+<rect x="440.0" y="124" width="60" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="470.0" y="157.0" text-anchor="middle" font-size="20" fill="#000000">a[5]</text>
+<rect x="500.0" y="124" width="60" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="530.0" y="157.0" text-anchor="middle" font-size="20" fill="#000000">a[6]</text>
+<rect x="560.0" y="124" width="60" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="590.0" y="157.0" text-anchor="middle" font-size="20" fill="#000000">a[7]</text>
+<rect x="620.0" y="124" width="60" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="650.0" y="157.0" text-anchor="middle" font-size="20" fill="#000000">a[8]</text>
+<rect x="680.0" y="124" width="60" height="52" fill="#c8ead5" stroke="#2e8b57" stroke-width="4"/>
+<text x="710.0" y="157.0" text-anchor="middle" font-size="20" fill="#000000">a[9]</text>
+<rect x="740.0" y="124" width="60" height="52" fill="#c8ead5" stroke="#2e8b57" stroke-width="4"/>
+<text x="770.0" y="157.0" text-anchor="middle" font-size="20" fill="#000000">a[10]</text>
+<rect x="800.0" y="124" width="60" height="52" fill="#ffffff" stroke="#1f3a68" stroke-width="1.5"/>
+<text x="830.0" y="157.0" text-anchor="middle" font-size="20" fill="#000000">a[11]</text>
+<path d="M 162.0 180 C 162.0 232, 230.0 232, 230.0 186" fill="none" stroke="#c3cbd8" stroke-width="2.5"/>
+<path d="M 230.0 180 L 224.0 191 L 236.0 191 Z" fill="#c3cbd8"/>
+<path d="M 178.0 180 C 178.0 254, 290.0 254, 290.0 186" fill="none" stroke="#c3cbd8" stroke-width="2.5"/>
+<path d="M 290.0 180 L 284.0 191 L 296.0 191 Z" fill="#c3cbd8"/>
+<path d="M 222.0 180 C 222.0 254, 350.0 254, 350.0 186" fill="none" stroke="#c3cbd8" stroke-width="2.5"/>
+<path d="M 350.0 180 L 344.0 191 L 356.0 191 Z" fill="#c3cbd8"/>
+<path d="M 238.0 180 C 238.0 276, 410.0 276, 410.0 186" fill="none" stroke="#c3cbd8" stroke-width="2.5"/>
+<path d="M 410.0 180 L 404.0 191 L 416.0 191 Z" fill="#c3cbd8"/>
+<path d="M 282.0 180 C 282.0 276, 470.0 276, 470.0 186" fill="none" stroke="#c3cbd8" stroke-width="2.5"/>
+<path d="M 470.0 180 L 464.0 191 L 476.0 191 Z" fill="#c3cbd8"/>
+<path d="M 298.0 180 C 298.0 298, 530.0 298, 530.0 186" fill="none" stroke="#c3cbd8" stroke-width="2.5"/>
+<path d="M 530.0 180 L 524.0 191 L 536.0 191 Z" fill="#c3cbd8"/>
+<path d="M 342.0 180 C 342.0 298, 590.0 298, 590.0 186" fill="none" stroke="#c3cbd8" stroke-width="2.5"/>
+<path d="M 590.0 180 L 584.0 191 L 596.0 191 Z" fill="#c3cbd8"/>
+<path d="M 358.0 180 C 358.0 320, 650.0 320, 650.0 186" fill="none" stroke="#c3cbd8" stroke-width="2.5"/>
+<path d="M 650.0 180 L 644.0 191 L 656.0 191 Z" fill="#c3cbd8"/>
+<path d="M 402.0 180 C 402.0 320, 710.0 320, 710.0 186" fill="none" stroke="#2e8b57" stroke-width="2.5"/>
+<path d="M 710.0 180 L 704.0 191 L 716.0 191 Z" fill="#2e8b57"/>
+<path d="M 418.0 180 C 418.0 342, 770.0 342, 770.0 186" fill="none" stroke="#2e8b57" stroke-width="2.5"/>
+<path d="M 770.0 180 L 764.0 191 L 776.0 191 Z" fill="#2e8b57"/>
+<path d="M 144.0 104 L 144.0 96 L 376.0 96 L 376.0 104" fill="none" stroke="#1f3a68" stroke-width="2"/>
+<text x="260.0" y="88" text-anchor="middle" font-size="20" fill="#1f3a68">4 items before a[4]</text>
+<path d="M 204.0 56 L 204.0 48 L 676.0 48 L 676.0 56" fill="none" stroke="#1f3a68" stroke-width="2"/>
+<text x="440.0" y="40" text-anchor="middle" font-size="20" fill="#1f3a68">their children: 8 items</text>
+<text x="500.0" y="380" text-anchor="middle" font-size="22" fill="#1f3a68">Next come the children of a[4]: a[9] = a[2·4+1], a[10] = a[2·4+2].</text>
+</svg>
