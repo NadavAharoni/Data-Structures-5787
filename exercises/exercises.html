@@ -183,6 +183,11 @@ window.Quarto = {
   <li><a href="#תרגיל-36-מערך-שגדל" id="toc-תרגיל-36-מערך-שגדל" class="nav-link" data-scroll-target="#תרגיל-36-מערך-שגדל">תרגיל 36 – מערך שגדל</a></li>
   <li><a href="#תרגיל-37-רשימה-מקושרת-מחיקה-והיפוך" id="toc-תרגיל-37-רשימה-מקושרת-מחיקה-והיפוך" class="nav-link" data-scroll-target="#תרגיל-37-רשימה-מקושרת-מחיקה-והיפוך">תרגיל 37 – רשימה מקושרת: מחיקה והיפוך</a></li>
   </ul></li>
+  <li><a href="#מחסניות-ותורים" id="toc-מחסניות-ותורים" class="nav-link" data-scroll-target="#מחסניות-ותורים">מחסניות ותורים</a>
+  <ul class="collapse">
+  <li><a href="#תרגיל-38-חישוב-ביטוי-בעזרת-מחסנית" id="toc-תרגיל-38-חישוב-ביטוי-בעזרת-מחסנית" class="nav-link" data-scroll-target="#תרגיל-38-חישוב-ביטוי-בעזרת-מחסנית">תרגיל 38 – חישוב ביטוי בעזרת מחסנית</a></li>
+  <li><a href="#תרגיל-39-חוצץ-מעגלי" id="toc-תרגיל-39-חוצץ-מעגלי" class="nav-link" data-scroll-target="#תרגיל-39-חוצץ-מעגלי">תרגיל 39 – חוצץ מעגלי</a></li>
+  </ul></li>
   </ul>
 </nav>
 </div>
@@ -1352,6 +1357,76 @@ False
 <span id="cb128-7"><a href="#cb128-7" aria-hidden="true" tabindex="-1"></a>numbers.show()</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
 <p>הריצי, והסבירי בעזרת הפלט: לאן הלך הערך 30? איזו שורה ב-<code>delete_after</code> מונעת את הבעיה?</p></li>
 <li><p>מה זמן הריצה של <code>remove</code> ושל <code>reverse</code>, וכמה זיכרון נוסף צריכה <code>reverse</code>?</p></li>
+</ol>
+</section>
+</section>
+<section id="מחסניות-ותורים" class="level1">
+<h1>מחסניות ותורים</h1>
+<section id="תרגיל-38-חישוב-ביטוי-בעזרת-מחסנית" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-38-חישוב-ביטוי-בעזרת-מחסנית">תרגיל 38 – חישוב ביטוי בעזרת מחסנית</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex38.docx</code> (או <code>ex38.md</code>). את הקוד בקובץ <code>ex38.py</code>. את הפלט בקובץ <code>ex38_output.txt</code>.</p>
+<p>בכתיב postfix (כתיב סופי) הפעולה נכתבת אחרי שני המספרים שלה. למשל, הביטוי <code dir="ltr">3 4 + 2 <em></em></code><em> הוא <code dir="ltr">(3 + 4) </code></em><code dir="ltr"> 2</code>. כתיב כזה אינו צריך סוגריים.</p>
+<p>מחשבים אותו בעזרת מחסנית: עוברים על הביטוי משמאל לימין. מספר נכנס למחסנית. פעולה מוציאה מהמחסנית שני מספרים, ומכניסה את התוצאה.</p>
+<ol type="1">
+<li><p>כתבי את הפונקציה הבאה. הביטוי מכיל מספרים שלמים ואת הפעולות <code dir="ltr">+ - *</code>, מופרדים ברווחים. השתמשי במחלקה <code>ArrayStack</code> מהקובץ <code>code/stacks_queues.py</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb129"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb129-1"><a href="#cb129-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> evaluate(expression):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>אחרי כל איבר בביטוי הפונקציה מדפיסה את האיבר ואת תוכן המחסנית, ובסוף מחזירה את התוצאה.</p></li>
+<li><p>הריצי את הקוד הבא:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb130"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb130-1"><a href="#cb130-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> expression <span class="kw">in</span> [<span class="st">"3 4 + 2 *"</span>, <span class="st">"10 2 3 * -"</span>]:</span>
+<span id="cb130-2"><a href="#cb130-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"result:"</span>, evaluate(expression))</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>הפלט צריך להיות:</p>
+<pre class="text"><code>3 [3]
+4 [3, 4]
++ [7]
+2 [7, 2]
+* [14]
+result: 14
+10 [10]
+2 [10, 2]
+3 [10, 2, 3]
+* [10, 6]
+- [4]
+result: 4</code></pre>
+<p>הסבירי בעזרת הפלט: כשמוציאים שני מספרים, איזה מהם הוא האיבר השמאלי בפעולה? באיזו פעולה הסדר משנה?</p></li>
+<li><p>אם הביטוי אינו תקין (למשל <code dir="ltr">3 +</code> או <code dir="ltr">3 4</code>), הפונקציה צריכה לזרוק <code>ValueError</code>. הוסיפי את הבדיקות המתאימות.</p></li>
+<li><p>מה זמן הריצה עבור ביטוי עם <code>n</code> איברים? כתבי ביטוי עם 5 מספרים שבו המחסנית מגיעה לגודל 5, וביטוי עם 5 מספרים שבו גודלה אף פעם אינו עובר את 2.</p></li>
+</ol>
+</section>
+<section id="תרגיל-39-חוצץ-מעגלי" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-39-חוצץ-מעגלי">תרגיל 39 – חוצץ מעגלי</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex39.docx</code> (או <code>ex39.md</code>). את הקוד בקובץ <code>ex39.py</code>. את הפלט בקובץ <code>ex39_output.txt</code>.</p>
+<p>בתרגיל זה השתמשי במחלקה <code>CircularQueue</code> מהקובץ <code>code/stacks_queues.py</code>.</p>
+<ol type="1">
+<li><p>כתבי פונקציה שמקבלת סדרה של פריטים (שאפשר לעבור עליה פעם אחת), ומחזירה רשימה של <code>k</code> הפריטים האחרונים, מהישן לחדש. מותר לשמור לכל היותר <code>k</code> פריטים בכל רגע: כשהתור מלא, הפריט הישן ביותר יוצא.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb132"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb132-1"><a href="#cb132-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> last_k(items, k):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>הריצי את הקוד הבא:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb133"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb133-1"><a href="#cb133-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(last_k(<span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">1_000_001</span>), <span class="dv">3</span>))</span>
+<span id="cb133-2"><a href="#cb133-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(last_k([<span class="st">"a"</span>, <span class="st">"b"</span>], <span class="dv">5</span>))</span>
+<span id="cb133-3"><a href="#cb133-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(last_k([s[<span class="dv">0</span>] <span class="cf">for</span> s <span class="kw">in</span> scientists], <span class="dv">4</span>))</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>הפלט צריך להיות:</p>
+<pre class="text"><code>[999998, 999999, 1000000]
+['a', 'b']
+['Pasteur', 'Fermi', 'McClintock', 'Sagan']</code></pre>
+<p>מה זמן הריצה וכמה זיכרון נוסף נדרש, כתלות ב-<code>n</code> (מספר הפריטים) וב-<code>k</code>?</p></li>
+<li><p>לפניך ניסיון להגדיל את התור כשהוא מלא:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb135"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb135-1"><a href="#cb135-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bad_grow(q):</span>
+<span id="cb135-2"><a href="#cb135-2" aria-hidden="true" tabindex="-1"></a>    bigger <span class="op">=</span> [<span class="va">None</span>] <span class="op">*</span> (<span class="dv">2</span> <span class="op">*</span> <span class="bu">len</span>(q.items))</span>
+<span id="cb135-3"><a href="#cb135-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(q.items)):</span>
+<span id="cb135-4"><a href="#cb135-4" aria-hidden="true" tabindex="-1"></a>        bigger[i] <span class="op">=</span> q.items[i]</span>
+<span id="cb135-5"><a href="#cb135-5" aria-hidden="true" tabindex="-1"></a>    q.items <span class="op">=</span> bigger</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>הריצי את הקוד הבא:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb136"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb136-1"><a href="#cb136-1" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> CircularQueue(<span class="dv">4</span>)</span>
+<span id="cb136-2"><a href="#cb136-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x <span class="kw">in</span> <span class="st">"ABCD"</span>:</span>
+<span id="cb136-3"><a href="#cb136-3" aria-hidden="true" tabindex="-1"></a>    q.enqueue(x)</span>
+<span id="cb136-4"><a href="#cb136-4" aria-hidden="true" tabindex="-1"></a>q.dequeue()</span>
+<span id="cb136-5"><a href="#cb136-5" aria-hidden="true" tabindex="-1"></a>q.dequeue()</span>
+<span id="cb136-6"><a href="#cb136-6" aria-hidden="true" tabindex="-1"></a>q.enqueue(<span class="st">"E"</span>)</span>
+<span id="cb136-7"><a href="#cb136-7" aria-hidden="true" tabindex="-1"></a>q.enqueue(<span class="st">"F"</span>)</span>
+<span id="cb136-8"><a href="#cb136-8" aria-hidden="true" tabindex="-1"></a>bad_grow(q)</span>
+<span id="cb136-9"><a href="#cb136-9" aria-hidden="true" tabindex="-1"></a>q.enqueue(<span class="st">"G"</span>)</span>
+<span id="cb136-10"><a href="#cb136-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([q.dequeue() <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(q.size)])</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>הדפיסי את תוכן המערך ואת <code>first</code> לפני <code>bad_grow</code> ואחריה, והסבירי את הפלט. באיזה מצב של התור <code>bad_grow</code> דווקא כן עובדת?</p></li>
+<li><p>תקני את הפונקציה, והריצי שוב את הקוד של הסעיף הקודם.</p></li>
 </ol>
 </section>
 </section>
