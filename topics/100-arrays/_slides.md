@@ -430,7 +430,7 @@ Both: access by index in $O(1)$, `append` in $O(1)$ amortized.
 
 # What is expensive in an array?
 
-## Insert at the front
+## Insert at front
 
 We want to put 99 before the first item. First, every item must move:
 

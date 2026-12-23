@@ -74,6 +74,8 @@ The **top** is the **end** of the array.
 ## `top` and `is_empty`
 
 ```python
+class ArrayStack:
+    # ...
     def top(self):
         return self.items[-1]
 
@@ -103,7 +105,7 @@ The **top** is the **head**.
 
 `push`: insert at the front. `pop`: delete the first.
 
-## A stack in a linked list: code
+## A stack in a linked list: Python code
 
 ```python
 class LinkedStack:
@@ -266,7 +268,7 @@ Join at the `head` and leave from the `tail`?
 
 Deleting the last node of a singly linked list takes $O(n)$.
 
-## A queue in a linked list: code
+## A queue in a linked list: Python code
 
 ```python
 class LinkedQueue:
@@ -365,6 +367,8 @@ class CircularQueue:
 ## `enqueue`
 
 ```python
+class CircularQueue:
+    # ...
     def enqueue(self, value):
         if self.size == len(self.items):
             raise OverflowError("the queue is full")
@@ -384,6 +388,8 @@ The front moves one slot forward. After the last slot it returns to $0$.
 ## `dequeue`
 
 ```python
+class CircularQueue:
+    # ...
     def dequeue(self):
         if self.size == 0:
             raise IndexError("the queue is empty")

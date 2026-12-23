@@ -1,5 +1,6 @@
 # Shared settings of the topic decks (topics/NNN-name/*.md). The course deck has its own, in slides/.
 author: "Nadav Aharoni"
+institute: "© 2026 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
 date: now
 date-format: "YYYY-MM-DD HH:mm"
 lang: en

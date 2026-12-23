@@ -2,6 +2,7 @@
 title: "Data Structures"
 subtitle: "44019.1.1 — Michlala Jerusalem College, 2026–2027"
 author: "Nadav Aharoni"
+institute: "© 2026 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
 date: now                      # render time, shown in the footer
 date-format: "YYYY-MM-DD HH:mm"
 lang: en

@@ -202,10 +202,13 @@
 <div class="quarto-title-author-name">
 Nadav Aharoni 
 </div>
-</div>
+        <p class="quarto-title-affiliation">
+            © 2026 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+          </p>
+    </div>
 </div>
 
-  <p class="date">2026-12-23 14:28</p>
+  <p class="date">2026-12-23 15:00</p>
 </section>
 <section>
 <section id="stacks-queues-deques" class="title-slide slide level1 center">
@@ -297,11 +300,13 @@ Nadav Aharoni
 </section>
 <section id="top-and-is_empty" class="slide level2">
 <h2><code>top</code> and <code>is_empty</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> top(<span class="va">self</span>):</span>
-<span id="cb2-2"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.items[<span class="op">-</span><span class="dv">1</span>]</span>
-<span id="cb2-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> is_empty(<span class="va">self</span>):</span>
-<span id="cb2-5"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">len</span>(<span class="va">self</span>.items) <span class="op">==</span> <span class="dv">0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> ArrayStack:</span>
+<span id="cb2-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ...</span></span>
+<span id="cb2-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> top(<span class="va">self</span>):</span>
+<span id="cb2-4"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.items[<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb2-5"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> is_empty(<span class="va">self</span>):</span>
+<span id="cb2-7"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">len</span>(<span class="va">self</span>.items) <span class="op">==</span> <span class="dv">0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>self.items[-1]</code> is the last item of the array.</p>
 </section>
 <section id="cost-stack-in-an-array" class="slide level2">
@@ -320,8 +325,8 @@ Nadav Aharoni
 
 <img data-src="../..\topics/120-stacks-queues/media/linked_stack.svg" style="width:100.0%" class="r-stretch"><p><code>push</code>: insert at the front. <code>pop</code>: delete the first.</p>
 </section>
-<section id="a-stack-in-a-linked-list-code" class="slide level2">
-<h2>A stack in a linked list: code</h2>
+<section id="a-stack-in-a-linked-list-python-code" class="slide level2">
+<h2>A stack in a linked list: Python code</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> LinkedStack:</span>
 <span id="cb3-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
 <span id="cb3-3"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.items <span class="op">=</span> LinkedList()</span>
@@ -495,8 +500,8 @@ Nadav Aharoni
 <p>Deleting the last node of a singly linked list takes <span class="math inline">\(O(n)\)</span>.</p>
 </div>
 </section>
-<section id="a-queue-in-a-linked-list-code" class="slide level2">
-<h2>A queue in a linked list: code</h2>
+<section id="a-queue-in-a-linked-list-python-code" class="slide level2">
+<h2>A queue in a linked list: Python code</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> LinkedQueue:</span>
 <span id="cb7-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
 <span id="cb7-3"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.items <span class="op">=</span> LinkedList()</span>
@@ -574,12 +579,14 @@ Nadav Aharoni
 </section>
 <section id="enqueue" class="slide level2">
 <h2><code>enqueue</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> enqueue(<span class="va">self</span>, value):</span>
-<span id="cb9-2"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="va">self</span>.size <span class="op">==</span> <span class="bu">len</span>(<span class="va">self</span>.items):</span>
-<span id="cb9-3"><a href="" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">OverflowError</span>(<span class="st">"the queue is full"</span>)</span>
-<span id="cb9-4"><a href="" aria-hidden="true" tabindex="-1"></a>        index <span class="op">=</span> (<span class="va">self</span>.first <span class="op">+</span> <span class="va">self</span>.size) <span class="op">%</span> <span class="bu">len</span>(<span class="va">self</span>.items)</span>
-<span id="cb9-5"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.items[index] <span class="op">=</span> value</span>
-<span id="cb9-6"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.size <span class="op">=</span> <span class="va">self</span>.size <span class="op">+</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> CircularQueue:</span>
+<span id="cb9-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ...</span></span>
+<span id="cb9-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> enqueue(<span class="va">self</span>, value):</span>
+<span id="cb9-4"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="va">self</span>.size <span class="op">==</span> <span class="bu">len</span>(<span class="va">self</span>.items):</span>
+<span id="cb9-5"><a href="" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">OverflowError</span>(<span class="st">"the queue is full"</span>)</span>
+<span id="cb9-6"><a href="" aria-hidden="true" tabindex="-1"></a>        index <span class="op">=</span> (<span class="va">self</span>.first <span class="op">+</span> <span class="va">self</span>.size) <span class="op">%</span> <span class="bu">len</span>(<span class="va">self</span>.items)</span>
+<span id="cb9-7"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.items[index] <span class="op">=</span> value</span>
+<span id="cb9-8"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.size <span class="op">=</span> <span class="va">self</span>.size <span class="op">+</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="one-line-in-dequeue" class="slide level2">
 <h2>One line in <code>dequeue</code></h2>
@@ -588,14 +595,16 @@ Nadav Aharoni
 </section>
 <section id="dequeue" class="slide level2">
 <h2><code>dequeue</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> dequeue(<span class="va">self</span>):</span>
-<span id="cb11-2"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="va">self</span>.size <span class="op">==</span> <span class="dv">0</span>:</span>
-<span id="cb11-3"><a href="" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">IndexError</span>(<span class="st">"the queue is empty"</span>)</span>
-<span id="cb11-4"><a href="" aria-hidden="true" tabindex="-1"></a>        value <span class="op">=</span> <span class="va">self</span>.items[<span class="va">self</span>.first]</span>
-<span id="cb11-5"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.items[<span class="va">self</span>.first] <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb11-6"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.first <span class="op">=</span> (<span class="va">self</span>.first <span class="op">+</span> <span class="dv">1</span>) <span class="op">%</span> <span class="bu">len</span>(<span class="va">self</span>.items)</span>
-<span id="cb11-7"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.size <span class="op">=</span> <span class="va">self</span>.size <span class="op">-</span> <span class="dv">1</span></span>
-<span id="cb11-8"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> value</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> CircularQueue:</span>
+<span id="cb11-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ...</span></span>
+<span id="cb11-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> dequeue(<span class="va">self</span>):</span>
+<span id="cb11-4"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="va">self</span>.size <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb11-5"><a href="" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">IndexError</span>(<span class="st">"the queue is empty"</span>)</span>
+<span id="cb11-6"><a href="" aria-hidden="true" tabindex="-1"></a>        value <span class="op">=</span> <span class="va">self</span>.items[<span class="va">self</span>.first]</span>
+<span id="cb11-7"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.items[<span class="va">self</span>.first] <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb11-8"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.first <span class="op">=</span> (<span class="va">self</span>.first <span class="op">+</span> <span class="dv">1</span>) <span class="op">%</span> <span class="bu">len</span>(<span class="va">self</span>.items)</span>
+<span id="cb11-9"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.size <span class="op">=</span> <span class="va">self</span>.size <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb11-10"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> value</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>No item moves: <span class="math inline">\(O(1)\)</span>.</p>
 </section>
 <section id="the-buffer-is-full" class="slide level2">
@@ -726,7 +735,7 @@ Nadav Aharoni
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>Data Structures · updated 2026-12-23 14:28</p>
+<p>Data Structures · updated 2026-12-23 15:00</p>
 </div>
 </div></div>
 

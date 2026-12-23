@@ -121,6 +121,8 @@ At the end `current` is `None`.
 ## Print all the values
 
 ```python
+class LinkedList:
+    # ...
     def print_all(self):
         current = self.head
         while current is not None:
@@ -135,6 +137,8 @@ $n$ nodes, $n$ steps: $O(n)$.
 Write a method of `LinkedList`:
 
 ```python
+class LinkedList:
+    # ...
     def count(self):
         """Return the number of items in the list."""
 ```
@@ -144,6 +148,8 @@ For the list $17, 4, 25, 8$ it returns `4`.
 ## Count the items: solution
 
 ```python
+class LinkedList:
+    # ...
     def count(self):
         total = 0
         current = self.head
@@ -158,6 +164,8 @@ $O(n)$. (A list can also keep its length in a variable, and update it in every o
 ## Search for a value
 
 ```python
+class LinkedList:
+    # ...
     def find(self, value):
         current = self.head
         while current is not None:
@@ -183,18 +191,18 @@ We start at `head` and follow `next` $i$ times: $O(i)$.
 
 # Inserting
 
-## Insert at the front
+## Insert at front
 
 We want to add 17.
 
 ![](/topics/110-linked-lists/media/add_first_0.svg){width=100%}
 
-## Insert at the front: steps
+## Insert at front: steps
 
 ```python
-        node = Node(value)
-        node.next = self.head
-        self.head = node
+node = Node(value)
+node.next = self.head
+self.head = node
 ```
 
 ::: {.r-stack}
@@ -215,9 +223,11 @@ What if we write `self.head = node` **first**?
 
 No reference to the old nodes is left: the list is lost.
 
-## Insert at the front: the method
+## Insert at front: Python code
 
 ```python
+class LinkedList:
+    # ...
     def add_first(self, value):
         node = Node(value)
         node.next = self.head
@@ -226,9 +236,9 @@ No reference to the old nodes is left: the list is lost.
             self.tail = node
 ```
 
-Three or four steps, for any $n$: $O(1)$.
+No loop, whatever $n$ is: $O(1)$.
 
-## Insert at the end
+## Insert at end
 
 ::: {.r-stack}
 ![](/topics/110-linked-lists/media/add_last_0.svg){width=100%}
@@ -241,13 +251,15 @@ Three or four steps, for any $n$: $O(1)$.
 :::
 
 ```python
-            self.tail.next = node
-            self.tail = node
+self.tail.next = node
+self.tail = node
 ```
 
-## Insert at the end: the method
+## Insert at end: Python code
 
 ```python
+class LinkedList:
+    # ...
     def add_last(self, value):
         node = Node(value)
         if self.head is None:       # the list is empty
@@ -274,9 +286,11 @@ We have a reference `node`, and want to insert 9 after it.
 ![](/topics/110-linked-lists/media/insert_3.svg){.fragment width=100%}
 :::
 
-## Insert after a given node: the method
+## Insert after a given node: Python code
 
 ```python
+class LinkedList:
+    # ...
     def insert_after(self, node, value):
         new_node = Node(value)
         new_node.next = node.next
@@ -300,6 +314,8 @@ Inserting **at a known place** takes $O(1)$.
 Write a method of `LinkedList`:
 
 ```python
+class LinkedList:
+    # ...
     def add_one_to_all(self):
         """Add 1 to the value of every node."""
 ```
@@ -309,6 +325,8 @@ $17, 4, 25$ becomes $18, 5, 26$.
 ## Add 1 to every item: solution
 
 ```python
+class LinkedList:
+    # ...
     def add_one_to_all(self):
         current = self.head
         while current is not None:
@@ -320,7 +338,7 @@ We change the values. The nodes and the references stay.
 
 # Deleting
 
-## Delete the first
+## Delete first
 
 ::: {.r-stack}
 ![](/topics/110-linked-lists/media/delete_first_0.svg){width=100%}
@@ -332,9 +350,11 @@ We change the values. The nodes and the references stay.
 
 Python frees a node when nothing refers to it.
 
-## Delete the first: the method
+## Delete first: Python code
 
 ```python
+class LinkedList:
+    # ...
     def delete_first(self):
         if self.head is None:
             return                  # nothing to delete
@@ -359,9 +379,11 @@ $O(1)$.
 node.next = node.next.next
 ```
 
-## Delete the node after `node`: the method
+## Delete the node after `node`: Python code
 
 ```python
+class LinkedList:
+    # ...
     def delete_after(self, node):
         removed = node.next
         if removed is None:
@@ -420,9 +442,11 @@ node.prev.next = node.next
 node.next.prev = node.prev
 ```
 
-## Delete a given node: the method
+## Delete a given node: Python code
 
 ```python
+class DoublyLinkedList:
+    # ...
     def delete(self, node):
         if node.prev is None:       # node is the first
             self.head = node.next
