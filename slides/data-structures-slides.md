@@ -3197,3 +3197,10 @@ The list number `j` breaks ties, so two items are never compared themselves.
 - Merging two lists at a time: the result so far is copied again in each of the $k$ merges: $\Theta(n k)$.
 - `sorted` on all the items, $O(n \log n)$, is still the fastest in practice: it is written in C, and it finds the sorted runs.
   `heapq.merge` returns the items one at a time, for lists too large for memory.
+
+{{< include ../topics/100-arrays/_slides.md >}}
+
+{{< include ../topics/110-linked-lists/_slides.md >}}
+
+{{< include ../topics/120-stacks-queues/_slides.md >}}
+

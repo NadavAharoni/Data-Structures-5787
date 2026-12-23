@@ -10,11 +10,21 @@
 
 אפשר גם להוריד את [קובץ המצגות](slides/data-structures-slides.html) ולפתוח אותו בדפדפן במחשב שלכן.
 
+## מצגות לפי נושא
+
+הנושאים החדשים זמינים גם כל אחד במצגת נפרדת:
+
+- [מערכים](https://nadavaharoni.github.io/Data-Structures-5787/topics/100-arrays/arrays.html)
+- [רשימות מקושרות](https://nadavaharoni.github.io/Data-Structures-5787/topics/110-linked-lists/linked-lists.html)
+- [מחסנית, תור ותור דו-כיווני](https://nadavaharoni.github.io/Data-Structures-5787/topics/120-stacks-queues/stacks-queues.html)
+
 ## למורים: איך נוצרות המצגות
 
 המצגת היא קובץ Markdown אחד, [data-structures-slides.md](slides/data-structures-slides.md), שהתוכנה Quarto הופכת למצגת HTML.
 הנוסחאות כתובות ב-LaTeX, והאיורים הם קובצי SVG בתיקייה `slides/media`.
 את רוב האיורים, ובהם כל ההנפשות צעד אחר צעד, יוצרים סקריפטים של Python בתיקייה `slides/figure-scripts`.
+
+החל מהנושא מערכים, כל נושא נמצא בתיקייה משלו בתוך `topics`, עם האיורים והסקריפטים שלו, והמצגת המלאה כוללת אותו.
 
 מה צריך:
 
@@ -42,4 +52,4 @@ python slides/figure-scripts/make_partition_svg.py
 
 המצגות, התרגילים והאיורים מופצים ברישיון [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): מותר להעתיק, לשנות, לתרגם ולהפיץ, בתנאי שמציינים את המקור.
 
-הקוד מופץ ברישיון [MIT](LICENSE): התיקיות `code`, `examples`, `slides/figure-scripts` ו-`tools`, וגם קוד ה-CSS וה-JavaScript של המצגת.
+הקוד מופץ ברישיון [MIT](LICENSE): התיקיות `code`, `examples`, `slides/figure-scripts` ו-`tools`, וגם הסקריפטים שבתיקייה `topics` וקוד ה-CSS וה-JavaScript של המצגת.

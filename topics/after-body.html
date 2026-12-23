@@ -1,0 +1,42 @@
+<script>
+window.addEventListener("load", function () {
+  function renumber(slide) {
+    var keys = new Map(), step = 0;
+    slide.querySelectorAll(".fragment").forEach(function (f) {
+      var cell = f.closest(".mtd"), key = f;
+      if (cell && cell.parentElement && cell.parentElement.style.top) {
+        key = f.closest(".MathJax").id + "@" + cell.parentElement.style.top;   // same row, any column
+      }
+      if (!keys.has(key)) keys.set(key, step++);
+      f.setAttribute("data-fragment-index", keys.get(key));
+    });
+  }
+  (function hook() {
+    if (!window.MathJax || !MathJax.Hub) { setTimeout(hook, 200); return; }
+    MathJax.Hub.Register.MessageHook("End Process", function () {
+      document.querySelectorAll(".MJX_Assistive_MathML .fragment").forEach(function (e) {
+        e.classList.remove("fragment");
+      });
+      document.querySelectorAll(".reveal .slides section").forEach(function (slide) {
+        if (slide.querySelector(".MathJax .fragment")) renumber(slide);
+      });
+      Reveal.sync();
+    });
+  })();
+  // A slide with the class .fast-forward (## Title {.fast-forward}) gets a button that shows all its steps at once
+  document.querySelectorAll(".reveal .slides section.fast-forward").forEach(function (slide) {
+    var button = document.createElement("button");
+    button.className = "fast-forward-button";
+    button.textContent = "⏭";
+    button.title = "Show the last step";
+    button.addEventListener("click", function () {
+      var last = -1;
+      slide.querySelectorAll(".fragment").forEach(function (f) {
+        last = Math.max(last, parseInt(f.getAttribute("data-fragment-index"), 10));
+      });
+      Reveal.navigateFragment(last);
+    });
+    slide.appendChild(button);
+  });
+});
+</script>

@@ -1,0 +1,15 @@
+# Shared settings of the topic decks (topics/NNN-name/*.md). The course deck has its own, in slides/.
+author: "Nadav Aharoni"
+date: now
+date-format: "YYYY-MM-DD HH:mm"
+lang: en
+dir: ltr
+format:
+  revealjs:
+    embed-resources: false
+    slide-number: true
+    footer: "Data Structures · updated {{< meta date >}}"
+    css: ../slides/slides.css
+    code-line-numbers: false
+    highlight-style: github
+    include-after-body: after-body.html
