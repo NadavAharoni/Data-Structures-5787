@@ -78,6 +78,14 @@ class CircularQueue:
         self.items[index] = value
         self.size = self.size + 1
 
+    def grow(self):
+        """Double the capacity. The items are copied in queue order."""
+        bigger = [None] * (2 * len(self.items))
+        for i in range(self.size):
+            bigger[i] = self.items[(self.first + i) % len(self.items)]
+        self.items = bigger
+        self.first = 0
+
     def dequeue(self):
         if self.size == 0:
             raise IndexError("the queue is empty")
@@ -98,7 +106,11 @@ class CircularQueue:
 
 def is_balanced(text):
     """Return True if every bracket in text is closed, in the right order."""
-    opening_of = {")": "(", "]": "[", "}": "{"}
+    opening_of = {
+        ")": "(",
+        "]": "[",
+        "}": "{",
+    }
     stack = ArrayStack()
     for char in text:
         if char in "([{":

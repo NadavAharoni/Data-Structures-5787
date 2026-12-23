@@ -208,7 +208,7 @@ Nadav Aharoni
     </div>
 </div>
 
-  <p class="date">2026-12-23 15:00</p>
+  <p class="date">2026-12-23 16:11</p>
 </section>
 <section>
 <section id="linked-lists" class="title-slide slide level1 center">
@@ -217,7 +217,7 @@ Nadav Aharoni
 </section>
 <section id="the-problem" class="slide level2">
 <h2>The problem</h2>
-<p>In an array, inserting at the front moves <strong>every</strong> item: <span class="math inline">\(O(n)\)</span>.</p>
+<p>In an array, inserting at the front moves <strong>every</strong> item, so it takes <span class="math inline">\(O(n)\)</span> time.</p>
 <div class="fragment">
 <p>The reason: the items must be <strong>next to each other</strong> in memory.</p>
 </div>
@@ -315,7 +315,7 @@ Nadav Aharoni
 <span id="cb8-5"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> current <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
 <span id="cb8-6"><a href="" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(current.value)</span>
 <span id="cb8-7"><a href="" aria-hidden="true" tabindex="-1"></a>            current <span class="op">=</span> current.<span class="bu">next</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><span class="math inline">\(n\)</span> nodes, <span class="math inline">\(n\)</span> steps: <span class="math inline">\(O(n)\)</span>.</p>
+<p>The loop visits all <span class="math inline">\(n\)</span> nodes, so it takes <span class="math inline">\(O(n)\)</span> time.</p>
 </section>
 <section id="exercise-count-the-items" class="slide level2">
 <h2>Exercise: count the items</h2>
@@ -350,13 +350,13 @@ Nadav Aharoni
 <span id="cb11-7"><a href="" aria-hidden="true" tabindex="-1"></a>                <span class="cf">return</span> current</span>
 <span id="cb11-8"><a href="" aria-hidden="true" tabindex="-1"></a>            current <span class="op">=</span> current.<span class="bu">next</span></span>
 <span id="cb11-9"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>It returns the <strong>node</strong>. Worst case: <span class="math inline">\(O(n)\)</span>.</p>
+<p>It returns the <strong>node</strong>. In the worst case it takes <span class="math inline">\(O(n)\)</span> time.</p>
 </section>
 <section id="item-number-i" class="slide level2">
 <h2>Item number <span class="math inline">\(i\)</span></h2>
 <p>There is no formula for the address of item <span class="math inline">\(i\)</span>.</p>
 <div class="fragment">
-<p>We start at <code>head</code> and follow <code>next</code> <span class="math inline">\(i\)</span> times: <span class="math inline">\(O(i)\)</span>.</p>
+<p>We start at <code>head</code> and follow <code>next</code> <span class="math inline">\(i\)</span> times. This takes <span class="math inline">\(O(i)\)</span> time.</p>
 </div>
 <div class="fragment">
 <p><strong>No access by index</strong>, so no efficient binary search.</p>
@@ -388,11 +388,11 @@ Nadav Aharoni
 <p>What if we write <code>self.head = node</code> <strong>first</strong>?</p>
 
 <img data-src="../..\topics/110-linked-lists/media/lost.svg" style="width:100.0%" class="r-stretch"><div class="fragment">
-<p>No reference to the old nodes is left: the list is lost.</p>
+<p>No reference to the old nodes is left, so the list is lost.</p>
 </div>
 </section>
-<section id="insert-at-front-python-code" class="slide level2">
-<h2>Insert at front: Python code</h2>
+<section id="insert-at-front-add_first" class="slide level2">
+<h2>Insert at front: <code>add_first</code></h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> LinkedList:</span>
 <span id="cb13-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ...</span></span>
 <span id="cb13-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> add_first(<span class="va">self</span>, value):</span>
@@ -401,7 +401,7 @@ Nadav Aharoni
 <span id="cb13-6"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.head <span class="op">=</span> node</span>
 <span id="cb13-7"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="va">self</span>.tail <span class="kw">is</span> <span class="va">None</span>:       <span class="co"># the list was empty</span></span>
 <span id="cb13-8"><a href="" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.tail <span class="op">=</span> node</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>No loop, whatever <span class="math inline">\(n\)</span> is: <span class="math inline">\(O(1)\)</span>.</p>
+<p>There is no loop, so it takes <span class="math inline">\(O(1)\)</span> time, for any <span class="math inline">\(n\)</span>.</p>
 </section>
 <section id="insert-at-end" class="slide level2">
 <h2>Insert at end</h2>
@@ -414,8 +414,8 @@ Nadav Aharoni
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.tail.<span class="bu">next</span> <span class="op">=</span> node</span>
 <span id="cb14-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.tail <span class="op">=</span> node</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="insert-at-end-python-code" class="slide level2">
-<h2>Insert at end: Python code</h2>
+<section id="insert-at-end-add_last" class="slide level2">
+<h2>Insert at end: <code>add_last</code></h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> LinkedList:</span>
 <span id="cb15-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ...</span></span>
 <span id="cb15-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> add_last(<span class="va">self</span>, value):</span>
@@ -426,7 +426,7 @@ Nadav Aharoni
 <span id="cb15-8"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
 <span id="cb15-9"><a href="" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.tail.<span class="bu">next</span> <span class="op">=</span> node</span>
 <span id="cb15-10"><a href="" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.tail <span class="op">=</span> node</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><span class="math inline">\(O(1)\)</span>, thanks to <code>tail</code>. Without it we would walk to the end: <span class="math inline">\(O(n)\)</span>.</p>
+<p>It takes <span class="math inline">\(O(1)\)</span> time, thanks to <code>tail</code>. Without it we would walk to the end, which takes <span class="math inline">\(O(n)\)</span> time.</p>
 </section>
 <section id="insert-after-a-given-node" class="slide level2">
 <h2>Insert after a given node</h2>
@@ -438,8 +438,8 @@ Nadav Aharoni
 <p><img data-src="../..\topics/110-linked-lists/media/insert_3.svg" class="fragment" style="width:100.0%"></p>
 </div>
 </section>
-<section id="insert-after-a-given-node-python-code" class="slide level2">
-<h2>Insert after a given node: Python code</h2>
+<section id="insert-after-a-given-node-insert_after" class="slide level2">
+<h2>Insert after a given node: <code>insert_after</code></h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> LinkedList:</span>
 <span id="cb16-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ...</span></span>
 <span id="cb16-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> insert_after(<span class="va">self</span>, node, value):</span>
@@ -448,7 +448,7 @@ Nadav Aharoni
 <span id="cb16-6"><a href="" aria-hidden="true" tabindex="-1"></a>        node.<span class="bu">next</span> <span class="op">=</span> new_node</span>
 <span id="cb16-7"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> node <span class="op">==</span> <span class="va">self</span>.tail:</span>
 <span id="cb16-8"><a href="" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.tail <span class="op">=</span> new_node</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>No item moves: <span class="math inline">\(O(1)\)</span>.</p>
+<p>No item moves, so it takes <span class="math inline">\(O(1)\)</span> time.</p>
 </section>
 <section id="the-main-point" class="slide level2">
 <h2>The main point</h2>
@@ -491,8 +491,8 @@ Nadav Aharoni
 </div>
 <p>Python frees a node when nothing refers to it.</p>
 </section>
-<section id="delete-first-python-code" class="slide level2">
-<h2>Delete first: Python code</h2>
+<section id="delete-first-delete_first" class="slide level2">
+<h2>Delete first: <code>delete_first</code></h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> LinkedList:</span>
 <span id="cb19-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ...</span></span>
 <span id="cb19-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> delete_first(<span class="va">self</span>):</span>
@@ -512,8 +512,8 @@ Nadav Aharoni
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="" aria-hidden="true" tabindex="-1"></a>node.<span class="bu">next</span> <span class="op">=</span> node.<span class="bu">next</span>.<span class="bu">next</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="delete-the-node-after-node-python-code" class="slide level2">
-<h2>Delete the node after <code>node</code>: Python code</h2>
+<section id="delete-the-node-after-node-delete_after" class="slide level2">
+<h2>Delete the node after <code>node</code>: <code>delete_after</code></h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> LinkedList:</span>
 <span id="cb21-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ...</span></span>
 <span id="cb21-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> delete_after(<span class="va">self</span>, node):</span>
@@ -530,7 +530,7 @@ Nadav Aharoni
 
 <img data-src="../..\topics/110-linked-lists/media/delete_last.svg" style="width:100.0%" class="r-stretch"><p>The new <code>tail</code> is the node <strong>before</strong> the last one.</p>
 <div class="fragment">
-<p>We cannot go back: we must walk from <code>head</code>. <span class="math inline">\(O(n)\)</span>, even with <code>tail</code>.</p>
+<p>We cannot go back, so we must walk from <code>head</code>. This takes <span class="math inline">\(O(n)\)</span> time, even with <code>tail</code>.</p>
 </div>
 </section></section>
 <section>
@@ -563,8 +563,8 @@ Nadav Aharoni
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="" aria-hidden="true" tabindex="-1"></a>node.prev.<span class="bu">next</span> <span class="op">=</span> node.<span class="bu">next</span></span>
 <span id="cb23-2"><a href="" aria-hidden="true" tabindex="-1"></a>node.<span class="bu">next</span>.prev <span class="op">=</span> node.prev</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="delete-a-given-node-python-code" class="slide level2">
-<h2>Delete a given node: Python code</h2>
+<section id="delete-a-given-node-delete" class="slide level2">
+<h2>Delete a given node: <code>delete</code></h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> DoublyLinkedList:</span>
 <span id="cb24-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ...</span></span>
 <span id="cb24-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> delete(<span class="va">self</span>, node):</span>
@@ -582,8 +582,8 @@ Nadav Aharoni
 <section id="the-price-of-prev" class="slide level2">
 <h2>The price of <code>prev</code></h2>
 <ul>
-<li>One more reference in every node: more memory.</li>
-<li>More references to update in every insertion and deletion: more places for bugs.</li>
+<li>One more reference in every node takes more memory.</li>
+<li>More references to update in every insertion and deletion leave more places for bugs.</li>
 </ul>
 </section>
 <section id="more-references-in-a-node" class="slide level2">
@@ -684,14 +684,14 @@ Nadav Aharoni
 <p><strong>Array</strong>: access by index, compact memory, fast to go over.</p>
 <p><strong>Linked list</strong>: insert and delete without moving items, never copies the whole structure.</p>
 <div class="fragment">
-<p>In practice an array is often faster, even when both are <span class="math inline">\(O(n)\)</span>: its items are neighbors in memory.</p>
+<p>In practice an array is often faster, even when both are <span class="math inline">\(O(n)\)</span>, because its items are neighbors in memory.</p>
 
 </div>
 </section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>Data Structures · updated 2026-12-23 15:00</p>
+<p>Data Structures · updated 2026-12-23 16:11</p>
 </div>
 </div></div>
 

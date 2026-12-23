@@ -201,11 +201,11 @@ We want to append 12. The memory right after the array is used by other data.
 
 ## The cost of one `append`
 
-If there is a free slot: $O(1)$.
+If there is a free slot, it takes $O(1)$ time.
 
 . . .
 
-If the array is full: we copy $n$ items, so $O(n)$.
+If the array is full, we copy $n$ items, so it takes $O(n)$ time.
 
 . . .
 
@@ -255,11 +255,11 @@ $$2^{k+1} - 1 < 2 \cdot 2^k < 2n$$
 
 ## Amortized running time
 
-$n$ appends: $n$ writes and fewer than $2n$ copies. Fewer than $3n$ steps in total.
+$n$ appends make $n$ writes and fewer than $2n$ copies. That is fewer than $3n$ steps in total.
 
 . . .
 
-So **on average over the $n$ operations**, one `append` takes fewer than $3$ steps: $O(1)$.
+So **on average over the $n$ operations**, one `append` takes fewer than $3$ steps. That is $O(1)$.
 
 . . .
 

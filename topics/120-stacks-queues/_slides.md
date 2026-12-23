@@ -16,11 +16,19 @@ For each one we will ask: **array or linked list**, and what does each operation
 
 ## Stack
 
+:::: {.columns}
+::: {.column width="55%"}
 The last item that went in is the first to come out.
 
 **LIFO**: last in, first out.
 
-Like a pile of plates: we add and take only at the **top**.
+In a pile of plates, too, we add and take only at the **top**.
+:::
+
+::: {.column width="45%"}
+![](/topics/120-stacks-queues/media/stack_vertical.svg){width=100%}
+:::
+::::
 
 ## Operations
 
@@ -95,7 +103,7 @@ What if the top were at index $0$?
 
 . . .
 
-Every `push` and `pop` would move all the items: $O(n)$.
+Every `push` and `pop` would move all the items, so it would take $O(n)$ time.
 
 ## A stack in a linked list
 
@@ -105,7 +113,7 @@ The **top** is the **head**.
 
 `push`: insert at the front. `pop`: delete the first.
 
-## A stack in a linked list: Python code
+## A stack in a linked list: `LinkedStack`
 
 ```python
 class LinkedStack:
@@ -140,19 +148,35 @@ Every bracket must be closed, by the same kind, in the right order.
 def is_balanced(text):
 ```
 
+## Counting is not enough
+
+```
+([)]
+```
+
+There are two opening brackets and two closing ones, one of each kind. It is still **not** balanced.
+
+. . .
+
+When we see `)`, the last open bracket is `[`, and they do not match.
+
+. . .
+
+So for every closing bracket we check **which** opening bracket it closes.
+
 ## Idea
 
 A closing bracket must match the **last** bracket that is still open.
 
 . . .
 
-The last one in is the first one out: a **stack**.
+The last one in is the first one out, so we use a **stack**.
 
-- Opening bracket: `push`.
-- Closing bracket: `pop`, and check that the two match.
-- At the end: the stack must be empty.
+- We `push` every opening bracket.
+- For a closing bracket, we `pop` and check that the two match.
+- At the end, the stack must be empty.
 
-## Balanced brackets: the stack
+## Balanced brackets: checking using a stack
 
 ::: {.r-stack}
 ![](/topics/120-stacks-queues/media/brackets_0.svg){width=100%}
@@ -170,21 +194,63 @@ The last one in is the first one out: a **stack**.
 ![](/topics/120-stacks-queues/media/brackets_6.svg){.fragment width=100%}
 :::
 
-## One line: which bracket opens it?
+## Not balanced: checking using a stack
+
+::: {.r-stack}
+![](/topics/120-stacks-queues/media/mismatch_0.svg){width=100%}
+
+![](/topics/120-stacks-queues/media/mismatch_1.svg){.fragment width=100%}
+
+![](/topics/120-stacks-queues/media/mismatch_2.svg){.fragment width=100%}
+
+![](/topics/120-stacks-queues/media/mismatch_3.svg){.fragment width=100%}
+
+![](/topics/120-stacks-queues/media/mismatch_4.svg){.fragment width=100%}
+:::
+
+::: {.fragment}
+`)` closes `(`, but the top of the stack is `[`. The text is **not** balanced.
+:::
+
+## Matching pairs: a dictionary
 
 ```python
-opening_of = {")": "(", "]": "[", "}": "{"}
+opening_of = {
+    ")": "(",
+    "]": "[",
+    "}": "{",
+}
 ```
 
-A Python **dictionary**: `opening_of["]"]` is `"["`.
+Each line is one pair. On the left is a closing bracket (the **key**), and on the right is its opening bracket (the **value**).
 
-`char in opening_of` is `True` when `char` is a closing bracket.
+## Using the dictionary
 
-## Balanced brackets: solution
+```python
+opening_of[")"]      # "("
+opening_of["]"]      # "["
+
+"]" in opening_of    # True:  a closing bracket
+"[" in opening_of    # False: not a key
+```
+
+. . .
+
+In the solution, we compare what we popped with what should be there.
+
+```python
+stack.pop() != opening_of[char]
+```
+
+## Balanced brackets: solution {.smaller}
 
 ```python
 def is_balanced(text):
-    opening_of = {")": "(", "]": "[", "}": "{"}
+    opening_of = {
+        ")": "(",
+        "]": "[",
+        "}": "{",
+    }
     stack = ArrayStack()
     for char in text:
         if char in "([{":
@@ -197,7 +263,7 @@ def is_balanced(text):
     return stack.is_empty()             # nothing is left open
 ```
 
-$n$ characters, $O(1)$ for each: $O(n)$.
+There are $n$ characters and each takes $O(1)$ time, so the total is $O(n)$.
 
 # Queue
 
@@ -218,9 +284,7 @@ Like a line at a shop: we join at the **back** and leave from the **front**.
 | `front()` | return the front item, without removing it |
 | `is_empty()` | is there no item? |
 
-## `enqueue` and `dequeue`
-
-After `enqueue` of `A`, `B`, `C`; then `enqueue("D")`; then `dequeue()`.
+## `enqueue` and `dequeue` {.fast-forward}
 
 ::: {.r-stack}
 ![](/topics/120-stacks-queues/media/queue_0.svg){width=100%}
@@ -228,6 +292,12 @@ After `enqueue` of `A`, `B`, `C`; then `enqueue("D")`; then `dequeue()`.
 ![](/topics/120-stacks-queues/media/queue_1.svg){.fragment width=100%}
 
 ![](/topics/120-stacks-queues/media/queue_2.svg){.fragment width=100%}
+
+![](/topics/120-stacks-queues/media/queue_3.svg){.fragment width=100%}
+
+![](/topics/120-stacks-queues/media/queue_4.svg){.fragment width=100%}
+
+![](/topics/120-stacks-queues/media/queue_5.svg){.fragment width=100%}
 :::
 
 ## Where is there a queue?
@@ -252,7 +322,7 @@ Add with `append`, remove with `pop(0)`:
 ![](/topics/120-stacks-queues/media/pop_front_4.svg){.fragment width=100%}
 :::
 
-All the other items move: `dequeue` takes $O(n)$.
+All the other items move, so `dequeue` takes $O(n)$ time.
 
 ## A queue in a linked list
 
@@ -268,7 +338,7 @@ Join at the `head` and leave from the `tail`?
 
 Deleting the last node of a singly linked list takes $O(n)$.
 
-## A queue in a linked list: Python code
+## A queue in a linked list: `LinkedQueue`
 
 ```python
 class LinkedQueue:
@@ -352,7 +422,7 @@ Enqueue `A B C D`, dequeue twice, then enqueue `E F G H`.
 
 The memory is a straight array. "Circular" is how we move over the indexes.
 
-## The class
+## A circular queue: `CircularQueue`
 
 ```python
 class CircularQueue:
@@ -400,27 +470,62 @@ class CircularQueue:
         return value
 ```
 
-No item moves: $O(1)$.
+No item moves, so it takes $O(1)$ time.
 
 ## The buffer is full
 
 ![](/topics/120-stacks-queues/media/circ_7.svg){width=100%}
 
-What should `enqueue("I")` do?
+What should `enqueue("I")` do? There are three choices.
+
+. . .
+
+1. **Reject** the new item.
+2. **Overwrite** the oldest item.
+3. **Grow** the array.
 
 ## Choice 1: reject
 
 Raise an error (or return `False`). The queue keeps its items.
-
-. . .
-
-Or **grow**: allocate a bigger array and copy the items in queue order, starting from `first`. Doubling gives $O(1)$ amortized.
 
 ## Choice 2: overwrite the oldest
 
 ![](/topics/120-stacks-queues/media/circ_over.svg){width=100%}
 
 `I` replaces `C`, and `first` moves on. The queue keeps the **newest** items.
+
+## Choice 3: grow {.fast-forward}
+
+::: {.r-stack}
+![](/topics/120-stacks-queues/media/grow_0.svg){width=100%}
+
+![](/topics/120-stacks-queues/media/grow_1.svg){.fragment width=100%}
+
+![](/topics/120-stacks-queues/media/grow_2.svg){.fragment width=100%}
+
+![](/topics/120-stacks-queues/media/grow_3.svg){.fragment width=100%}
+
+![](/topics/120-stacks-queues/media/grow_4.svg){.fragment width=100%}
+:::
+
+We copy the items in **queue order**, starting from `first`, and then set `first` to $0$.
+
+## Choice 3: `grow`
+
+```python
+class CircularQueue:
+    # ...
+    def grow(self):
+        bigger = [None] * (2 * len(self.items))
+        for i in range(self.size):
+            bigger[i] = self.items[(self.first + i) % len(self.items)]
+        self.items = bigger
+        self.first = 0
+```
+
+In `enqueue`, when the array is full, we call `self.grow()` instead of raising an error.
+
+One call takes $O(n)$ time. The size doubles, so `enqueue` is still $O(1)$ **amortized**, like `append`.
 
 # Deque
 
@@ -432,11 +537,11 @@ Or **grow**: allocate a bigger array and copy the items in queue order, starting
 
 ## Stack and queue from a deque
 
-Add and remove at the **same** end: a **stack**.
+If we add and remove at the **same** end, we get a **stack**.
 
 . . .
 
-Add at one end, remove from the other: a **queue**.
+If we add at one end and remove from the other, we get a **queue**.
 
 ## In Python: `collections.deque`
 

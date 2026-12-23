@@ -76,3 +76,9 @@
 .reveal .fast-forward-button:hover {
   background: #f0f4fa;
 }
+
+/* Space between a code block and the text under it */
+.reveal .code-copy-outer-scaffold + p,
+.reveal div.sourceCode + p {
+  margin-top: 0.9em;
+}

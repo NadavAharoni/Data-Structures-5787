@@ -208,7 +208,7 @@ Nadav Aharoni
     </div>
 </div>
 
-  <p class="date">2026-12-23 15:00</p>
+  <p class="date">2026-12-23 16:11</p>
 </section>
 <section>
 <section id="data-structures-two-kinds" class="title-slide slide level1 center">
@@ -419,9 +419,9 @@ Nadav Aharoni
 </section>
 <section id="the-cost-of-one-append" class="slide level2">
 <h2>The cost of one <code>append</code></h2>
-<p>If there is a free slot: <span class="math inline">\(O(1)\)</span>.</p>
+<p>If there is a free slot, it takes <span class="math inline">\(O(1)\)</span> time.</p>
 <div class="fragment">
-<p>If the array is full: we copy <span class="math inline">\(n\)</span> items, so <span class="math inline">\(O(n)\)</span>.</p>
+<p>If the array is full, we copy <span class="math inline">\(n\)</span> items, so it takes <span class="math inline">\(O(n)\)</span> time.</p>
 </div>
 <div class="fragment">
 <p><strong>How much bigger</strong> should the new block be?</p>
@@ -463,9 +463,9 @@ Nadav Aharoni
 </section>
 <section id="amortized-running-time" class="slide level2">
 <h2>Amortized running time</h2>
-<p><span class="math inline">\(n\)</span> appends: <span class="math inline">\(n\)</span> writes and fewer than <span class="math inline">\(2n\)</span> copies. Fewer than <span class="math inline">\(3n\)</span> steps in total.</p>
+<p><span class="math inline">\(n\)</span> appends make <span class="math inline">\(n\)</span> writes and fewer than <span class="math inline">\(2n\)</span> copies. That is fewer than <span class="math inline">\(3n\)</span> steps in total.</p>
 <div class="fragment">
-<p>So <strong>on average over the <span class="math inline">\(n\)</span> operations</strong>, one <code>append</code> takes fewer than <span class="math inline">\(3\)</span> steps: <span class="math inline">\(O(1)\)</span>.</p>
+<p>So <strong>on average over the <span class="math inline">\(n\)</span> operations</strong>, one <code>append</code> takes fewer than <span class="math inline">\(3\)</span> steps. That is <span class="math inline">\(O(1)\)</span>.</p>
 </div>
 <div class="fragment">
 <p>This is called <strong><span class="math inline">\(O(1)\)</span> amortized time</strong>.</p>
@@ -716,7 +716,7 @@ length: 93  capacity: 108</code></pre>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>Data Structures · updated 2026-12-23 15:00</p>
+<p>Data Structures · updated 2026-12-23 16:11</p>
 </div>
 </div></div>
 

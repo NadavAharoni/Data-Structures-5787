@@ -2,7 +2,7 @@
 
 ## The problem
 
-In an array, inserting at the front moves **every** item: $O(n)$.
+In an array, inserting at the front moves **every** item, so it takes $O(n)$ time.
 
 . . .
 
@@ -130,7 +130,7 @@ class LinkedList:
             current = current.next
 ```
 
-$n$ nodes, $n$ steps: $O(n)$.
+The loop visits all $n$ nodes, so it takes $O(n)$ time.
 
 ## Exercise: count the items
 
@@ -175,7 +175,7 @@ class LinkedList:
         return None
 ```
 
-It returns the **node**. Worst case: $O(n)$.
+It returns the **node**. In the worst case it takes $O(n)$ time.
 
 ## Item number $i$
 
@@ -183,7 +183,7 @@ There is no formula for the address of item $i$.
 
 . . .
 
-We start at `head` and follow `next` $i$ times: $O(i)$.
+We start at `head` and follow `next` $i$ times. This takes $O(i)$ time.
 
 . . .
 
@@ -221,9 +221,9 @@ What if we write `self.head = node` **first**?
 
 . . .
 
-No reference to the old nodes is left: the list is lost.
+No reference to the old nodes is left, so the list is lost.
 
-## Insert at front: Python code
+## Insert at front: `add_first`
 
 ```python
 class LinkedList:
@@ -236,7 +236,7 @@ class LinkedList:
             self.tail = node
 ```
 
-No loop, whatever $n$ is: $O(1)$.
+There is no loop, so it takes $O(1)$ time, for any $n$.
 
 ## Insert at end
 
@@ -255,7 +255,7 @@ self.tail.next = node
 self.tail = node
 ```
 
-## Insert at end: Python code
+## Insert at end: `add_last`
 
 ```python
 class LinkedList:
@@ -270,7 +270,7 @@ class LinkedList:
             self.tail = node
 ```
 
-$O(1)$, thanks to `tail`. Without it we would walk to the end: $O(n)$.
+It takes $O(1)$ time, thanks to `tail`. Without it we would walk to the end, which takes $O(n)$ time.
 
 ## Insert after a given node
 
@@ -286,7 +286,7 @@ We have a reference `node`, and want to insert 9 after it.
 ![](/topics/110-linked-lists/media/insert_3.svg){.fragment width=100%}
 :::
 
-## Insert after a given node: Python code
+## Insert after a given node: `insert_after`
 
 ```python
 class LinkedList:
@@ -299,7 +299,7 @@ class LinkedList:
             self.tail = new_node
 ```
 
-No item moves: $O(1)$.
+No item moves, so it takes $O(1)$ time.
 
 ## The main point
 
@@ -350,7 +350,7 @@ We change the values. The nodes and the references stay.
 
 Python frees a node when nothing refers to it.
 
-## Delete first: Python code
+## Delete first: `delete_first`
 
 ```python
 class LinkedList:
@@ -379,7 +379,7 @@ $O(1)$.
 node.next = node.next.next
 ```
 
-## Delete the node after `node`: Python code
+## Delete the node after `node`: `delete_after`
 
 ```python
 class LinkedList:
@@ -403,7 +403,7 @@ The new `tail` is the node **before** the last one.
 
 . . .
 
-We cannot go back: we must walk from `head`. $O(n)$, even with `tail`.
+We cannot go back, so we must walk from `head`. This takes $O(n)$ time, even with `tail`.
 
 # Doubly linked lists
 
@@ -442,7 +442,7 @@ node.prev.next = node.next
 node.next.prev = node.prev
 ```
 
-## Delete a given node: Python code
+## Delete a given node: `delete`
 
 ```python
 class DoublyLinkedList:
@@ -463,8 +463,8 @@ $O(1)$, and also for the last node.
 
 ## The price of `prev`
 
-- One more reference in every node: more memory.
-- More references to update in every insertion and deletion: more places for bugs.
+- One more reference in every node takes more memory.
+- More references to update in every insertion and deletion leave more places for bugs.
 
 ## More references in a node
 
@@ -508,4 +508,4 @@ In a singly linked list, deleting a node needs the node **before** it.
 
 . . .
 
-In practice an array is often faster, even when both are $O(n)$: its items are neighbors in memory.
+In practice an array is often faster, even when both are $O(n)$, because its items are neighbors in memory.
