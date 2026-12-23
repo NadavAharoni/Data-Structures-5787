@@ -168,6 +168,21 @@ window.Quarto = {
   <li><a href="#תרגיל-30-מיון-מהיר-אינו-יציב" id="toc-תרגיל-30-מיון-מהיר-אינו-יציב" class="nav-link" data-scroll-target="#תרגיל-30-מיון-מהיר-אינו-יציב">תרגיל 30 – מיון מהיר אינו יציב</a></li>
   <li><a href="#תרגיל-31-בונוס-החלוקה-של-hoare" id="toc-תרגיל-31-בונוס-החלוקה-של-hoare" class="nav-link" data-scroll-target="#תרגיל-31-בונוס-החלוקה-של-hoare">תרגיל 31 – בונוס: החלוקה של Hoare</a></li>
   </ul></li>
+  <li><a href="#ערימות-ותורי-עדיפויות" id="toc-ערימות-ותורי-עדיפויות" class="nav-link" data-scroll-target="#ערימות-ותורי-עדיפויות">ערימות ותורי עדיפויות</a>
+  <ul class="collapse">
+  <li><a href="#תרגיל-32-שתי-דרכים-לבנות-ערימה" id="toc-תרגיל-32-שתי-דרכים-לבנות-ערימה" class="nav-link" data-scroll-target="#תרגיל-32-שתי-דרכים-לבנות-ערימה">תרגיל 32 – שתי דרכים לבנות ערימה</a></li>
+  <li><a href="#תרגיל-33-הגדולים-ביותר-מתוך-זרם-של-נתונים" id="toc-תרגיל-33-הגדולים-ביותר-מתוך-זרם-של-נתונים" class="nav-link" data-scroll-target="#תרגיל-33-הגדולים-ביותר-מתוך-זרם-של-נתונים">תרגיל 33 – הגדולים ביותר מתוך זרם של נתונים</a></li>
+  </ul></li>
+  <li><a href="#חיפוש-האיבר-ה-k-בעזרת-quickselect" id="toc-חיפוש-האיבר-ה-k-בעזרת-quickselect" class="nav-link" data-scroll-target="#חיפוש-האיבר-ה-k-בעזרת-quickselect">חיפוש האיבר ה-k בעזרת quickselect</a>
+  <ul class="collapse">
+  <li><a href="#תרגיל-34-ספירת-ההשוואות-של-quickselect" id="toc-תרגיל-34-ספירת-ההשוואות-של-quickselect" class="nav-link" data-scroll-target="#תרגיל-34-ספירת-ההשוואות-של-quickselect">תרגיל 34 – ספירת ההשוואות של quickselect</a></li>
+  <li><a href="#תרגיל-35-מצאי-את-הבאג-ו-k-הקטנים-ביותר" id="toc-תרגיל-35-מצאי-את-הבאג-ו-k-הקטנים-ביותר" class="nav-link" data-scroll-target="#תרגיל-35-מצאי-את-הבאג-ו-k-הקטנים-ביותר">תרגיל 35 – מצאי את הבאג, ו-k הקטנים ביותר</a></li>
+  </ul></li>
+  <li><a href="#מערכים-ורשימות-מקושרות" id="toc-מערכים-ורשימות-מקושרות" class="nav-link" data-scroll-target="#מערכים-ורשימות-מקושרות">מערכים ורשימות מקושרות</a>
+  <ul class="collapse">
+  <li><a href="#תרגיל-36-מערך-שגדל" id="toc-תרגיל-36-מערך-שגדל" class="nav-link" data-scroll-target="#תרגיל-36-מערך-שגדל">תרגיל 36 – מערך שגדל</a></li>
+  <li><a href="#תרגיל-37-רשימה-מקושרת-מחיקה-והיפוך" id="toc-תרגיל-37-רשימה-מקושרת-מחיקה-והיפוך" class="nav-link" data-scroll-target="#תרגיל-37-רשימה-מקושרת-מחיקה-והיפוך">תרגיל 37 – רשימה מקושרת: מחיקה והיפוך</a></li>
+  </ul></li>
   </ul>
 </nav>
 </div>
@@ -194,7 +209,7 @@ window.Quarto = {
 </header>
 
 
-<p><strong>עודכן לאחרונה: 2.12.2026</strong></p>
+<p><strong>עודכן לאחרונה: 23.12.2026</strong></p>
 <p>התרגילים של הקורס מרוכזים בקובץ הזה. המטלות ב-Moodle יהיו מתוך הקובץ הזה (למשל "תרגילים 1–6").</p>
 <p>הקובץ יעודכן במהלך הסמסטר.</p>
 <section id="הנחיות-כלליות" class="level1">
@@ -1128,6 +1143,215 @@ Galilei    1610   Galilei    1610</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb106"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> p, swaps</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
 <p>הריצי את שתיהן על 100 רשימות אקראיות באורך 1000, ועל 100 רשימות אקראיות באורך 10,000 (כל פונקציה על עותק משלה של אותה רשימה). רכזי בטבלה את הממוצע של מספר ההחלפות. איזו חלוקה מחליפה פחות? הסבירי למה, בעזרת הקוד: אילו פריטים מוחלפים בכל אחת מהשיטות?</p></li>
 <li><p>הריצי את שתי הפונקציות על רשימה שכל הפריטים בה שווים, <code dir="ltr">[7] * 1000</code>. מה הערך של <code>p</code> בכל אחת מהן? מדדי את הזמן של <code>quick_sort</code> ושל <code>quick_sort_hoare</code> על <code dir="ltr">[7] * n</code>, עבור <code>n = 1000, 2000, 4000</code>. רכזי בטבלה, והסבירי את ההבדל בעזרת הערכים של <code>p</code>.</p></li>
+</ol>
+</section>
+</section>
+<section id="ערימות-ותורי-עדיפויות" class="level1">
+<h1>ערימות ותורי עדיפויות</h1>
+<p>בתרגילים הבאים נשתמש בפונקציות שבקובץ הבא:</p>
+<pre class="text"><code>code/heap_sort.py</code></pre>
+<p>שמרי את הקוד שלך בתיקייה <code>code</code> (או העתיקי את התיקייה כולה לתיקייה של הקוד שלך).</p>
+<section id="תרגיל-32-שתי-דרכים-לבנות-ערימה" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-32-שתי-דרכים-לבנות-ערימה">תרגיל 32 – שתי דרכים לבנות ערימה</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex32.docx</code> (או <code>ex32.md</code>). את הקוד בקובץ <code>ex32.py</code>. את הפלט בקובץ <code>ex32_output.txt</code>.</p>
+<p>אפשר לבנות ערימת מקסימום מרשימה בשתי דרכים: לקרוא ל-<code>sift_down</code> מההורה האחרון אחורה (כמו <code>build_heap</code>), או להכניס את האיברים לערימה אחד אחד, ולהעלות כל איבר חדש למקומו (כמו <code>heap_push</code>).</p>
+<ol type="1">
+<li><p>כתבי שתי פונקציות. שתיהן בונות ערימה בתוך הרשימה <code>a</code>, ומחזירות את מספר ההחלפות:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb108"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb108-1"><a href="#cb108-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> build_by_sift_down(a):</span>
+<span id="cb108-2"><a href="#cb108-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> build_by_push(a):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>בפונקציה השנייה, החלק <code dir="ltr">a[0:i]</code> הוא כבר ערימה, ומעלים את <code dir="ltr">a[i]</code> למקומו, עבור <code dir="ltr">i = 1, 2, ...</code>. לא צריך רשימה נוספת.</p>
+<p>בדקי בעזרת <code>is_max_heap</code> ששתי הפונקציות בונות ערימה.</p></li>
+<li><p>הריצי את שתי הפונקציות על רשימה אקראית של המספרים 0 עד <code dir="ltr">n - 1</code>, ועל רשימה ממוינת בסדר עולה, עבור <code>n = 1000, 10000, 100000</code> (כל פונקציה על עותק משלה של אותה רשימה). הדפיסי טבלה בפורמט הבא:</p>
+<pre class="text"><code>      n  input sift_down     push
+   1000 random       ...      ...
+   1000 sorted       992     7987</code></pre>
+<p>עני בעזרת הטבלה:</p>
+<ul>
+<li>באיזו דרך מספר ההחלפות תמיד קטן מ-<code>n</code>? איך זה מתאים למה שלמדנו על <code>build_heap</code>?</li>
+<li>למה רשימה ממוינת בסדר עולה היא קלט קשה במיוחד להכנסה אחד אחד? כמה רמות עולה כל איבר חדש?</li>
+<li>ברוב האיברים בעץ, איזו דרך עולה פחות: איבר שיורד או איבר שעולה? הסבירי בעזרת מספר האיברים בכל רמה של העץ.</li>
+</ul></li>
+<li><p>הריצי את שתי הפונקציות על הרשימה <code dir="ltr">[1, 2, 3, 4, 5, 6, 7]</code>, והדפיסי את שתי הערימות. האם התקבלה אותה ערימה? האם יש רק ערימת מקסימום אחת עם אותם איברים?</p></li>
+</ol>
+</section>
+<section id="תרגיל-33-הגדולים-ביותר-מתוך-זרם-של-נתונים" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-33-הגדולים-ביותר-מתוך-זרם-של-נתונים">תרגיל 33 – הגדולים ביותר מתוך זרם של נתונים</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex33.docx</code> (או <code>ex33.md</code>). את הקוד בקובץ <code>ex33.py</code>. את הפלט בקובץ <code>ex33_output.txt</code>.</p>
+<p>רוצים את <code>k</code> הפריטים הגדולים ביותר מתוך הרבה מאוד פריטים, שמגיעים אחד אחד, ואי אפשר (או לא רוצים) לשמור את כולם בזיכרון. הרעיון: שומרים ערימת <strong>מינימום</strong> של <code>k</code> הפריטים הגדולים ביותר שראינו עד עכשיו.</p>
+<ol type="1">
+<li><p>כתבי פונקציה בעזרת המודול <code>heapq</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb110"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb110-1"><a href="#cb110-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> largest_k(items, k, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>הפונקציה עוברת על <code>items</code> פעם אחת, שומרת בערימה לכל היותר <code>k</code> פריטים, ומחזירה רשימה של <code>k</code> הגדולים ביותר (לפי <code>key</code>), מהגדול לקטן. אם יש פחות מ-<code>k</code> פריטים, היא מחזירה את כולם. אפשר להניח ש-<code>k</code> לפחות 1. רמז: שמרי בערימה שלשות: המפתח, המספר הסידורי של הפריט, והפריט עצמו.</p>
+<p>הדוגמה הבאה:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb111"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb111-1"><a href="#cb111-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> s <span class="kw">in</span> largest_k(scientists, <span class="dv">3</span>, key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">2</span>]):</span>
+<span id="cb111-2"><a href="#cb111-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(s[<span class="dv">0</span>], s[<span class="dv">2</span>])</span>
+<span id="cb111-3"><a href="#cb111-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(largest_k([<span class="dv">5</span>, <span class="dv">1</span>, <span class="dv">9</span>, <span class="dv">3</span>], <span class="dv">10</span>))</span>
+<span id="cb111-4"><a href="#cb111-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(largest_k([], <span class="dv">3</span>))</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>צריכה להדפיס:</p>
+<pre class="text"><code>Sagan 1975
+Hawking 1974
+Franklin 1952
+[9, 5, 3, 1]
+[]</code></pre></li>
+<li><p>מדדי את הזמן של <code>largest_k</code>, של <code dir="ltr">sorted(data, reverse=True)[:10]</code> ושל <code dir="ltr">heapq.nlargest(10, data)</code>, כאשר <code>data</code> היא רשימה של <code>n</code> מספרים אקראיים, עבור <code>n = 100_000, 1_000_000</code>, ו-<code>k = 10</code>. רכזי את הזמנים בטבלה, ובדקי ששלוש הדרכים מחזירות אותה תוצאה.</p></li>
+<li><p>עני:</p>
+<ul>
+<li>למה ערימת <strong>מינימום</strong>, אם מחפשים את הגדולים ביותר? מה נמצא בשורש, ומתי זורקים אותו?</li>
+<li>מה זמן הריצה של <code>largest_k</code>, כתלות ב-<code>n</code> וב-<code>k</code>? וכמה זיכרון נוסף היא צריכה?</li>
+<li>אפשרות אחרת: לבנות ערימת מקסימום מכל <code>n</code> הפריטים, ולהוציא <code>k</code> פעמים את הגדול ביותר. מה זמן הריצה? מה החיסרון שלה כשהנתונים מגיעים בזרם?</li>
+</ul></li>
+</ol>
+</section>
+</section>
+<section id="חיפוש-האיבר-ה-k-בעזרת-quickselect" class="level1">
+<h1>חיפוש האיבר ה-k בעזרת quickselect</h1>
+<p>בתרגילים הבאים נשתמש בקבצים הבאים:</p>
+<pre class="text"><code>code/quick_sort.py
+code/quick_select.py</code></pre>
+<p>כמו קודם, שמרי את הקוד שלך בתיקייה <code>code</code> (או העתיקי את התיקייה כולה).</p>
+<section id="תרגיל-34-ספירת-ההשוואות-של-quickselect" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-34-ספירת-ההשוואות-של-quickselect">תרגיל 34 – ספירת ההשוואות של quickselect</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex34.docx</code> (או <code>ex34.md</code>). את הקוד בקובץ <code>ex34.py</code>. את הפלט בקובץ <code>ex34_output.txt</code>.</p>
+<ol type="1">
+<li><p>הפונקציה <code>quick_select</code> שבקוד היא רקורסיבית, אבל בכל קריאה יש לכל היותר קריאה רקורסיבית אחת. כתבי אותה מחדש בעזרת לולאה, בלי רקורסיה, ושתספור את ההשוואות. השתמשי ב-<code>partition_lomuto</code> (היא עושה <code dir="ltr">hi - lo - 1</code> השוואות). הפונקציה מחזירה שני ערכים: הפריט במקום <code>k</code>, ומספר ההשוואות.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb114"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb114-1"><a href="#cb114-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> quick_select_loop(a, k, random_pivot<span class="op">=</span><span class="va">False</span>):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>כאשר <code>random_pivot</code> הוא <code>True</code>, בוחרים בכל חלוקה ציר אקראי: מחליפים פריט אקראי בין <code>lo</code> ל-<code dir="ltr">hi - 1</code> עם הפריט האחרון, לפני החלוקה. בדקי את הפונקציה על רשימות אקראיות, מול התוצאה של <code dir="ltr">sorted(a)[k]</code>, לכל <code>k</code>.</p></li>
+<li><p>הריצי אותה על רשימה אקראית של המספרים 0 עד <code dir="ltr">n - 1</code> ועל רשימה ממוינת, עבור <code>n = 1000, 2000, 4000</code>, ושלושה ערכים של <code>k</code>: ההתחלה (0), האמצע (<code dir="ltr">n // 2</code>) והסוף (<code dir="ltr">n - 1</code>). הדפיסי טבלה בפורמט הבא:</p>
+<pre class="text"><code>    n   input     k  comparisons  random pivot
+ 1000  random     0          ...           ...
+ 1000  sorted     0       499500           ...</code></pre></li>
+<li><p>עני בעזרת הטבלה:</p>
+<ul>
+<li>ברשימה ממוינת: למה עבור <code dir="ltr">k = 0</code> יוצאות <code dir="ltr">n(n - 1) / 2</code> השוואות, ועבור <code dir="ltr">k = n - 1</code> רק <code dir="ltr">n - 1</code>?</li>
+<li>ברשימה אקראית: פי כמה גדל מספר ההשוואות, בערך, כשמכפילים את <code>n</code>? (התוצאות משתנות מריצה לריצה; הריצי כמה פעמים.)</li>
+<li>איך הציר האקראי משפיע על הרשימה הממוינת?</li>
+</ul></li>
+</ol>
+</section>
+<section id="תרגיל-35-מצאי-את-הבאג-ו-k-הקטנים-ביותר" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-35-מצאי-את-הבאג-ו-k-הקטנים-ביותר">תרגיל 35 – מצאי את הבאג, ו-k הקטנים ביותר</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex35.docx</code> (או <code>ex35.md</code>). את הקוד בקובץ <code>ex35.py</code>. את הפלט בקובץ <code>ex35_output.txt</code>.</p>
+<ol type="1">
+<li><p>בפונקציה הבאה יש באג:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb116"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb116-1"><a href="#cb116-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> quick_sort <span class="im">import</span> partition_lomuto</span>
+<span id="cb116-2"><a href="#cb116-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb116-3"><a href="#cb116-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb116-4"><a href="#cb116-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> buggy_select(a, k, lo<span class="op">=</span><span class="dv">0</span>, hi<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb116-5"><a href="#cb116-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> hi <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb116-6"><a href="#cb116-6" aria-hidden="true" tabindex="-1"></a>        hi <span class="op">=</span> <span class="bu">len</span>(a)</span>
+<span id="cb116-7"><a href="#cb116-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> hi <span class="op">-</span> lo <span class="op">==</span> <span class="dv">1</span>:</span>
+<span id="cb116-8"><a href="#cb116-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> a[lo]</span>
+<span id="cb116-9"><a href="#cb116-9" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> partition_lomuto(a, lo, hi)</span>
+<span id="cb116-10"><a href="#cb116-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> k <span class="op">==</span> p:</span>
+<span id="cb116-11"><a href="#cb116-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> a[p]</span>
+<span id="cb116-12"><a href="#cb116-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> k <span class="op">&lt;</span> p:</span>
+<span id="cb116-13"><a href="#cb116-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> buggy_select(a, k, lo, p)</span>
+<span id="cb116-14"><a href="#cb116-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> buggy_select(a, k <span class="op">-</span> p <span class="op">-</span> <span class="dv">1</span>, p <span class="op">+</span> <span class="dv">1</span>, hi)</span>
+<span id="cb116-15"><a href="#cb116-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb116-16"><a href="#cb116-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb116-17"><a href="#cb116-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">8</span>):</span>
+<span id="cb116-18"><a href="#cb116-18" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(k, buggy_select([<span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">1</span>, <span class="dv">8</span>, <span class="dv">3</span>, <span class="dv">7</span>, <span class="dv">2</span>, <span class="dv">4</span>], k))</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>הריצי אותה. עבור אילו ערכים של <code>k</code> היא מחזירה תשובה נכונה, ומה קורה בשאר? הסבירי: מה המשמעות של <code>k</code> בפונקציה, ולמה השורה האחרונה של הפונקציה שגויה? תקני אותה, והריצי שוב.</p></li>
+<li><p>כתבי פונקציה שמחזירה רשימה של <code>k</code> הפריטים הקטנים ביותר (לפי <code>key</code>), בכל סדר, <strong>בלי לשנות</strong> את הרשימה <code>a</code>. השתמשי ב-<code>quick_select</code>. שימי לב גם למקרה <code dir="ltr">k = 0</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb117"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb117-1"><a href="#cb117-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> k_smallest(a, k, key<span class="op">=</span><span class="kw">lambda</span> x: x):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>השורה הבאה:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb118"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb118-1"><a href="#cb118-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sorted</span>(s[<span class="dv">0</span>] <span class="cf">for</span> s <span class="kw">in</span> k_smallest(scientists, <span class="dv">3</span>, key<span class="op">=</span><span class="kw">lambda</span> s: s[<span class="dv">2</span>])))</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>צריכה להדפיס:</p>
+<pre class="text"><code>['Faraday', 'Galilei', 'Newton']</code></pre></li>
+<li><p>עני:</p>
+<ul>
+<li>למה אחרי הקריאה ל-<code>quick_select</code> עם <code dir="ltr">k - 1</code>, הפריטים שחיפשנו נמצאים בתחילת הרשימה? האם הם ממוינים?</li>
+<li>מה זמן הריצה הממוצע של <code>k_smallest</code>? השווי לדרך של מיון כל הרשימה.</li>
+</ul></li>
+</ol>
+</section>
+</section>
+<section id="מערכים-ורשימות-מקושרות" class="level1">
+<h1>מערכים ורשימות מקושרות</h1>
+<section id="תרגיל-36-מערך-שגדל" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-36-מערך-שגדל">תרגיל 36 – מערך שגדל</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex36.docx</code> (או <code>ex36.md</code>). את הקוד בקובץ <code>ex36.py</code>. את הפלט בקובץ <code>ex36_output.txt</code>.</p>
+<ol type="1">
+<li><p>כתבי מחלקה של מערך שגדל. את הבלוק עצמו נייצג ברשימה של Python בגודל קבוע, <code dir="ltr">[None] * capacity</code>, ואסור להשתמש ב-<code>append</code> שלה. הקיבולת בהתחלה היא 1.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb120"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb120-1"><a href="#cb120-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> DynamicArray:</span>
+<span id="cb120-2"><a href="#cb120-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, grow):   <span class="co"># grow(c) -&gt; new capacity</span></span>
+<span id="cb120-3"><a href="#cb120-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> append(<span class="va">self</span>, value):</span>
+<span id="cb120-4"><a href="#cb120-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> get(<span class="va">self</span>, i):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>כשהמערך מלא, <code>append</code> מקצה בלוק חדש בגודל <code dir="ltr">grow(capacity)</code>, ומעתיקה אליו את הפריטים אחד אחד, בלולאה. המחלקה שומרת את <code>length</code>, את <code>capacity</code>, את מספר הפעמים שהבלוק גדל (<code>grows</code>) ואת מספר ההעתקות (<code>copies</code>). הפונקציה <code>get</code> מחזירה את הפריט במקום <code>i</code>, או זורקת <code>IndexError</code> אם <code dir="ltr">i</code> אינו בין 0 ל-<code dir="ltr">length - 1</code>.</p></li>
+<li><p>הכניסי <code>n</code> פריטים, עבור <code>n = 1000, 2000, 4000, 8000</code>, בשלוש שיטות הגדלה:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb121"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb121-1"><a href="#cb121-1" aria-hidden="true" tabindex="-1"></a>rules <span class="op">=</span> [</span>
+<span id="cb121-2"><a href="#cb121-2" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"+10"</span>, <span class="kw">lambda</span> c: c <span class="op">+</span> <span class="dv">10</span>),</span>
+<span id="cb121-3"><a href="#cb121-3" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"x1.5"</span>, <span class="kw">lambda</span> c: c <span class="op">+</span> <span class="bu">max</span>(<span class="dv">1</span>, c <span class="op">//</span> <span class="dv">2</span>)),</span>
+<span id="cb121-4"><a href="#cb121-4" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"x2"</span>, <span class="kw">lambda</span> c: <span class="dv">2</span> <span class="op">*</span> c),</span>
+<span id="cb121-5"><a href="#cb121-5" aria-hidden="true" tabindex="-1"></a>]</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>הדפיסי טבלה בפורמט הבא:</p>
+<pre class="text"><code>rule      n  grows     copies  copies/n  capacity
++10    1000    100      49600     49.60      1001
+x1.5   1000     17       2137      2.14      1066
+x2     1000     10       1023      1.02      1024</code></pre>
+<p>עני בעזרת הטבלה:</p>
+<ul>
+<li>פי כמה גדל מספר ההעתקות כשמכפילים את <code>n</code>, בכל אחת מהשיטות? מה זה אומר על הזמן הממוצע של <code>append</code> אחד?</li>
+<li>איזו שיטה מבזבזת יותר מקום, <code>x1.5</code> או <code>x2</code>? ואיזו מעתיקה יותר?</li>
+</ul></li>
+<li><p>מדדי את הזמן של הכנסת <code>n</code> מספרים, עבור <code>n = 20_000, 40_000, 80_000</code>, בשלוש דרכים: <code dir="ltr">a.insert(0, i)</code> ברשימה של Python, <code>add_first</code> ברשימה מקושרת (מהקובץ <code>code/linked_list.py</code>), ו-<code dir="ltr">a.append(i)</code> ברשימה של Python. רכזי בטבלה, והסבירי את ההבדל בין שלוש העמודות, ואיך כל אחת משתנה כשמכפילים את <code>n</code>.</p></li>
+</ol>
+</section>
+<section id="תרגיל-37-רשימה-מקושרת-מחיקה-והיפוך" class="level2">
+<h2 class="anchored" data-anchor-id="תרגיל-37-רשימה-מקושרת-מחיקה-והיפוך">תרגיל 37 – רשימה מקושרת: מחיקה והיפוך</h2>
+<p>את התשובות המילוליות של תרגיל זה כתבי בקובץ <code>ex37.docx</code> (או <code>ex37.md</code>). את הקוד בקובץ <code>ex37.py</code>. את הפלט בקובץ <code>ex37_output.txt</code>.</p>
+<p>העתיקי את המחלקות <code>Node</code> ו-<code>LinkedList</code> מהקובץ <code>code/linked_list.py</code> לקובץ שלך, והוסיפי למחלקה <code>LinkedList</code> את המתודה הבאה, להדפסה:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb123"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb123-1"><a href="#cb123-1" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> show(<span class="va">self</span>):</span>
+<span id="cb123-2"><a href="#cb123-2" aria-hidden="true" tabindex="-1"></a>        values <span class="op">=</span> []</span>
+<span id="cb123-3"><a href="#cb123-3" aria-hidden="true" tabindex="-1"></a>        current <span class="op">=</span> <span class="va">self</span>.head</span>
+<span id="cb123-4"><a href="#cb123-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> current <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb123-5"><a href="#cb123-5" aria-hidden="true" tabindex="-1"></a>            values.append(current.value)</span>
+<span id="cb123-6"><a href="#cb123-6" aria-hidden="true" tabindex="-1"></a>            current <span class="op">=</span> current.<span class="bu">next</span></span>
+<span id="cb123-7"><a href="#cb123-7" aria-hidden="true" tabindex="-1"></a>        head <span class="op">=</span> <span class="va">self</span>.head.value <span class="cf">if</span> <span class="va">self</span>.head <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb123-8"><a href="#cb123-8" aria-hidden="true" tabindex="-1"></a>        tail <span class="op">=</span> <span class="va">self</span>.tail.value <span class="cf">if</span> <span class="va">self</span>.tail <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb123-9"><a href="#cb123-9" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(values, <span class="st">"head:"</span>, head, <span class="st">"tail:"</span>, tail)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<ol type="1">
+<li><p>הוסיפי מתודה שמוחקת את הצומת הראשון שהערך שלו הוא <code>value</code>, ומחזירה <code>True</code> אם מחקה ו-<code>False</code> אם אין ערך כזה. השתמשי ב-<code>delete_first</code> וב-<code>delete_after</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb124"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb124-1"><a href="#cb124-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> remove(<span class="va">self</span>, value):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>הוסיפי מתודה שהופכת את סדר הרשימה, בלי ליצור צמתים חדשים ובלי רשימה נוספת: משנים רק את ה-<code>next</code> של כל צומת, ואת <code>head</code> ו-<code>tail</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb125"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb125-1"><a href="#cb125-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> reverse(<span class="va">self</span>):</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>הריצי את הקוד הבא:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb126"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb126-1"><a href="#cb126-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> LinkedList()</span>
+<span id="cb126-2"><a href="#cb126-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> value <span class="kw">in</span> [<span class="dv">17</span>, <span class="dv">4</span>, <span class="dv">25</span>, <span class="dv">8</span>]:</span>
+<span id="cb126-3"><a href="#cb126-3" aria-hidden="true" tabindex="-1"></a>    numbers.add_last(value)</span>
+<span id="cb126-4"><a href="#cb126-4" aria-hidden="true" tabindex="-1"></a>numbers.show()</span>
+<span id="cb126-5"><a href="#cb126-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numbers.remove(<span class="dv">25</span>))</span>
+<span id="cb126-6"><a href="#cb126-6" aria-hidden="true" tabindex="-1"></a>numbers.show()</span>
+<span id="cb126-7"><a href="#cb126-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numbers.remove(<span class="dv">8</span>))</span>
+<span id="cb126-8"><a href="#cb126-8" aria-hidden="true" tabindex="-1"></a>numbers.show()</span>
+<span id="cb126-9"><a href="#cb126-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numbers.remove(<span class="dv">100</span>))</span>
+<span id="cb126-10"><a href="#cb126-10" aria-hidden="true" tabindex="-1"></a>numbers.add_last(<span class="dv">30</span>)</span>
+<span id="cb126-11"><a href="#cb126-11" aria-hidden="true" tabindex="-1"></a>numbers.show()</span>
+<span id="cb126-12"><a href="#cb126-12" aria-hidden="true" tabindex="-1"></a>numbers.reverse()</span>
+<span id="cb126-13"><a href="#cb126-13" aria-hidden="true" tabindex="-1"></a>numbers.show()</span>
+<span id="cb126-14"><a href="#cb126-14" aria-hidden="true" tabindex="-1"></a>numbers.add_last(<span class="dv">1</span>)</span>
+<span id="cb126-15"><a href="#cb126-15" aria-hidden="true" tabindex="-1"></a>numbers.show()</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>הפלט צריך להיות:</p>
+<pre class="text"><code>[17, 4, 25, 8] head: 17 tail: 8
+True
+[17, 4, 8] head: 17 tail: 8
+True
+[17, 4] head: 17 tail: 4
+False
+[17, 4, 30] head: 17 tail: 30
+[30, 4, 17] head: 30 tail: 17
+[30, 4, 17, 1] head: 30 tail: 1</code></pre>
+<p>בדקי את שתי המתודות גם על רשימה ריקה ועל רשימה עם פריט אחד.</p></li>
+<li><p>מחקי צומת "ידנית", בלי <code>delete_after</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb128"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb128-1"><a href="#cb128-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> LinkedList()</span>
+<span id="cb128-2"><a href="#cb128-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> value <span class="kw">in</span> [<span class="dv">17</span>, <span class="dv">4</span>, <span class="dv">25</span>]:</span>
+<span id="cb128-3"><a href="#cb128-3" aria-hidden="true" tabindex="-1"></a>    numbers.add_last(value)</span>
+<span id="cb128-4"><a href="#cb128-4" aria-hidden="true" tabindex="-1"></a>node <span class="op">=</span> numbers.find(<span class="dv">4</span>)</span>
+<span id="cb128-5"><a href="#cb128-5" aria-hidden="true" tabindex="-1"></a>node.<span class="bu">next</span> <span class="op">=</span> node.<span class="bu">next</span>.<span class="bu">next</span></span>
+<span id="cb128-6"><a href="#cb128-6" aria-hidden="true" tabindex="-1"></a>numbers.add_last(<span class="dv">30</span>)</span>
+<span id="cb128-7"><a href="#cb128-7" aria-hidden="true" tabindex="-1"></a>numbers.show()</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<p>הריצי, והסבירי בעזרת הפלט: לאן הלך הערך 30? איזו שורה ב-<code>delete_after</code> מונעת את הבעיה?</p></li>
+<li><p>מה זמן הריצה של <code>remove</code> ושל <code>reverse</code>, וכמה זיכרון נוסף צריכה <code>reverse</code>?</p></li>
 </ol>
 </section>
 </section>
